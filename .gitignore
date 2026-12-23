@@ -1,0 +1,47 @@
+# Local credentials and environment settings
+.env
+.env.*
+!.env.example
+.envrc
+.secrets/
+secrets/
+secrets.json
+credentials.json
+*.pem
+*.key
+
+# Python environments, caches and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# Local datasets and generated samples
+/data/raw/
+/data/processed/
+/datasets/
+*.parquet
+*.arrow
+
+# Model weights and training artifacts
+checkpoints/
+checkpoint-*/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.gguf
+pytorch_model*.bin
+adapter_model.bin
+runs/
+wandb/
+*.log
