@@ -1,0 +1,57 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 5,
+    "big_blind": 10
+  },
+  "player": {
+    "position": "BB",
+    "hole_cards": ["As", "Ks"],
+    "starting_stack": 60,
+    "remaining_stack": 50,
+    "committed_this_street": 10,
+    "committed_this_hand": 10
+  },
+  "opponent": {
+    "position": "BTN",
+    "starting_stack": 90,
+    "remaining_stack": 0,
+    "committed_this_street": 90,
+    "committed_this_hand": 90
+  },
+  "table": {
+    "street": "preflop",
+    "community_cards": [],
+    "pot": 100
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_small_blind",
+      "amount": 5
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_big_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 90
+    }
+  ],
+  "legal_actions": {
+    "available": ["fold", "call"],
+    "amount_to_match": 80,
+    "call_cost": 50,
+    "call_is_all_in": true,
+    "all_in_available": true
+  },
+  "match_history": []
+}

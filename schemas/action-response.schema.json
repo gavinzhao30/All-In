@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "All In action response",
+  "description": "One decision for the current turn. Check availability and sizing against the corresponding turn input.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action"],
+  "properties": {
+    "action": { "enum": ["fold", "check", "call", "bet", "raise"] },
+    "amount": {
+      "description": "Player's total chips committed on this street after betting or raising.",
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "if": { "properties": { "action": { "enum": ["bet", "raise"] } } },
+  "then": { "required": ["amount"] },
+  "else": { "not": { "required": ["amount"] } }
+}

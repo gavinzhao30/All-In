@@ -4,13 +4,13 @@ All In is a project to train a language model to play **heads-up no-limit Texas 
 
 The main research question is whether training a model on poker decisions and then letting it play simulated matches improves its results against unfamiliar opponents. A second question is how much the model gains from remembering earlier hands.
 
-**Available today.** You can set up Python and [inspect a complete turn input](docs/turn-input.md). The simulator, trained player, evaluation tools, and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
+**Available today.** You can set up Python, [inspect a turn input](docs/turn-input.md) and [check a model response against that turn](docs/action-response.md#check-a-response-locally). The simulator, trained player, evaluation tools, and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
 
 [Quick start](#quick-start) · [Gameplay](#how-a-match-will-work) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
 
 ## Quick start
 
-You’ll need **Git**, access to this private GitHub repository, and **Python 3.14** with the `venv` module. The setup below uses only the Python standard library. Creating the virtual environment installs pip, and there are currently no third-party dependencies to install. You can run these checks without a GPU or an API key.
+You’ll need **Git**, access to this private GitHub repository, and **Python 3.14** with the `venv` module. The setup below uses only the Python standard library. The optional [response checker and tests](docs/action-response.md#check-a-response-locally) also use `jsonschema`. Neither step needs a GPU or an API key.
 
 ### 1. Clone the repository
 
@@ -80,11 +80,11 @@ For a bet or raise, `amount` is the player’s total contribution for this betti
 | Pot after the raise | 15 + 32 | 47 |
 | Opponent’s cost to call | 37 − 10 | 27 |
 
-The planned reply is `{"action":"raise","amount":37}`. A fold, check or call omits `amount`. An all-in uses the appropriate call, bet or raise.
+The [action response](docs/action-response.md) is `{"action":"raise","amount":37}`. A fold, check or call omits `amount`. An all-in uses the appropriate call, bet or raise.
 
 For example, if the opponent bets 80 and the model has only 50 left with nothing committed on this street, `call_cost` is 50 and `call_is_all_in` is true. The model can call with `{"action":"call"}` or fold.
 
-For a separate example, see the [flop decision in JSON](examples/turn-input/flop-facing-bet.json) and [the chip calculations](docs/turn-input.md#reconstruct-the-hand).
+For a separate example, open the [flop decision in JSON](examples/turn-input/flop-facing-bet.json). The player can [fold](examples/action-response/valid/fold.json), [call](examples/action-response/valid/call.json) or raise to any total from 60 through 970. The [input guide](docs/turn-input.md#reconstruct-the-hand) explains those limits. The [response guide](docs/action-response.md#why-a-response-can-fail) shows why a check or a raise to 59 fails.
 
 ### Memory and explanations
 
@@ -249,7 +249,9 @@ The main match metric is **big blinds won per 100 hands (bb/100)**. Winning 30 c
 
 ## Repository layout
 
-The [turn input guide](docs/turn-input.md) explains the [JSON Schema](schemas/turn-input.schema.json) and [sample hand](examples/turn-input/flop-facing-bet.json). The following directories are **planned**.
+The [turn input schema](schemas/turn-input.schema.json) defines what the player sees. The [action response schema](schemas/action-response.schema.json) defines what it can send back. The [checker](scripts/validate_action.py) applies both to [paired examples](docs/action-response.md#valid-decisions).
+
+The following directories are **planned**.
 
 | Path | Purpose |
 | --- | --- |

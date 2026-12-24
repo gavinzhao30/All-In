@@ -20,7 +20,7 @@ Both seats start with 1,000 chips. In heads-up play the button posts the small b
 
 On the flop, both players’ new street commitments start at zero. The opponent’s bet takes their hand total to 60 and their street total to 30. The player has put in 30 for the hand and zero on the flop. All 2,000 chips are accounted for in the two stacks and the pot (970 + 940 + 90).
 
-The player can **fold**, **call** for 30, or **raise** to any whole-chip total from 60 through 970.
+The player can **fold**, **call** for 30, or **raise** to any whole-chip total from 60 through 970. The [action response guide](action-response.md#valid-decisions) pairs this turn with example replies for all three choices.
 
 - **Call.** Matching the opponent costs 30 − 0 = 30. Calling would leave 940 chips and bring the pot to 120.
 - **Minimum raise.** The opening flop bet is 30. A full raise must add at least another 30 to that level, giving a minimum total of 60.
