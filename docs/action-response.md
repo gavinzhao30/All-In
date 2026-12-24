@@ -73,3 +73,21 @@ python scripts/validate_action.py examples/turn-input/flop-facing-bet.json examp
 The checker reads both files without changing the hand. It rejects duplicate fields, extra text and numbers written with decimal points or exponents. It relies on the supplied legal bounds. Replaying the hand and deriving those bounds are the simulator’s responsibility.
 
 Run the [tests](../tests/test_action_response.py) with `python -m unittest discover -s tests -v`.
+
+## Check the full interface
+
+The [integration tests](../tests/test_model_interface.py) pair saved turns with saved replies. Run them from the repository root.
+
+```sh
+python -m unittest tests.test_model_interface -v
+python scripts/validate_action.py examples/turn-input/match-hand-3.json examples/action-response/valid/raise.json
+```
+
+| Turn and reply | Chips added | Pot | Player stack | Opponent stack |
+| --- | ---: | ---: | ---: | ---: |
+| [Hand 1, flop](../examples/turn-input/flop-facing-bet.json) · [Call](../examples/action-response/valid/call.json) | 30 | 120 | 940 | 940 |
+| [Hand 3, preflop](../examples/turn-input/match-hand-3.json) · [Raise to 150](../examples/action-response/valid/raise.json) | 110 | 240 | 940 | 820 |
+
+These are the balances immediately after the decision. Each row accounts for all 2,000 chips. In hand 1, both players checked the remaining streets. Awarding the 120-chip pot to the player gives the 1,060 and 940 recorded in [match history](match-history.md#follow-a-match).
+
+Hand 3 starts with the stacks left after hand 2. The player has already committed 40, so raising to 150 adds 110. The checker rejects this same reply if an earlier hand is missing from the input.
