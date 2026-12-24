@@ -4,7 +4,7 @@ All In is a project to train a language model to play **heads-up no-limit Texas 
 
 The main research question is whether training a model on poker decisions and then letting it play simulated matches improves its results against unfamiliar opponents. A second question is how much the model gains from remembering earlier hands.
 
-**Available today.** You can set up Python, [inspect a turn input](docs/turn-input.md) and [check a model response against that turn](docs/action-response.md#check-a-response-locally). The simulator, trained player, evaluation tools, and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
+**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match) and [check a model response](docs/action-response.md#check-a-response-locally). The simulator, trained player, evaluation tools, and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
 
 [Quick start](#quick-start) · [Gameplay](#how-a-match-will-work) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
 
@@ -88,7 +88,9 @@ For a separate example, open the [flop decision in JSON](examples/turn-input/flo
 
 ### Memory and explanations
 
-The model will have access to the full visible history of the current match, including previous bets, results, and cards revealed at showdown. A new match starts with empty history. The current schema accepts only an empty list of previous hands. [ALLIN-7](https://linear.app/gavin-zhao/issue/ALLIN-7/define-what-the-bot-can-see-from-earlier-hands) will define the history format. The runner keeps a separate private replay log so that unrevealed cards and future events stay out of the model’s input.
+Every turn includes **the entire player-visible match so far**. On [hand 1](examples/turn-input/match-start.json), `match_history` is empty. On [hand 3](examples/turn-input/match-hand-3.json), it contains the full actions and results of both earlier hands. The model sees the opponent's cards from the showdown in hand 1. The cards folded in hand 2 stay hidden. A new match clears the history.
+
+The model receives raw hands without opponent statistics, style labels or summaries. The [history checker](docs/match-history.md#validate-a-snapshot) rejects missing or out-of-order hands and keeps private replay data separate. The future runner must flag a context limit before sending an incomplete match.
 
 During play, the model returns just its decision. After a hand, the player can select **Explain this play** to review an action. The explanation uses the saved information available at that turn. For example, an explanation of a flop bet can discuss an opponent’s earlier raises, but it cannot use the river card or the eventual winner.
 
@@ -148,7 +150,7 @@ For **geometric sizing**, plan bets across several streets at a similar fraction
 
 ### 5. Opponent modeling
 
-Count behavior only when the opponent had the opportunity to act. Keep the number of observations alongside each rate.
+The model will practice deriving these measures from raw hands. Only count situations where the opponent could take the action. Keep the observation counts and reference rates in the exercise answers and evaluation data, outside the player's decision input.
 
 | Evidence | What to infer |
 | --- | --- |
@@ -217,7 +219,7 @@ Save a checkpoint at each stage. Compare them under identical conditions and car
 
 ### Learning through play
 
-5. **Test memory with fixed weights.** Play paired matches with and without earlier hands. This isolates what the model can learn about its opponent during play.
+5. **Test memory with fixed weights.** Play paired matches with and without earlier hands. This isolates what the model can learn about its opponent during play. The history-free condition is an evaluation control only. The playable version always receives the full match.
 6. **Train from simulated returns.** In reinforcement learning, chips won or lost, expressed in big blinds, provide feedback on decisions. Start with scripted opponents and add self-play against frozen copies of earlier models. Rotate seats, opponents and stack depths. Check reward calculations on wins, losses, ties and returned bets before updating any weights.
 7. **Improve one weakness at a time.** Replay a recurring development error, rule out an engine or data bug, and create verified examples and counterexamples. Train a candidate and compare it with the current model. Advance it to a separate release test only if the results justify it. Keep the previous version ready for rollback.
 
@@ -249,7 +251,7 @@ The main match metric is **big blinds won per 100 hands (bb/100)**. Winning 30 c
 
 ## Repository layout
 
-The [turn input schema](schemas/turn-input.schema.json) defines what the player sees. The [action response schema](schemas/action-response.schema.json) defines what it can send back. The [checker](scripts/validate_action.py) applies both to [paired examples](docs/action-response.md#valid-decisions).
+The [turn input schema](schemas/turn-input.schema.json) defines what the player sees. The [match history guide](docs/match-history.md) explains how earlier hands are included. The [action response schema](schemas/action-response.schema.json) defines what the player can send back. The [checker](scripts/validate_action.py) applies both to [paired examples](docs/action-response.md#valid-decisions).
 
 The following directories are **planned**.
 

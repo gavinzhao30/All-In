@@ -24,13 +24,7 @@
       "required": ["hole_cards"],
       "properties": {
         "remaining_stack": { "$ref": "#/$defs/positiveChips" },
-        "hole_cards": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/card" },
-          "minItems": 2,
-          "maxItems": 2,
-          "uniqueItems": true
-        }
+        "hole_cards": { "$ref": "#/$defs/holeCards" }
       }
     },
     "opponent": {
@@ -61,6 +55,39 @@
       ]
     },
     "action_history": {
+      "$ref": "#/$defs/actions",
+      "not": { "contains": { "$ref": "#/$defs/fold" } }
+    },
+    "legal_actions": { "$ref": "#/$defs/legalActions" },
+    "match_history": {
+      "description": "All completed hands in this match, oldest first, from the acting player's perspective.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/completedHand" }
+    }
+  },
+  "allOf": [
+    { "$ref": "#/$defs/oppositeSeats" },
+    {
+      "if": { "properties": { "game": { "properties": { "hand_number": { "const": 1 } } } } },
+      "then": { "properties": { "match_history": { "maxItems": 0 } } },
+      "else": { "properties": { "match_history": { "minItems": 1 } } }
+    }
+  ],
+  "$defs": {
+    "oppositeSeats": {
+      "if": { "properties": { "player": { "properties": { "position": { "const": "BTN" } } } } },
+      "then": { "properties": { "opponent": { "properties": { "position": { "const": "BB" } } } } },
+      "else": { "properties": { "opponent": { "properties": { "position": { "const": "BTN" } } } } }
+    },
+    "holeCards": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/card" },
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "fold": { "properties": { "action": { "const": "fold" } } },
+    "actions": {
       "type": "array",
       "minItems": 2,
       "prefixItems": [
@@ -75,19 +102,70 @@
       ],
       "items": {
         "$ref": "#/$defs/event",
-        "properties": { "action": { "enum": ["check", "call", "bet", "raise"] } }
+        "properties": { "action": { "enum": ["check", "call", "bet", "raise", "fold"] } }
       }
     },
-    "legal_actions": { "$ref": "#/$defs/legalActions" },
-    "match_history": {
-      "description": "Reserved for completed, player-visible hands. This version supports empty history only.",
-      "const": []
-    }
-  },
-  "if": { "properties": { "player": { "properties": { "position": { "const": "BTN" } } } } },
-  "then": { "properties": { "opponent": { "properties": { "position": { "const": "BB" } } } } },
-  "else": { "properties": { "opponent": { "properties": { "position": { "const": "BTN" } } } } },
-  "$defs": {
+    "pastSeat": {
+      "type": "object",
+      "required": ["position", "starting_stack", "ending_stack"],
+      "properties": {
+        "position": { "enum": ["BTN", "BB"] },
+        "starting_stack": { "$ref": "#/$defs/positiveChips" },
+        "ending_stack": { "$ref": "#/$defs/chips" }
+      }
+    },
+    "completedHand": {
+      "$ref": "#/$defs/oppositeSeats",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hand_number", "player", "opponent", "community_cards", "action_history", "result"],
+      "properties": {
+        "hand_number": { "type": "integer", "minimum": 1 },
+        "player": {
+          "$ref": "#/$defs/pastSeat",
+          "unevaluatedProperties": false,
+          "required": ["hole_cards"],
+          "properties": { "hole_cards": { "$ref": "#/$defs/holeCards" } }
+        },
+        "opponent": {
+          "$ref": "#/$defs/pastSeat",
+          "unevaluatedProperties": false,
+          "properties": { "revealed_hole_cards": { "$ref": "#/$defs/holeCards" } }
+        },
+        "community_cards": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/card" },
+          "uniqueItems": true,
+          "maxItems": 5,
+          "not": { "minItems": 1, "maxItems": 2 }
+        },
+        "action_history": { "$ref": "#/$defs/actions" },
+        "result": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["winner", "final_pot", "player_net", "showdown"],
+          "properties": {
+            "winner": { "enum": ["player", "opponent", "split"] },
+            "final_pot": { "$ref": "#/$defs/positiveChips" },
+            "player_net": { "type": "integer" },
+            "showdown": { "type": "boolean" }
+          }
+        }
+      },
+      "if": { "properties": { "result": { "properties": { "showdown": { "const": true } } } } },
+      "then": {
+        "properties": {
+          "community_cards": { "minItems": 5 },
+          "action_history": { "not": { "contains": { "$ref": "#/$defs/fold" } } }
+        }
+      },
+      "else": {
+        "properties": {
+          "opponent": { "properties": { "revealed_hole_cards": false } },
+          "action_history": { "contains": { "$ref": "#/$defs/fold" }, "maxContains": 1 }
+        }
+      }
+    },
     "chips": { "type": "integer", "minimum": 0 },
     "positiveChips": { "type": "integer", "minimum": 1 },
     "card": { "type": "string", "pattern": "^[2-9TJQKA][cdhs]$", "maxLength": 2 },
@@ -110,13 +188,13 @@
       "properties": {
         "street": { "$ref": "#/$defs/street" },
         "actor": { "enum": ["player", "opponent"] },
-        "action": { "enum": ["post_small_blind", "post_big_blind", "check", "call", "bet", "raise"] },
+        "action": { "enum": ["post_small_blind", "post_big_blind", "check", "call", "bet", "raise", "fold"] },
         "amount": {
           "description": "Actor's total commitment on this street immediately after the action.",
           "$ref": "#/$defs/positiveChips"
         }
       },
-      "if": { "properties": { "action": { "enum": ["check", "call"] } } },
+      "if": { "properties": { "action": { "enum": ["check", "call", "fold"] } } },
       "then": { "not": { "required": ["amount"] } },
       "else": { "required": ["amount"] }
     },

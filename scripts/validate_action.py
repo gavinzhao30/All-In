@@ -1,51 +1,22 @@
 """Check a saved action against a turn without applying it to a game."""
 
 import argparse
-import json
 from pathlib import Path
-from typing import Never
 
-from jsonschema import Draft202012Validator, ValidationError
+from jsonschema import ValidationError
 
-
-SCHEMAS = Path(__file__).resolve().parents[1] / "schemas"
-
-
-def _unique_fields(pairs: list[tuple[str, object]]) -> dict:
-    fields = {}
-    for key, value in pairs:
-        if key in fields:
-            raise ValueError(f"Duplicate JSON field: {key}")
-        fields[key] = value
-    return fields
+if __package__:
+    from .validate_history import TURN, parse_json, validate_turn, validator
+else:  # Direct invocation from the repository root.
+    from validate_history import TURN, parse_json, validate_turn, validator
 
 
-def _reject_number(token: str) -> Never:
-    raise ValueError(f"Expected a whole number written as an integer, got {token}")
-
-
-def parse_json(text: str):
-    # Do not silently keep the last of two actions or round a fractional chip.
-    return json.loads(
-        text,
-        object_pairs_hook=_unique_fields,
-        parse_float=_reject_number,
-        parse_constant=_reject_number,
-    )
-
-
-def _validator(name: str) -> Draft202012Validator:
-    schema = json.loads((SCHEMAS / name).read_text(encoding="utf-8"))
-    return Draft202012Validator(schema)
-
-
-TURN = _validator("turn-input.schema.json")
-RESPONSE = _validator("action-response.schema.json")
+RESPONSE = validator("action-response.schema.json")
 
 
 def chips_added(turn: dict, response: dict) -> int:
     """Validate both objects and return the additional chips for this decision."""
-    TURN.validate(turn)
+    validate_turn(turn)
     RESPONSE.validate(response)
     legal = turn["legal_actions"]
     action = response["action"]

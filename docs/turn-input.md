@@ -64,7 +64,7 @@ Both seats have the same public fields. Only `player` has `hole_cards`. Each sea
 
 A fold ends a heads-up hand, so it can be a current choice but cannot precede another decision in the same hand.
 
-`match_history` is an empty array on the first hand. The current schema reserves this field for [ALLIN-7](https://linear.app/gavin-zhao/issue/ALLIN-7/define-what-the-bot-can-see-from-earlier-hands) and accepts only `[]`. Earlier hands will eventually include only information visible to the player.
+`match_history` contains every completed hand in this match, oldest first. On hand 1 it is `[]`. On hand N it contains exactly hands 1 through N − 1. Each completed hand includes the player’s own cards, any opponent cards shown at showdown, the visible board, all actions and the result. A final fold can occur in a completed hand. See the [match history guide](match-history.md) and [hand 3 example](../examples/turn-input/match-hand-3.json).
 
 Keep the opponent’s unrevealed cards, the deck, future actions, and the current hand’s result in the private game record. Keep strategy references, equity calculations, and target actions outside the input so the model makes its own decision.
 
@@ -107,4 +107,4 @@ validate(json.loads(sample.read_text()), json.loads(schema.read_text()))
 
 Success returns you to the prompt without an error. Use `exit()` to leave Python. The schema checks field names, types, card notation, board length, event shapes, and the presence of sizing bounds. It rejects extra fields such as `opponent.hole_cards`.
 
-Before accepting a new position, replay the events as in the table above. Check action order and street transitions, uniqueness across hole and board cards, the pot and stack totals, and the exact legal sizes. These checks depend on the relationship between fields and on the rules of the game.
+Run the [history checker](match-history.md#validate-a-snapshot) to check chronology, visible card uniqueness, action order, the pot and stack balances across hands. The rules engine must still confirm the exact legal sizes and showdown winners.
