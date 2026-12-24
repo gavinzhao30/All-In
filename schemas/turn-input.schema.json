@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "All In turn input",
+  "description": "A heads-up cash-game decision from the perspective of the player about to act. All amounts are in chips.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["game", "player", "opponent", "table", "action_history", "legal_actions", "match_history"],
+  "properties": {
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["variant", "format", "hand_number", "small_blind", "big_blind"],
+      "properties": {
+        "variant": { "const": "heads_up_no_limit_holdem" },
+        "format": { "const": "cash" },
+        "hand_number": { "type": "integer", "minimum": 1 },
+        "small_blind": { "$ref": "#/$defs/positiveChips" },
+        "big_blind": { "$ref": "#/$defs/positiveChips" }
+      }
+    },
+    "player": {
+      "$ref": "#/$defs/seat",
+      "unevaluatedProperties": false,
+      "required": ["hole_cards"],
+      "properties": {
+        "remaining_stack": { "$ref": "#/$defs/positiveChips" },
+        "hole_cards": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/card" },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        }
+      }
+    },
+    "opponent": {
+      "$ref": "#/$defs/seat",
+      "unevaluatedProperties": false
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["street", "community_cards", "pot"],
+      "properties": {
+        "street": { "$ref": "#/$defs/street" },
+        "community_cards": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/card" },
+          "uniqueItems": true
+        },
+        "pot": {
+          "description": "Includes all outstanding wagers and blinds.",
+          "$ref": "#/$defs/positiveChips"
+        }
+      },
+      "oneOf": [
+        { "properties": { "street": { "const": "preflop" }, "community_cards": { "maxItems": 0 } } },
+        { "properties": { "street": { "const": "flop" }, "community_cards": { "minItems": 3, "maxItems": 3 } } },
+        { "properties": { "street": { "const": "turn" }, "community_cards": { "minItems": 4, "maxItems": 4 } } },
+        { "properties": { "street": { "const": "river" }, "community_cards": { "minItems": 5, "maxItems": 5 } } }
+      ]
+    },
+    "action_history": {
+      "type": "array",
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/event",
+          "properties": { "street": { "const": "preflop" }, "action": { "const": "post_small_blind" } }
+        },
+        {
+          "$ref": "#/$defs/event",
+          "properties": { "street": { "const": "preflop" }, "action": { "const": "post_big_blind" } }
+        }
+      ],
+      "items": {
+        "$ref": "#/$defs/event",
+        "properties": { "action": { "enum": ["check", "call", "bet", "raise"] } }
+      }
+    },
+    "legal_actions": { "$ref": "#/$defs/legalActions" },
+    "match_history": {
+      "description": "Reserved for completed, player-visible hands. This version supports empty history only.",
+      "const": []
+    }
+  },
+  "if": { "properties": { "player": { "properties": { "position": { "const": "BTN" } } } } },
+  "then": { "properties": { "opponent": { "properties": { "position": { "const": "BB" } } } } },
+  "else": { "properties": { "opponent": { "properties": { "position": { "const": "BTN" } } } } },
+  "$defs": {
+    "chips": { "type": "integer", "minimum": 0 },
+    "positiveChips": { "type": "integer", "minimum": 1 },
+    "card": { "type": "string", "pattern": "^[2-9TJQKA][cdhs]$", "maxLength": 2 },
+    "street": { "enum": ["preflop", "flop", "turn", "river"] },
+    "seat": {
+      "type": "object",
+      "required": ["position", "starting_stack", "remaining_stack", "committed_this_street", "committed_this_hand"],
+      "properties": {
+        "position": { "enum": ["BTN", "BB"] },
+        "starting_stack": { "$ref": "#/$defs/positiveChips" },
+        "remaining_stack": { "$ref": "#/$defs/chips" },
+        "committed_this_street": { "$ref": "#/$defs/chips" },
+        "committed_this_hand": { "$ref": "#/$defs/chips" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["street", "actor", "action"],
+      "properties": {
+        "street": { "$ref": "#/$defs/street" },
+        "actor": { "enum": ["player", "opponent"] },
+        "action": { "enum": ["post_small_blind", "post_big_blind", "check", "call", "bet", "raise"] },
+        "amount": {
+          "description": "Actor's total commitment on this street immediately after the action.",
+          "$ref": "#/$defs/positiveChips"
+        }
+      },
+      "if": { "properties": { "action": { "enum": ["check", "call"] } } },
+      "then": { "not": { "required": ["amount"] } },
+      "else": { "required": ["amount"] }
+    },
+    "legalActions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "amount_to_match", "call_cost", "call_is_all_in", "all_in_available"],
+      "properties": {
+        "available": { "type": "array", "minItems": 2, "uniqueItems": true },
+        "amount_to_match": { "$ref": "#/$defs/chips" },
+        "call_cost": { "$ref": "#/$defs/chips" },
+        "call_is_all_in": { "type": "boolean" },
+        "all_in_available": { "type": "boolean" },
+        "min_bet_amount": { "$ref": "#/$defs/positiveChips" },
+        "max_bet_amount": { "$ref": "#/$defs/positiveChips" },
+        "min_raise_amount": { "$ref": "#/$defs/positiveChips" },
+        "max_raise_amount": { "$ref": "#/$defs/positiveChips" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "amount_to_match": { "const": 0 } } },
+          "then": {
+            "properties": {
+              "available": {
+                "items": { "enum": ["check", "bet", "raise"] },
+                "contains": { "const": "check" },
+                "maxItems": 2
+              },
+              "call_cost": { "const": 0 },
+              "call_is_all_in": { "const": false }
+            }
+          },
+          "else": {
+            "properties": {
+              "available": {
+                "items": { "enum": ["fold", "call", "raise"] },
+                "allOf": [
+                  { "contains": { "const": "fold" } },
+                  { "contains": { "const": "call" } }
+                ]
+              },
+              "call_cost": { "minimum": 1 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "call_is_all_in": { "const": true } } },
+          "then": {
+            "properties": {
+              "available": { "maxItems": 2 },
+              "all_in_available": { "const": true }
+            }
+          },
+          "else": {
+            "if": { "properties": { "available": { "items": { "enum": ["fold", "call"] } } } },
+            "then": { "properties": { "all_in_available": { "const": false } } }
+          }
+        },
+        {
+          "if": { "properties": { "available": { "contains": { "const": "bet" } } } },
+          "then": { "required": ["min_bet_amount", "max_bet_amount"] },
+          "else": { "properties": { "min_bet_amount": false, "max_bet_amount": false } }
+        },
+        {
+          "if": { "properties": { "available": { "contains": { "const": "raise" } } } },
+          "then": { "required": ["min_raise_amount", "max_raise_amount"] },
+          "else": { "properties": { "min_raise_amount": false, "max_raise_amount": false } }
+        }
+      ]
+    }
+  }
+}

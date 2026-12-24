@@ -4,7 +4,7 @@ All In is a project to train a language model to play **heads-up no-limit Texas 
 
 The main research question is whether training a model on poker decisions and then letting it play simulated matches improves its results against unfamiliar opponents. A second question is how much the model gains from remembering earlier hands.
 
-**Available today.** You can clone the repository and verify a Python environment. The simulator, trained player, evaluation tools, and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
+**Available today.** You can set up Python and [inspect a complete turn input](docs/turn-input.md). The simulator, trained player, evaluation tools, and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
 
 [Quick start](#quick-start) · [Gameplay](#how-a-match-will-work) · [Training](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
 
@@ -72,7 +72,7 @@ The runner submits the choice to PokerKit. If the reply is malformed or illegal,
 
 Suppose both players start with 1,000 chips. The model posts the small blind of 5 and the opponent posts the big blind of 10. The pot is 15. The model acts first and chooses to raise to **37 chips**.
 
-The proposed `raise_to` field means the player’s total contribution for this betting round. The model has already posted 5, so it adds 32 more.
+For a bet or raise, `amount` is the player’s total contribution for this betting round after the action. Here `amount` is 37. The model has already posted 5, so it adds 32 more.
 
 | Quantity | Calculation | Result |
 | --- | --- | ---: |
@@ -80,7 +80,7 @@ The proposed `raise_to` field means the player’s total contribution for this b
 | Pot after the raise | 15 + 32 | 47 |
 | Opponent’s cost to call | 37 − 10 | 27 |
 
-This example illustrates the sizing convention. The [model interface](https://linear.app/gavin-zhao/issue/ALLIN-4/define-one-format-for-poker-decisions) is still being defined.
+For a separate example, see the [flop decision in JSON](examples/turn-input/flop-facing-bet.json) and [the chip calculations](docs/turn-input.md#reconstruct-the-hand).
 
 ### Memory and explanations
 
@@ -126,7 +126,7 @@ Benchmark positions, held-out matches, and evaluation opponents stay separate fr
 
 ## Repository layout
 
-The repository currently contains this README and `.gitignore`. The following directories are **planned**.
+The [turn input guide](docs/turn-input.md) explains the [JSON Schema](schemas/turn-input.schema.json) and [sample hand](examples/turn-input/flop-facing-bet.json). The following directories are **planned**.
 
 | Path | Purpose |
 | --- | --- |
