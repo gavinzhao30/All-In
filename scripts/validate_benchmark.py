@@ -1,4 +1,4 @@
-"""Audit the v1 preflop files. This script never queries a model."""
+"""Audit the frozen v1 benchmark. This script never queries a model."""
 
 import argparse
 from collections import Counter
@@ -11,9 +11,11 @@ from jsonschema import ValidationError
 
 if __package__:
     from .generate_preflop import CATEGORIES, DEFAULT_OUTPUT, SEED, digest
+    from .validate_postflop import FROZEN_V1, read, validate_postflop
     from .validate_history import parse_json, validate_turn, validator
 else:
     from generate_preflop import CATEGORIES, DEFAULT_OUTPUT, SEED, digest
+    from validate_postflop import FROZEN_V1, read, validate_postflop
     from validate_history import parse_json, validate_turn, validator
 
 
@@ -194,13 +196,30 @@ def validate_benchmark(root: Path = DEFAULT_OUTPUT, *, pokerkit=False):
     return entries
 
 
+def validate_complete(root: Path = DEFAULT_OUTPUT, *, pokerkit=False):
+    validate_benchmark(root, pokerkit=pokerkit)
+    pre = read(root / "preflop-manifest.json")
+    post = validate_postflop(root, pokerkit=pokerkit)
+    combined = read(root / "benchmark-manifest.json")
+    entries = pre["cases"] + post["cases"]
+    require(len({e["id"] for e in entries}) == len({e["sha256"] for e in entries}) == 100,
+            "expected 100 unique IDs and inputs")
+    require(combined["cases"] == entries, "combined index differs from the two parts")
+    for name, part in (("preflop", pre), ("postflop", post)):
+        require(combined["parts"][name]["sha256"] == digest(part), f"{name} manifest drift")
+    require(digest(combined) == FROZEN_V1, "frozen v1 digest mismatch")
+    return entries
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--pokerkit", action="store_true", help="also replay with PokerKit")
+    parser.add_argument("--preflop-only", action="store_true", help="audit just the 25 preflop files")
     args = parser.parse_args()
     try:
-        entries = validate_benchmark(args.root, pokerkit=args.pokerkit)
+        audit = validate_benchmark if args.preflop_only else validate_complete
+        entries = audit(args.root, pokerkit=args.pokerkit)
     except (OSError, ValueError, ValidationError, ImportError) as error:
         parser.error(str(error))
     references = sum(e["scoring"] == "strategy" for e in entries)

@@ -1,0 +1,83 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 5,
+    "big_blind": 10
+  },
+  "table": {
+    "street": "flop",
+    "community_cards": [
+      "Qc",
+      "8d",
+      "3s"
+    ],
+    "pot": 125
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_small_blind",
+      "amount": 5
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_big_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 25
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 75
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "fold",
+      "call"
+    ],
+    "amount_to_match": 75,
+    "call_cost": 75,
+    "call_is_all_in": true,
+    "all_in_available": true
+  },
+  "match_history": [],
+  "player": {
+    "position": "BB",
+    "starting_stack": 100,
+    "remaining_stack": 75,
+    "committed_this_street": 0,
+    "committed_this_hand": 25,
+    "hole_cards": [
+      "Qh",
+      "Qs"
+    ]
+  },
+  "opponent": {
+    "position": "BTN",
+    "starting_stack": 100,
+    "remaining_stack": 0,
+    "committed_this_street": 75,
+    "committed_this_hand": 100
+  }
+}

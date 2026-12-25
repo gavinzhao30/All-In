@@ -4,13 +4,13 @@ All In is a project to train a language model to play **heads-up no-limit Texas 
 
 The main research question is whether training a model on poker decisions and then letting it play simulated matches improves its results against unfamiliar opponents. A second question is how much the model gains from remembering earlier hands.
 
-**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [verify 25 preflop benchmark positions](docs/preflop-benchmark.md). The full simulator, trained player, model evaluations and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
+**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [verify all 100 frozen benchmark positions](docs/postflop-benchmark.md#verify-and-reproduce). The full simulator, trained player, model evaluations and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
 
-[Quick start](#quick-start) · [Gameplay](#how-a-match-will-work) · [Preflop benchmark](docs/preflop-benchmark.md) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
+[Quick start](#quick-start) · [Gameplay](#how-a-match-will-work) · [Benchmark v1](docs/postflop-benchmark.md) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
 
 ## Quick start
 
-You’ll need **Git**, access to this private GitHub repository, and **Python 3.14** with the `venv` module. The setup below uses only the Python standard library. The optional [response checker and tests](docs/action-response.md#check-a-response-locally) also use `jsonschema`. Neither step needs a GPU or an API key.
+You’ll need **Git**, access to this private GitHub repository, and **Python 3.14** with the `venv` module. The setup below uses only the Python standard library. The [response checker](docs/action-response.md#check-a-response-locally) uses `jsonschema`. Install [PokerKit for full benchmark verification](docs/postflop-benchmark.md#verify-and-reproduce). These checks need neither a GPU nor an API key.
 
 ### 1. Clone the repository
 
@@ -237,11 +237,11 @@ Before training, [record the comparison protocol](https://linear.app/gavin-zhao/
 
 ### OpenAI comparison
 
-The default benchmark will contain **100 positions**. The [25 preflop cases](docs/preflop-benchmark.md#position-index) are ready. The 75 postflop cases and final combined set are planned. No model calls are needed to [validate the preflop cases locally](docs/preflop-benchmark.md#verify-or-reproduce).
+**All In Benchmark v1 is frozen at 100 decisions.** There are 25 cases each for [preflop](docs/preflop-benchmark.md#position-index), [flop](docs/postflop-benchmark.md#flop), [turn](docs/postflop-benchmark.md#turn) and [river](docs/postflop-benchmark.md#river). The set includes eight controlled comparisons across the four streets. Four pairs vary only the raw match history. [Verify or reproduce the set locally](docs/postflop-benchmark.md#verify-and-reproduce) without model calls.
 
-The preflop set includes two controlled comparisons. One changes the price of a call and the other changes the opponent’s raw match history. All 25 cases test legality. [PF-025](docs/preflop-benchmark.md#pf-025-strategy-reference) also has a mathematically verified action. Keep the [evaluation manifest](benchmarks/v1/preflop-manifest.json) separate from model inputs. Exclude all benchmark examples from training.
+Use the [combined manifest](benchmarks/v1/benchmark-manifest.json) to select cases. Send only the individual turn JSON to the model. Keep all benchmark positions, histories and variants out of training. All 100 cases test legality. [PF-025](docs/preflop-benchmark.md#pf-025-strategy-reference) and [ten postflop cases](docs/postflop-benchmark.md#strategy-references) also have verified strategy references. **All 11 favor calling**, so report these as a narrow call test. The other 89 cases have no verified strategic answer.
 
-Start with a **10-position OpenAI pilot** covering all four streets. In [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11/run-a-10-position-pilot), record actual cost, tokens and latency, then estimate the total and remaining spend for both 100 and 1,000 positions. **Ask Gavin which size to use before running the remaining requests.** If a pilot case informs prompt tuning, reserve it for development and replace it in the held-out set.
+Start with a **10-position OpenAI pilot** covering all four streets. In [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11/run-a-10-position-pilot), record actual cost, tokens and latency, then estimate the total and remaining spend for both 100 and 1,000 positions. **Ask Gavin which size to use before running the remaining requests.** If a pilot case informs prompt tuning, reserve it for development and replace it in a new version of the held-out set. Keep the original v1 files unchanged.
 
 Use the OpenAI model as a comparison point and independently verified solutions to judge strategy. Run the original and trained Qwen models on the same fixed cases. Check legality on every case and report how many have a trusted strategy reference. A legal bet outside a solver’s available sizes remains legal even when its strategic value is unknown.
 

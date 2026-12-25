@@ -1,0 +1,114 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 10,
+    "big_blind": 20
+  },
+  "table": {
+    "street": "river",
+    "community_cards": [
+      "Ac",
+      "Td",
+      "7h",
+      "Qc",
+      "9s"
+    ],
+    "pot": 333
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_small_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_big_blind",
+      "amount": 20
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 50
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 40
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "turn",
+      "actor": "opponent",
+      "action": "check"
+    },
+    {
+      "street": "river",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "river",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 153
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "fold",
+      "call",
+      "raise"
+    ],
+    "amount_to_match": 153,
+    "call_cost": 153,
+    "call_is_all_in": false,
+    "all_in_available": true,
+    "min_raise_amount": 306,
+    "max_raise_amount": 550
+  },
+  "match_history": [],
+  "player": {
+    "position": "BB",
+    "starting_stack": 640,
+    "remaining_stack": 550,
+    "committed_this_street": 0,
+    "committed_this_hand": 90,
+    "hole_cards": [
+      "Ad",
+      "5d"
+    ]
+  },
+  "opponent": {
+    "position": "BTN",
+    "starting_stack": 640,
+    "remaining_stack": 397,
+    "committed_this_street": 153,
+    "committed_this_hand": 243
+  }
+}

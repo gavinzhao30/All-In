@@ -1,0 +1,86 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 5,
+    "big_blind": 10
+  },
+  "table": {
+    "street": "flop",
+    "community_cards": [
+      "9h",
+      "6d",
+      "2h"
+    ],
+    "pot": 101
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_small_blind",
+      "amount": 5
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_big_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 30
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 41
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "fold",
+      "call",
+      "raise"
+    ],
+    "amount_to_match": 41,
+    "call_cost": 41,
+    "call_is_all_in": false,
+    "all_in_available": true,
+    "min_raise_amount": 82,
+    "max_raise_amount": 1700
+  },
+  "match_history": [],
+  "player": {
+    "position": "BB",
+    "starting_stack": 1730,
+    "remaining_stack": 1700,
+    "committed_this_street": 0,
+    "committed_this_hand": 30,
+    "hole_cards": [
+      "8c",
+      "7c"
+    ]
+  },
+  "opponent": {
+    "position": "BTN",
+    "starting_stack": 1730,
+    "remaining_stack": 1659,
+    "committed_this_street": 41,
+    "committed_this_hand": 71
+  }
+}

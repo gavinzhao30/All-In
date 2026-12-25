@@ -1,0 +1,111 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 5,
+    "big_blind": 10
+  },
+  "table": {
+    "street": "river",
+    "community_cards": [
+      "Ad",
+      "Kc",
+      "Qh",
+      "Js",
+      "Tc"
+    ],
+    "pot": 150
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_small_blind",
+      "amount": 5
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_big_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 20
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "check"
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "turn",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 30
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "river",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "river",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 50
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "fold",
+      "call"
+    ],
+    "amount_to_match": 50,
+    "call_cost": 50,
+    "call_is_all_in": true,
+    "all_in_available": true
+  },
+  "match_history": [],
+  "player": {
+    "position": "BB",
+    "starting_stack": 100,
+    "remaining_stack": 50,
+    "committed_this_street": 0,
+    "committed_this_hand": 50,
+    "hole_cards": [
+      "4h",
+      "3s"
+    ]
+  },
+  "opponent": {
+    "position": "BTN",
+    "starting_stack": 100,
+    "remaining_stack": 0,
+    "committed_this_street": 50,
+    "committed_this_hand": 100
+  }
+}

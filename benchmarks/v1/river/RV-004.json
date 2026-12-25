@@ -1,0 +1,97 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 20,
+    "big_blind": 40
+  },
+  "table": {
+    "street": "river",
+    "community_cards": [
+      "9h",
+      "6d",
+      "Ks",
+      "5s",
+      "2c"
+    ],
+    "pot": 648
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_small_blind",
+      "amount": 20
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_big_blind",
+      "amount": 40
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 100
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "check"
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "bet",
+      "amount": 224
+    },
+    {
+      "street": "turn",
+      "actor": "opponent",
+      "action": "call"
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "check",
+      "bet"
+    ],
+    "amount_to_match": 0,
+    "call_cost": 0,
+    "call_is_all_in": false,
+    "all_in_available": true,
+    "min_bet_amount": 40,
+    "max_bet_amount": 1236
+  },
+  "match_history": [],
+  "player": {
+    "position": "BB",
+    "starting_stack": 1560,
+    "remaining_stack": 1236,
+    "committed_this_street": 0,
+    "committed_this_hand": 324,
+    "hole_cards": [
+      "8c",
+      "7c"
+    ]
+  },
+  "opponent": {
+    "position": "BTN",
+    "starting_stack": 2040,
+    "remaining_stack": 1716,
+    "committed_this_street": 0,
+    "committed_this_hand": 324
+  }
+}

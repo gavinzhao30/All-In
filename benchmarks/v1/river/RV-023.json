@@ -1,0 +1,120 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 10,
+    "big_blind": 20
+  },
+  "table": {
+    "street": "river",
+    "community_cards": [
+      "Ac",
+      "8d",
+      "4c",
+      "6s",
+      "3c"
+    ],
+    "pot": 493
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_small_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_big_blind",
+      "amount": 20
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 50
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 50
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "turn",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 124
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "river",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "river",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 45
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "fold",
+      "call",
+      "raise"
+    ],
+    "amount_to_match": 45,
+    "call_cost": 45,
+    "call_is_all_in": false,
+    "all_in_available": true,
+    "min_raise_amount": 90,
+    "max_raise_amount": 856
+  },
+  "match_history": [],
+  "player": {
+    "position": "BB",
+    "starting_stack": 1080,
+    "remaining_stack": 856,
+    "committed_this_street": 0,
+    "committed_this_hand": 224,
+    "hole_cards": [
+      "Ah",
+      "9d"
+    ]
+  },
+  "opponent": {
+    "position": "BTN",
+    "starting_stack": 1080,
+    "remaining_stack": 811,
+    "committed_this_street": 45,
+    "committed_this_hand": 269
+  }
+}

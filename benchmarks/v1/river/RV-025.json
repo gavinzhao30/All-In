@@ -1,0 +1,786 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 9,
+    "small_blind": 5,
+    "big_blind": 10
+  },
+  "table": {
+    "street": "river",
+    "community_cards": [
+      "Jc",
+      "8h",
+      "5d",
+      "3s",
+      "2c"
+    ],
+    "pot": 350
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_small_blind",
+      "amount": 5
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_big_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 25
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 25
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "turn",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 50
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "river",
+      "actor": "player",
+      "action": "check"
+    },
+    {
+      "street": "river",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 150
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "fold",
+      "call",
+      "raise"
+    ],
+    "amount_to_match": 150,
+    "call_cost": 150,
+    "call_is_all_in": false,
+    "all_in_available": true,
+    "min_raise_amount": 300,
+    "max_raise_amount": 900
+  },
+  "match_history": [
+    {
+      "hand_number": 1,
+      "player": {
+        "position": "BB",
+        "hole_cards": [
+          "Qh",
+          "9h"
+        ],
+        "starting_stack": 396,
+        "ending_stack": 491
+      },
+      "opponent": {
+        "position": "BTN",
+        "starting_stack": 1604,
+        "ending_stack": 1509,
+        "revealed_hole_cards": [
+          "Ad",
+          "5d"
+        ]
+      },
+      "community_cards": [
+        "Qd",
+        "7c",
+        "2d",
+        "4s",
+        "9c"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "post_small_blind",
+          "amount": 5
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "post_big_blind",
+          "amount": 10
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "raise",
+          "amount": 25
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "call"
+        },
+        {
+          "street": "flop",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 15
+        },
+        {
+          "street": "flop",
+          "actor": "player",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "actor": "opponent",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 55
+        },
+        {
+          "street": "river",
+          "actor": "player",
+          "action": "call"
+        }
+      ],
+      "result": {
+        "winner": "player",
+        "player_net": 95,
+        "showdown": true,
+        "final_pot": 190
+      }
+    },
+    {
+      "hand_number": 2,
+      "player": {
+        "position": "BTN",
+        "hole_cards": [
+          "Ad",
+          "3c"
+        ],
+        "starting_stack": 491,
+        "ending_stack": 466
+      },
+      "opponent": {
+        "position": "BB",
+        "starting_stack": 1509,
+        "ending_stack": 1534
+      },
+      "community_cards": [],
+      "action_history": [
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "post_small_blind",
+          "amount": 5
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "post_big_blind",
+          "amount": 10
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "raise",
+          "amount": 25
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "raise",
+          "amount": 85
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "fold"
+        }
+      ],
+      "result": {
+        "winner": "opponent",
+        "player_net": -25,
+        "showdown": false,
+        "final_pot": 50
+      }
+    },
+    {
+      "hand_number": 3,
+      "player": {
+        "position": "BB",
+        "hole_cards": [
+          "8h",
+          "8c"
+        ],
+        "starting_stack": 466,
+        "ending_stack": 590
+      },
+      "opponent": {
+        "position": "BTN",
+        "starting_stack": 1534,
+        "ending_stack": 1410,
+        "revealed_hole_cards": [
+          "As",
+          "Jh"
+        ]
+      },
+      "community_cards": [
+        "Th",
+        "8s",
+        "3s",
+        "4d",
+        "Jc"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "post_small_blind",
+          "amount": 5
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "post_big_blind",
+          "amount": 10
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "raise",
+          "amount": 20
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "call"
+        },
+        {
+          "street": "flop",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "actor": "opponent",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 24
+        },
+        {
+          "street": "turn",
+          "actor": "player",
+          "action": "call"
+        },
+        {
+          "street": "river",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 80
+        },
+        {
+          "street": "river",
+          "actor": "player",
+          "action": "call"
+        }
+      ],
+      "result": {
+        "winner": "player",
+        "player_net": 124,
+        "showdown": true,
+        "final_pot": 248
+      }
+    },
+    {
+      "hand_number": 4,
+      "player": {
+        "position": "BTN",
+        "hole_cards": [
+          "7s",
+          "6s"
+        ],
+        "starting_stack": 590,
+        "ending_stack": 565
+      },
+      "opponent": {
+        "position": "BB",
+        "starting_stack": 1410,
+        "ending_stack": 1435
+      },
+      "community_cards": [
+        "Kc",
+        "9d",
+        "2h"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "post_small_blind",
+          "amount": 5
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "post_big_blind",
+          "amount": 10
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "raise",
+          "amount": 25
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "call"
+        },
+        {
+          "street": "flop",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 31
+        },
+        {
+          "street": "flop",
+          "actor": "player",
+          "action": "fold"
+        }
+      ],
+      "result": {
+        "winner": "opponent",
+        "player_net": -25,
+        "showdown": false,
+        "final_pot": 50
+      }
+    },
+    {
+      "hand_number": 5,
+      "player": {
+        "position": "BB",
+        "hole_cards": [
+          "Kh",
+          "6s"
+        ],
+        "starting_stack": 565,
+        "ending_stack": 795
+      },
+      "opponent": {
+        "position": "BTN",
+        "starting_stack": 1435,
+        "ending_stack": 1205,
+        "revealed_hole_cards": [
+          "Ks",
+          "Qh"
+        ]
+      },
+      "community_cards": [
+        "Kc",
+        "6d",
+        "2h",
+        "9d",
+        "3c"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "post_small_blind",
+          "amount": 5
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "post_big_blind",
+          "amount": 10
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "raise",
+          "amount": 25
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "call"
+        },
+        {
+          "street": "flop",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 22
+        },
+        {
+          "street": "flop",
+          "actor": "player",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 58
+        },
+        {
+          "street": "turn",
+          "actor": "player",
+          "action": "call"
+        },
+        {
+          "street": "river",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 125
+        },
+        {
+          "street": "river",
+          "actor": "player",
+          "action": "call"
+        }
+      ],
+      "result": {
+        "winner": "player",
+        "player_net": 230,
+        "showdown": true,
+        "final_pot": 460
+      }
+    },
+    {
+      "hand_number": 6,
+      "player": {
+        "position": "BTN",
+        "hole_cards": [
+          "Kc",
+          "Qc"
+        ],
+        "starting_stack": 795,
+        "ending_stack": 890
+      },
+      "opponent": {
+        "position": "BB",
+        "starting_stack": 1205,
+        "ending_stack": 1110
+      },
+      "community_cards": [],
+      "action_history": [
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "post_small_blind",
+          "amount": 5
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "post_big_blind",
+          "amount": 10
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "raise",
+          "amount": 30
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "raise",
+          "amount": 95
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "raise",
+          "amount": 214
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "fold"
+        }
+      ],
+      "result": {
+        "winner": "player",
+        "player_net": 95,
+        "showdown": false,
+        "final_pot": 190
+      }
+    },
+    {
+      "hand_number": 7,
+      "player": {
+        "position": "BB",
+        "hole_cards": [
+          "Jc",
+          "Qh"
+        ],
+        "starting_stack": 890,
+        "ending_stack": 1020
+      },
+      "opponent": {
+        "position": "BTN",
+        "starting_stack": 1110,
+        "ending_stack": 980,
+        "revealed_hole_cards": [
+          "Kd",
+          "Qc"
+        ]
+      },
+      "community_cards": [
+        "Jh",
+        "6c",
+        "4c",
+        "Qs",
+        "3d"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "post_small_blind",
+          "amount": 5
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "post_big_blind",
+          "amount": 10
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "raise",
+          "amount": 30
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "call"
+        },
+        {
+          "street": "flop",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 25
+        },
+        {
+          "street": "flop",
+          "actor": "player",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "actor": "opponent",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 75
+        },
+        {
+          "street": "river",
+          "actor": "player",
+          "action": "call"
+        }
+      ],
+      "result": {
+        "winner": "player",
+        "player_net": 130,
+        "showdown": true,
+        "final_pot": 260
+      }
+    },
+    {
+      "hand_number": 8,
+      "player": {
+        "position": "BTN",
+        "hole_cards": [
+          "5d",
+          "5h"
+        ],
+        "starting_stack": 1020,
+        "ending_stack": 1000
+      },
+      "opponent": {
+        "position": "BB",
+        "starting_stack": 980,
+        "ending_stack": 1000
+      },
+      "community_cards": [
+        "Ah",
+        "Tc",
+        "4h",
+        "Qs"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "post_small_blind",
+          "amount": 5
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "post_big_blind",
+          "amount": 10
+        },
+        {
+          "street": "preflop",
+          "actor": "player",
+          "action": "raise",
+          "amount": 20
+        },
+        {
+          "street": "preflop",
+          "actor": "opponent",
+          "action": "call"
+        },
+        {
+          "street": "flop",
+          "actor": "opponent",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "actor": "player",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "actor": "opponent",
+          "action": "bet",
+          "amount": 32
+        },
+        {
+          "street": "turn",
+          "actor": "player",
+          "action": "fold"
+        }
+      ],
+      "result": {
+        "winner": "opponent",
+        "player_net": -20,
+        "showdown": false,
+        "final_pot": 40
+      }
+    }
+  ],
+  "player": {
+    "position": "BB",
+    "starting_stack": 1000,
+    "remaining_stack": 900,
+    "committed_this_street": 0,
+    "committed_this_hand": 100,
+    "hole_cards": [
+      "As",
+      "Jd"
+    ]
+  },
+  "opponent": {
+    "position": "BTN",
+    "starting_stack": 1000,
+    "remaining_stack": 750,
+    "committed_this_street": 150,
+    "committed_this_hand": 250
+  }
+}

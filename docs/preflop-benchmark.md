@@ -1,6 +1,6 @@
 # Preflop benchmark
 
-These 25 saved decisions form the preflop portion of the planned 100-position baseline. Every case is **evaluation only**. The files contain no model responses. The 75 postflop positions and the full benchmark freeze belong to [ALLIN-10](https://linear.app/gavin-zhao/issue/ALLIN-10/assemble-the-postflop-positions).
+These 25 saved decisions form the preflop portion of the [frozen 100-position benchmark](../benchmarks/v1/benchmark-manifest.json). Every case is **evaluation only**. The files contain no model responses. See the [75 postflop positions and full audit](postflop-benchmark.md) for the rest of v1.
 
 ## Use the cases
 
@@ -84,7 +84,7 @@ Run from the repository root using the [Python environment](../README.md#quick-s
 
 ```sh
 python -m pip install "jsonschema>=4.18,<5"
-python scripts/validate_benchmark.py
+python scripts/validate_benchmark.py --preflop-only
 python -m unittest tests.test_preflop_benchmark -v
 ```
 
@@ -94,14 +94,14 @@ For an independent check of the current decisions, install the tested PokerKit v
 
 ```sh
 python -m pip install "pokerkit==0.7.9"
-python scripts/validate_benchmark.py --pokerkit
+python scripts/validate_benchmark.py --preflop-only --pokerkit
 ```
 
 To inspect a new copy without changing the benchmark, generate it under the ignored local runs directory.
 
 ```sh
 python scripts/generate_preflop.py --output runs/preflop-check
-python scripts/validate_benchmark.py --root runs/preflop-check
+python scripts/validate_benchmark.py --preflop-only --root runs/preflop-check
 ```
 
 All of these checks run locally without an API key.

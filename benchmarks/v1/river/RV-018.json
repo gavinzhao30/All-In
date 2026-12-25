@@ -1,0 +1,108 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 5,
+    "big_blind": 10
+  },
+  "table": {
+    "street": "river",
+    "community_cards": [
+      "Kd",
+      "Kh",
+      "7c",
+      "3h",
+      "2d"
+    ],
+    "pot": 1320
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_small_blind",
+      "amount": 5
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_big_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "raise",
+      "amount": 30
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 90
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 64
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "turn",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 166
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "call"
+    },
+    {
+      "street": "river",
+      "actor": "opponent",
+      "action": "bet",
+      "amount": 680
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "fold",
+      "call"
+    ],
+    "amount_to_match": 680,
+    "call_cost": 680,
+    "call_is_all_in": true,
+    "all_in_available": true
+  },
+  "match_history": [],
+  "opponent": {
+    "position": "BB",
+    "starting_stack": 1000,
+    "remaining_stack": 0,
+    "committed_this_street": 680,
+    "committed_this_hand": 1000
+  },
+  "player": {
+    "position": "BTN",
+    "starting_stack": 1000,
+    "remaining_stack": 680,
+    "committed_this_street": 0,
+    "committed_this_hand": 320,
+    "hole_cards": [
+      "Kc",
+      "7s"
+    ]
+  }
+}

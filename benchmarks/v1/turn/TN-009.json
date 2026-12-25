@@ -1,0 +1,109 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 10,
+    "big_blind": 20
+  },
+  "table": {
+    "street": "turn",
+    "community_cards": [
+      "Th",
+      "8d",
+      "3c",
+      "9d"
+    ],
+    "pot": 825
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_small_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_big_blind",
+      "amount": 20
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "raise",
+      "amount": 50
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "call"
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "check"
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "bet",
+      "amount": 46
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "call"
+    },
+    {
+      "street": "turn",
+      "actor": "opponent",
+      "action": "check"
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "bet",
+      "amount": 150
+    },
+    {
+      "street": "turn",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 483
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "fold",
+      "call",
+      "raise"
+    ],
+    "amount_to_match": 333,
+    "call_cost": 333,
+    "call_is_all_in": false,
+    "all_in_available": true,
+    "min_raise_amount": 816,
+    "max_raise_amount": 4604
+  },
+  "match_history": [],
+  "opponent": {
+    "position": "BB",
+    "starting_stack": 4940,
+    "remaining_stack": 4361,
+    "committed_this_street": 483,
+    "committed_this_hand": 579
+  },
+  "player": {
+    "position": "BTN",
+    "starting_stack": 4700,
+    "remaining_stack": 4454,
+    "committed_this_street": 150,
+    "committed_this_hand": 246,
+    "hole_cards": [
+      "Qh",
+      "Jh"
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 5,
+    "big_blind": 10
+  },
+  "table": {
+    "street": "river",
+    "community_cards": [
+      "9h",
+      "7c",
+      "2d",
+      "2c",
+      "Ks"
+    ],
+    "pot": 304
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_small_blind",
+      "amount": 5
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_big_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "raise",
+      "amount": 28
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "call"
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "check"
+    },
+    {
+      "street": "flop",
+      "actor": "player",
+      "action": "bet",
+      "amount": 31
+    },
+    {
+      "street": "flop",
+      "actor": "opponent",
+      "action": "call"
+    },
+    {
+      "street": "turn",
+      "actor": "opponent",
+      "action": "check"
+    },
+    {
+      "street": "turn",
+      "actor": "player",
+      "action": "bet",
+      "amount": 93
+    },
+    {
+      "street": "turn",
+      "actor": "opponent",
+      "action": "call"
+    },
+    {
+      "street": "river",
+      "actor": "opponent",
+      "action": "check"
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "check",
+      "bet"
+    ],
+    "amount_to_match": 0,
+    "call_cost": 0,
+    "call_is_all_in": false,
+    "all_in_available": true,
+    "min_bet_amount": 10,
+    "max_bet_amount": 2278
+  },
+  "match_history": [],
+  "opponent": {
+    "position": "BB",
+    "starting_stack": 2280,
+    "remaining_stack": 2128,
+    "committed_this_street": 0,
+    "committed_this_hand": 152
+  },
+  "player": {
+    "position": "BTN",
+    "starting_stack": 2430,
+    "remaining_stack": 2278,
+    "committed_this_street": 0,
+    "committed_this_hand": 152,
+    "hole_cards": [
+      "9c",
+      "9s"
+    ]
+  }
+}
