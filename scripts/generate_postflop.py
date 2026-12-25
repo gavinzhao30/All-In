@@ -5,37 +5,31 @@ import json
 from pathlib import Path
 
 if __package__:
-    from .generate_preflop import DEFAULT_OUTPUT, digest, write_json
-    from .postflop_cases import REFERENCES, SEED, SPOTS
+    from .generate_preflop import DEFAULT_OUTPUT, action_category, digest, write_json
+    from .postflop_cases import SEED, SPOTS
     from .postflop_engine import snapshot
     from .postflop_history import prior_hands
-    from .validate_history import validate_turn
-    from .verify_strategy_references import reference
+    from .validate_history import validate_turn, validator
 else:
-    from generate_preflop import DEFAULT_OUTPUT, digest, write_json
-    from postflop_cases import REFERENCES, SEED, SPOTS
+    from generate_preflop import DEFAULT_OUTPUT, action_category, digest, write_json
+    from postflop_cases import SEED, SPOTS
     from postflop_engine import snapshot
     from postflop_history import prior_hands
-    from validate_history import validate_turn
-    from verify_strategy_references import reference
+    from validate_history import validate_turn, validator
 
 
 def make_case(spot):
     turn = snapshot(spot, prior_hands(spot))
     validate_turn(turn)
-    strategy = reference(turn) if spot.id in REFERENCES else None
     stack = min(turn[s]["starting_stack"] for s in ("player", "opponent"))
     entry = {
         "id": spot.id,
         "file": f"{spot.street}/{spot.id}.json",
         "evaluation_only": True,
-        "category": spot.category,
-        "skill": spot.skill,
+        "category": action_category(turn),
         "method": spot.method,
         "comparison": spot.comparison,
         "effective_bb": stack // turn["game"]["big_blind"],
-        "scoring": "strategy" if strategy else "legality_only",
-        "strategy_reference": strategy,
         "sha256": digest(turn),
     }
     return turn, entry
@@ -48,6 +42,7 @@ def generate(output: Path):
     if output.exists() and output.resolve() != source and any(output.iterdir()):
         raise FileExistsError("Use an empty output directory.")
     pre = json.loads((source / "preflop-manifest.json").read_text(encoding="utf-8"))
+    validator("benchmark-manifest.schema.json").validate(pre)
     positions = {}
     for entry in pre["cases"]:
         turn = json.loads((source / entry["file"]).read_text(encoding="utf-8"))
@@ -62,7 +57,8 @@ def generate(output: Path):
         positions[entry["file"]] = turn
         post["cases"].append(entry)
     combined = {
-        "version": "v1", "status": "frozen", "evaluation_only": True,
+        "version": "v1", "status": "frozen",
+        "purpose": "technical_evaluation", "evaluation_only": True,
         "parts": {
             name: {"file": f"{name}-manifest.json", "sha256": digest(part),
                    "source": part["source"], "seed": part["seed"]}

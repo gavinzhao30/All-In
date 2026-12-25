@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "All In postflop evaluation manifest v1",
+  "title": "All In postflop technical evaluation manifest v1",
   "description": "Evaluator metadata. Never send these fields to a model or a training loader.",
   "type": "object",
   "required": ["version", "seed", "source", "cases"],
@@ -21,50 +21,22 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "file", "evaluation_only", "category", "skill", "method", "comparison",
-        "effective_bb", "scoring", "strategy_reference", "sha256"
+        "id", "file", "evaluation_only", "category", "method", "comparison",
+        "effective_bb", "sha256"
       ],
       "properties": {
         "id": { "type": "string", "pattern": "^(FL|TN|RV)-[0-9]{3}$" },
         "file": { "type": "string", "pattern": "^(flop/FL|turn/TN|river/RV)-[0-9]{3}\\.json$" },
         "evaluation_only": { "const": true },
-        "category": { "type": "string", "minLength": 1 },
-        "skill": { "type": "string", "minLength": 1 },
+        "category": {
+          "enum": ["check_or_bet", "fold_or_call", "single_raise_size", "raise_range"]
+        },
         "method": { "enum": ["seeded", "designed", "paired"] },
         "comparison": {
-          "enum": [null, "flop_texture", "flop_folds", "turn_card", "turn_pressure", "river_price", "river_bluffs"]
+          "enum": [null, "flop_cards", "flop_history", "turn_card", "turn_history", "river_bet", "river_history"]
         },
         "effective_bb": { "type": "integer", "minimum": 1 },
-        "scoring": { "enum": ["legality_only", "strategy"] },
-        "strategy_reference": {},
         "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
-      },
-      "if": { "properties": { "scoring": { "const": "strategy" } } },
-      "then": { "properties": { "strategy_reference": { "$ref": "#/$defs/reference" } } },
-      "else": { "properties": { "strategy_reference": { "type": "null" } } }
-    },
-    "reference": {
-      "type": "object",
-      "required": [
-        "source", "method", "assumptions", "frequencies", "minimum_share_units",
-        "maximum_share_units", "share_denominator", "call_cost", "contested_pot"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "source": { "const": "docs/postflop-benchmark.md#strategy-references" },
-        "method": { "const": "all_holdings_and_runouts" },
-        "minimum_share_units": { "type": "integer", "minimum": 0 },
-        "maximum_share_units": { "type": "integer", "minimum": 0 },
-        "share_denominator": { "type": "integer", "minimum": 1 },
-        "call_cost": { "type": "integer", "minimum": 1 },
-        "contested_pot": { "type": "integer", "minimum": 1 },
-        "assumptions": { "type": "string", "minLength": 1 },
-        "frequencies": {
-          "type": "object",
-          "required": ["fold", "call"],
-          "additionalProperties": false,
-          "properties": { "fold": { "enum": [0, 1] }, "call": { "enum": [0, 1] } }
-        }
       }
     }
   }

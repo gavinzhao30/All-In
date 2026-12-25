@@ -1,13 +1,10 @@
-"""Regression checks for the saved preflop benchmark and its evaluation boundary."""
+"""Regression checks for the technical preflop cases and its evaluation boundary."""
 
-import itertools
 import json
 import tempfile
 import unittest
 from collections import Counter
 from copy import deepcopy
-from fractions import Fraction
-from math import comb
 from pathlib import Path
 
 from jsonschema import ValidationError
@@ -15,7 +12,7 @@ from jsonschema import ValidationError
 from scripts.generate_preflop import DEFAULT_OUTPUT, generate, write_json
 from scripts.validate_action import chips_added
 from scripts.validate_benchmark import (
-    MANIFEST, aces_equity_floor, check_pairs, check_preflop, check_reference, validate_benchmark,
+    MANIFEST, check_pairs, check_preflop, validate_benchmark,
 )
 
 
@@ -29,10 +26,10 @@ class PreflopBenchmarkTests(unittest.TestCase):
         MANIFEST.check_schema(MANIFEST.schema)
         entries = validate_benchmark()
         self.assertEqual(len(entries), 25)
-        self.assertEqual(Counter(e["scoring"] for e in entries),
-                         {"legality_only": 24, "strategy": 1})
+        self.assertEqual(Counter(e["category"] for e in entries), {
+            "raise_range": 21, "single_raise_size": 1, "fold_or_call": 2, "check_or_raise": 1,
+        })
         self.assertTrue(all(e["evaluation_only"] for e in entries))
-        self.assertEqual({e["id"] for e in entries if e["strategy_reference"]}, {"PF-025"})
 
     def test_reproduction_in_a_clean_directory(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -107,7 +104,7 @@ class PreflopBenchmarkTests(unittest.TestCase):
             check_pairs(turns)
 
     def test_rejects_prompt_leakage_and_bad_limits(self):
-        for field, value in (("strategy_reference", {}), ("id", "PF-014"),
+        for field, value in (("category", "raise_range"), ("id", "PF-014"),
                              ("opponent_stats", {"raises": 5}), ("evaluation_only", True)):
             with self.subTest(field=field), self.assertRaises(ValidationError):
                 check_preflop(dict(position(14), **{field: value}))
@@ -127,7 +124,8 @@ class PreflopBenchmarkTests(unittest.TestCase):
             for change, error in [
                 ({"id": "PF-002"}, ValueError),
                 ({"evaluation_only": False}, ValidationError),
-                ({"scoring": "strategy"}, ValidationError),
+                ({"answer": "call"}, ValidationError),
+                ({"category": "fold_or_call"}, ValueError),
                 ({"sha256": original["cases"][1]["sha256"]}, ValueError),
             ]:
                 manifest = deepcopy(original)
@@ -141,21 +139,3 @@ class PreflopBenchmarkTests(unittest.TestCase):
             write_json(root / "preflop" / "PF-001.json", turn)
             with self.assertRaisesRegex(ValueError, "digest"):
                 validate_benchmark(root)
-
-    def test_strategy_bound_and_scope(self):
-        # Enumerate suit assignments independently of the closed-form count.
-        count = sum(max(Counter(suits).values()) <= 2
-                    for suits in itertools.product("cdhs", repeat=5))
-        self.assertEqual(count, 600)
-        floor = aces_equity_floor()
-        self.assertEqual(floor, Fraction(184 * count, comb(48, 5)))
-        self.assertGreater(floor, Fraction(11, 240))
-        path = DEFAULT_OUTPUT / "preflop-manifest.json"
-        entry = json.loads(path.read_text(encoding="utf-8"))["cases"][-1]
-        turn = position(25)
-        turn["player"]["hole_cards"] = ["Ks", "Kh"]
-        with self.assertRaisesRegex(ValueError, "assumptions"):
-            check_reference(entry, turn)
-        entry["strategy_reference"]["frequencies"] = {"call": 0, "fold": 1}
-        with self.assertRaisesRegex(ValueError, "incorrect reference"):
-            check_reference(entry, position(25))

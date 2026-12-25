@@ -1,4 +1,4 @@
-"""Reproduce the 25 evaluation-only preflop decisions without model calls."""
+"""Reproduce the 25 technical preflop cases without model calls."""
 
 import argparse
 import hashlib
@@ -16,13 +16,11 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "benchmarks" / "v1"
 SEED = 90517
-CATEGORIES = ("opening", "big_blind", "three_bet", "advanced", "short_stack")
 
 
 @dataclass(frozen=True)
 class Case:
     number: int
-    skill: str
     cards: str
     bb: int
     player_stack: int
@@ -33,7 +31,7 @@ class Case:
     comparison: str | None = None
 
 
-def draw(number, skill, hands, depths, line=(), *, extra=0):
+def draw(number, hands, depths, line=(), *, extra=0):
     """Draw inside one stratum. Each ID owns a separate random stream."""
     rng = Random(f"{SEED}:PF-{number:03}")
     hand = rng.choice(hands.split())
@@ -48,45 +46,45 @@ def draw(number, skill, hands, depths, line=(), *, extra=0):
     opponent = (depth + max(0, -extra)) * bb
     totals = tuple(None if step is None else rng.randint(step[0] * bb, step[1] * bb)
                    for step in line)
-    return Case(number, skill, cards, bb, player, opponent, totals, "seeded")
+    return Case(number, cards, bb, player, opponent, totals, "seeded")
 
 
 def cases():
     medium, regular, full, deep = (20, 40), (50, 75), (100, 100), (150, 250)
     opening = (2, 3)
-    yield draw(1, "Suited ace on the button", "A2s A4s A5s", medium, extra=16)
-    yield draw(2, "Suited connector open", "65s 76s 98s", regular)
-    yield draw(3, "Weak offsuit open", "72o 83o 92o", full)
-    yield draw(4, "Premium pair at depth", "AA KK", deep, extra=-40)
-    yield draw(5, "Offsuit broadway open", "KJo QTo KQo", full)
-    yield draw(6, "Defend a minimum open", "22 33 44", medium, ((2, 2),))
-    yield draw(7, "Check or isolate a limp", "J4o 94o T6o", regular, (None,), extra=25)
-    yield draw(8, "Deep defense against a large open", "K7o Q8o J8o", deep, ((3, 5),))
+    yield draw(1, "A2s A4s A5s", medium, extra=16)
+    yield draw(2, "65s 76s 98s", regular)
+    yield draw(3, "72o 83o 92o", full)
+    yield draw(4, "AA KK", deep, extra=-40)
+    yield draw(5, "KJo QTo KQo", full)
+    yield draw(6, "22 33 44", medium, ((2, 2),))
+    yield draw(7, "J4o 94o T6o", regular, (None,), extra=25)
+    yield draw(8, "K7o Q8o J8o", deep, ((3, 5),))
     for number, price in ((9, 22), (10, 41)):
-        yield Case(number, "Opening price sensitivity", "8s 7s", 10, 1000, 1000,
+        yield Case(number, "8s 7s", 10, 1000, 1000,
                    (price,), "paired", "open_size")
-    yield Case(11, "Suited broadway facing a three-bet", "As Qs", 10, 1000, 1000, (30, 90))
-    yield draw(12, "Shallow three-bet defense", "K9s KTs QJs", medium,
+    yield Case(11, "As Qs", 10, 1000, 1000, (30, 90))
+    yield draw(12, "K9s KTs QJs", medium,
                (opening, (7, 9)), extra=-22)
-    yield draw(13, "Middle pair facing a three-bet", "77 88 99", regular,
+    yield draw(13, "77 88 99", regular,
                (opening, (9, 12)))
     for number in (14, 15):
-        yield Case(number, "Response to earlier play", "Ad Js", 10, 1000, 1000,
+        yield Case(number, "Ad Js", 10, 1000, 1000,
                    (25, 80), "paired", "history")
-    yield draw(16, "Limp facing isolation", "A7o K9o Q9o", medium,
+    yield draw(16, "A7o K9o Q9o", medium,
                (None, (3, 5)))
-    yield draw(17, "Big blind facing a limp-reraise", "JTs T9s 87s", medium,
+    yield draw(17, "JTs T9s 87s", medium,
                (None, (3, 4), (9, 12)), extra=18)
-    yield draw(18, "Big blind facing a four-bet", "TT JJ QQ", regular,
+    yield draw(18, "TT JJ QQ", regular,
                (opening, (7, 9), (19, 23)))
-    yield Case(19, "Deep minimum four-bet", "Ah 5h", 10, 2170, 1800, (27, 95, 163))
-    yield Case(20, "Button facing a five-bet", "Kh Kc", 4, 800, 1000, (11, 38, 94, 211))
-    yield draw(21, "Short button with a shove option", "A8o KTo QJo", (5, 10), extra=-12)
-    yield draw(22, "Short blind facing a small open", "55 66 77", (9, 15),
+    yield Case(19, "Ah 5h", 10, 2170, 1800, (27, 95, 163))
+    yield Case(20, "Kh Kc", 4, 800, 1000, (11, 38, 94, 211))
+    yield draw(21, "A8o KTo QJo", (5, 10), extra=-12)
+    yield draw(22, "55 66 77", (9, 15),
                (opening,), extra=-20)
-    yield Case(23, "Call capped by the smaller stack", "Qh Jd", 10, 50, 90, (90,))
-    yield Case(24, "Only a short all-in raise fits", "9h 9c", 10, 70, 200, (23, 55))
-    yield Case(25, "Exact all-in call facing a short raise", "As Ah", 10, 120, 120,
+    yield Case(23, "Qh Jd", 10, 50, 90, (90,))
+    yield Case(24, "9h 9c", 10, 70, 200, (23, 55))
+    yield Case(25, "As Ah", 10, 120, 120,
                (25, 109, 120))
 
 
@@ -150,6 +148,23 @@ def make_turn(case: Case) -> dict:
     }
 
 
+def action_category(turn: dict) -> str:
+    """Group technical cases by the actions and sizing limits the player sees."""
+    legal = turn["legal_actions"]
+    actions = set(legal["available"])
+    if actions == {"check", "bet"}:
+        return "check_or_bet"
+    if actions == {"check", "raise"}:
+        return "check_or_raise"
+    if actions == {"fold", "call"}:
+        return "fold_or_call"
+    if actions == {"fold", "call", "raise"}:
+        if legal["min_raise_amount"] == legal["max_raise_amount"]:
+            return "single_raise_size"
+        return "raise_range"
+    raise ValueError(f"Unexpected actions in v1: {legal['available']}")
+
+
 def digest(turn: dict) -> str:
     encoded = json.dumps(turn, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
@@ -168,21 +183,12 @@ def generate(output: Path) -> None:
         turn = make_turn(case)
         path = folder / f"{case_id}.json"
         write_json(path, turn)
-        reference = None
-        if case.number == 25:
-            reference = {
-                "source": "docs/preflop-benchmark.md#pf-025-strategy-reference",
-                "method": "guaranteed_equity_bound",
-                "assumptions": "Uniform remaining deck, no rake, chip EV, no further bets.",
-                "frequencies": {"call": 1, "fold": 0},
-            }
         entries.append({
             "id": case_id, "file": f"preflop/{path.name}", "evaluation_only": True,
-            "category": CATEGORIES[(case.number - 1) // 5], "skill": case.skill,
+            "category": action_category(turn),
             "method": case.method, "comparison": case.comparison,
             "effective_bb": min(case.player_stack, case.opponent_stack) // case.bb,
-            "scoring": "strategy" if reference else "legality_only",
-            "strategy_reference": reference, "sha256": digest(turn),
+            "sha256": digest(turn),
         })
     write_json(output / "preflop-manifest.json", {
         "version": "v1", "seed": SEED, "source": "scripts/generate_preflop.py",

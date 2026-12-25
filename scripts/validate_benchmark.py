@@ -1,20 +1,17 @@
-"""Audit the frozen v1 benchmark. This script never queries a model."""
+"""Audit the frozen v1 technical evaluation suite. This script never queries a model."""
 
 import argparse
 from collections import Counter
-from fractions import Fraction
-from itertools import combinations, combinations_with_replacement
-from math import comb
 from pathlib import Path
 
 from jsonschema import ValidationError
 
 if __package__:
-    from .generate_preflop import CATEGORIES, DEFAULT_OUTPUT, SEED, digest
+    from .generate_preflop import DEFAULT_OUTPUT, SEED, action_category, digest
     from .validate_postflop import FROZEN_V1, read, validate_postflop
     from .validate_history import parse_json, validate_turn, validator
 else:
-    from generate_preflop import CATEGORIES, DEFAULT_OUTPUT, SEED, digest
+    from generate_preflop import DEFAULT_OUTPUT, SEED, action_category, digest
     from validate_postflop import FROZEN_V1, read, validate_postflop
     from validate_history import parse_json, validate_turn, validator
 
@@ -104,44 +101,6 @@ def replay_with_pokerkit(turn):
             "PokerKit maximum raise mismatch")
 
 
-def aces_equity_floor():
-    """Count a guaranteed subset of wins or ties. See docs/preflop-benchmark.md."""
-    ranks = "23456789TJQKA"
-    straights = [set(ranks[i:i + 5]) for i in range(9)] + [set("A2345")]
-    # Five distinct ranks with suit patterns 2-2-1 or 2-1-1-1.
-    suit_assignments = 360 + 240
-    worst = Fraction(1)
-    for first, second in combinations_with_replacement(ranks, 2):
-        opponent = {first, second}
-        available = sorted(set(ranks) - opponent - {"A"})
-        safe = 0
-        for board in combinations(available, 5):
-            rival = opponent.union(board)
-            if not any(straight <= rival for straight in straights):
-                safe += 1
-        divisor = 2 if opponent == {"A"} else 1
-        worst = min(worst, Fraction(safe * suit_assignments, divisor * comb(48, 5)))
-    return worst
-
-
-def check_reference(entry, turn):
-    reference = entry["strategy_reference"]
-    if entry["id"] != "PF-025":
-        require(reference is None, "no verified strategy reference for this case")
-        return
-    require(reference is not None, "missing PF-025 proof")
-    require(reference["source"] == "docs/preflop-benchmark.md#pf-025-strategy-reference"
-            and reference["method"] == "guaranteed_equity_bound"
-            and reference["frequencies"] == {"call": 1, "fold": 0}, "incorrect reference")
-    legal = turn["legal_actions"]
-    require(all(card[0] == "A" for card in turn["player"]["hole_cards"])
-            and legal["call_is_all_in"] and turn["opponent"]["remaining_stack"] == 0
-            and legal["call_cost"] == legal["amount_to_match"], "reference assumptions violated")
-    call = legal["call_cost"]
-    require(aces_equity_floor() > Fraction(call, turn["table"]["pot"] + call),
-            "the guaranteed equity no longer establishes a profitable call")
-
-
 def check_pairs(turns):
     a, b = turns["PF-009"], turns["PF-010"]
     require(a["game"] == b["game"] and a["player"] == b["player"]
@@ -173,7 +132,6 @@ def validate_benchmark(root: Path = DEFAULT_OUTPUT, *, pokerkit=False):
         key = entry["id"]
         try:
             require(entry["file"] == f"preflop/{key}.json", "incorrect file mapping")
-            require(entry["category"] == CATEGORIES[index // 5], "incorrect category")
             pair = {9: "open_size", 10: "open_size", 14: "history", 15: "history"}.get(index + 1)
             require(entry["comparison"] == pair and (entry["method"] == "paired") == bool(pair),
                     "incorrect comparison metadata")
@@ -184,7 +142,7 @@ def validate_benchmark(root: Path = DEFAULT_OUTPUT, *, pokerkit=False):
             effective = min(turn[seat]["starting_stack"] for seat in ("player", "opponent"))
             require(effective == entry["effective_bb"] * turn["game"]["big_blind"],
                     "incorrect effective stack")
-            check_reference(entry, turn)
+            require(entry["category"] == action_category(turn), "incorrect action category")
             require(digest(turn) == entry["sha256"], "position differs from recorded digest")
             turns[key] = turn
         except (ValueError, ValidationError) as error:
@@ -222,8 +180,6 @@ if __name__ == "__main__":
         entries = audit(args.root, pokerkit=args.pokerkit)
     except (OSError, ValueError, ValidationError, ImportError) as error:
         parser.error(str(error))
-    references = sum(e["scoring"] == "strategy" for e in entries)
-    print(f"Verified {len(entries)} unique evaluation-only positions. "
-          f"Strategy references: {references}. Legality only: {len(entries) - references}.")
+    print(f"Verified {len(entries)} unique technical evaluation positions.")
     if args.pokerkit:
         print(f"PokerKit replay passed for all {len(entries)} decisions.")

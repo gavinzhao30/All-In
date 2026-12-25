@@ -1,4 +1,4 @@
-"""Raw observation pairs for flop folds, second barrels and river showdowns."""
+"""Raw histories for paired flop, turn and river inputs."""
 
 if __package__:
     from .postflop_engine import PLAYER, OPPONENT, play, seats, showdown
@@ -35,27 +35,27 @@ OTHER = (
 
 
 def opportunity(pair, index, frequent):
-    if pair == "flop_folds":
+    if pair == "flop_history":
         cards, board, opening, bet = FLOPS[index]
         line = f"{opening} c/x {bet}"
         if frequent:
             return cards, board[:-3], line + " f", ""
         return cards, board, line + " c/x 48 f", ""
-    if pair == "turn_pressure":
+    if pair == "turn_history":
         cards, board, opening, flop, bet = TURNS[index]
         line = f"{opening} c/x {flop} c/x"
         if frequent:
             return cards, board[:-3], line + f" {bet} f", ""
         return cards, board, line + f" x/x {bet} f", ""
-    cards, board, bluff, value, line = RIVERS[index]
-    return cards, board, line, bluff if frequent else value
+    cards, board, first, second, line = RIVERS[index]
+    return cards, board, line, first if frequent else second
 
 
 def prior_hands(spot):
     pair = spot.comparison
-    if pair not in ("flop_folds", "turn_pressure", "river_bluffs"):
+    if pair not in ("flop_history", "turn_history", "river_history"):
         return []
-    button = PLAYER if pair == "flop_folds" else OPPONENT
+    button = PLAYER if pair == "flop_history" else OPPONENT
     opposite = OPPONENT if button == PLAYER else PLAYER
     high = spot.id in ("FL-004", "TN-014", "RV-024")
     records = []

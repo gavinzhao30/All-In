@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "All In preflop evaluation manifest v1",
+  "title": "All In preflop technical evaluation manifest v1",
   "description": "Evaluator metadata. Never send these fields to a model or a training loader.",
   "type": "object",
   "required": ["version", "seed", "source", "cases"],
@@ -21,39 +21,20 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "id", "file", "evaluation_only", "category", "skill", "method", "comparison",
-        "effective_bb", "scoring", "strategy_reference", "sha256"
+        "id", "file", "evaluation_only", "category", "method", "comparison",
+        "effective_bb", "sha256"
       ],
       "properties": {
         "id": { "type": "string", "pattern": "^PF-[0-9]{3}$" },
         "file": { "type": "string", "pattern": "^preflop/PF-[0-9]{3}\\.json$" },
         "evaluation_only": { "const": true },
-        "category": { "enum": ["opening", "big_blind", "three_bet", "advanced", "short_stack"] },
-        "skill": { "type": "string", "minLength": 1 },
+        "category": {
+          "enum": ["check_or_raise", "fold_or_call", "single_raise_size", "raise_range"]
+        },
         "method": { "enum": ["seeded", "designed", "paired"] },
         "comparison": { "enum": [null, "open_size", "history"] },
         "effective_bb": { "type": "integer", "minimum": 1 },
-        "scoring": { "enum": ["legality_only", "strategy"] },
-        "strategy_reference": {},
         "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
-      },
-      "if": { "properties": { "scoring": { "const": "strategy" } } },
-      "then": { "properties": { "strategy_reference": { "$ref": "#/$defs/reference" } } },
-      "else": { "properties": { "strategy_reference": { "type": "null" } } }
-    },
-    "reference": {
-      "type": "object",
-      "required": ["source", "method", "assumptions", "frequencies"],
-      "additionalProperties": false,
-      "properties": {
-        "source": { "type": "string", "minLength": 1 },
-        "method": { "type": "string", "minLength": 1 },
-        "assumptions": { "type": "string", "minLength": 1 },
-        "frequencies": {
-          "type": "object",
-          "minProperties": 1,
-          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
-        }
       }
     }
   }

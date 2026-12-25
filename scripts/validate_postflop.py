@@ -4,18 +4,18 @@ from collections import Counter
 from copy import deepcopy
 
 if __package__:
-    from .generate_preflop import digest
-    from .postflop_cases import HISTORY_PAIRS, PAIRS, REFERENCES, SEED, SPOTS, STREETS
+    from .generate_preflop import action_category, digest
+    from .postflop_cases import HISTORY_PAIRS, PAIRS, SEED, SPOTS, STREETS
     from .validate_history import parse_json, validate_turn, validator
 else:
-    from generate_preflop import digest
-    from postflop_cases import HISTORY_PAIRS, PAIRS, REFERENCES, SEED, SPOTS, STREETS
+    from generate_preflop import action_category, digest
+    from postflop_cases import HISTORY_PAIRS, PAIRS, SEED, SPOTS, STREETS
     from validate_history import parse_json, validate_turn, validator
 
 
 MANIFEST = validator("postflop-manifest.schema.json")
 # Canonical JSON hashes cover content without depending on checkout line endings.
-FROZEN_V1 = "254ead0c9a5fecdb171bceba23465704f28d2985bb21932d981dbffa047a1cad"
+FROZEN_V1 = "fb86d05a14ced8d05153f41b965157026ee473e50423fa9f902f443215126d23"
 
 
 def require(ok, message):
@@ -84,13 +84,13 @@ def check_pairs(turns):
         if name in HISTORY_PAIRS:
             for case in (a, b):
                 require(len(case.pop("match_history")) == 8, f"{name}: incomplete history")
-        elif name == "flop_texture":
+        elif name == "flop_cards":
             for case in (a, b):
                 case["table"].pop("community_cards")
         elif name == "turn_card":
             for case in (a, b):
                 case["table"]["community_cards"].pop()
-        elif name == "river_price":
+        elif name == "river_bet":
             for case, size in ((a, 50), (b, 150)):
                 last = case["action_history"].pop()
                 require(last == {"actor": "opponent", "street": "river",
@@ -103,25 +103,6 @@ def check_pairs(turns):
                 # These fields were already verified from the wager in check_turn.
                 case.pop("legal_actions")
         require(a == b, f"{name}: another variable changed")
-
-
-def check_proof(entry, turn):
-    proof = entry["strategy_reference"]
-    if entry["id"] not in REFERENCES:
-        require(proof is None, "unexpected reference")
-        return
-    require(proof is not None, "missing reference")
-    legal = turn["legal_actions"]
-    require(legal["available"] == ["fold", "call"], "nonterminal reference")
-    cost = legal["call_cost"]
-    pot = turn["table"]["pot"] + cost - (legal["amount_to_match"] - cost)
-    low, high, denominator = (proof[k] for k in (
-        "minimum_share_units", "maximum_share_units", "share_denominator"
-    ))
-    require(0 <= low <= high <= denominator, "invalid equity interval")
-    require((cost, pot) == (proof["call_cost"], proof["contested_pot"]), "wrong price")
-    require(low * pot > cost * denominator and proof["frequencies"] == {"call": 1, "fold": 0},
-            "unsupported call")
 
 
 def validate_postflop(root, *, pokerkit=False):
@@ -150,7 +131,7 @@ def validate_postflop(root, *, pokerkit=False):
         key = spot.id
         require(entry["id"] == key and entry["file"] == f"{spot.street}/{key}.json",
                 f"{key}: incorrect file mapping")
-        for field in ("category", "method", "comparison", "skill"):
+        for field in ("method", "comparison"):
             require(entry[field] == getattr(spot, field), f"{key}: wrong {field}")
         turn = read(root / entry["file"])
         require(turn["table"]["street"] == spot.street, f"{key}: incorrect street")
@@ -159,7 +140,7 @@ def validate_postflop(root, *, pokerkit=False):
             if pokerkit:
                 for hand in [*turn["match_history"], turn]:
                     replay(hand, turn["game"]["big_blind"])
-            check_proof(entry, turn)
+            require(entry["category"] == action_category(turn), "incorrect action category")
         except ValueError as error:
             raise ValueError(f"{key}: {error}") from error
         stack = min(turn[seat]["starting_stack"] for seat in ("player", "opponent"))
