@@ -4,9 +4,9 @@ All In is a project to train a language model to play **heads-up no-limit Texas 
 
 The main research question is whether training a model on poker decisions and then letting it play simulated matches improves its results against unfamiliar opponents. A second question is how much the model gains from remembering earlier hands.
 
-**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match) and [check a model response](docs/action-response.md#check-a-response-locally). The simulator, trained player, evaluation tools, and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
+**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [verify 25 preflop benchmark positions](docs/preflop-benchmark.md). The full simulator, trained player, model evaluations and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
 
-[Quick start](#quick-start) · [Gameplay](#how-a-match-will-work) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
+[Quick start](#quick-start) · [Gameplay](#how-a-match-will-work) · [Preflop benchmark](docs/preflop-benchmark.md) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
 
 ## Quick start
 
@@ -237,7 +237,11 @@ Before training, [record the comparison protocol](https://linear.app/gavin-zhao/
 
 ### OpenAI comparison
 
-The default benchmark has **100 positions**, with a proposed split of 25 preflop and 75 postflop. Start with a **10-position OpenAI pilot** covering all four streets. In [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11/run-a-10-position-pilot), record actual cost, tokens and latency, then estimate the total and remaining spend for both 100 and 1,000 positions. **Ask Gavin which size to use before running the remaining requests.** If a pilot case informs prompt tuning, reserve it for development and replace it in the held-out set.
+The default benchmark will contain **100 positions**. The [25 preflop cases](docs/preflop-benchmark.md#position-index) are ready. The 75 postflop cases and final combined set are planned. No model calls are needed to [validate the preflop cases locally](docs/preflop-benchmark.md#verify-or-reproduce).
+
+The preflop set includes two controlled comparisons. One changes the price of a call and the other changes the opponent’s raw match history. All 25 cases test legality. [PF-025](docs/preflop-benchmark.md#pf-025-strategy-reference) also has a mathematically verified action. Keep the [evaluation manifest](benchmarks/v1/preflop-manifest.json) separate from model inputs. Exclude all benchmark examples from training.
+
+Start with a **10-position OpenAI pilot** covering all four streets. In [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11/run-a-10-position-pilot), record actual cost, tokens and latency, then estimate the total and remaining spend for both 100 and 1,000 positions. **Ask Gavin which size to use before running the remaining requests.** If a pilot case informs prompt tuning, reserve it for development and replace it in the held-out set.
 
 Use the OpenAI model as a comparison point and independently verified solutions to judge strategy. Run the original and trained Qwen models on the same fixed cases. Check legality on every case and report how many have a trusted strategy reference. A legal bet outside a solver’s available sizes remains legal even when its strategic value is unknown.
 

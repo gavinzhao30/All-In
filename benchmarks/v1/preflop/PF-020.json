@@ -1,0 +1,84 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 2,
+    "big_blind": 4
+  },
+  "player": {
+    "position": "BTN",
+    "starting_stack": 800,
+    "remaining_stack": 706,
+    "committed_this_street": 94,
+    "committed_this_hand": 94,
+    "hole_cards": [
+      "Kh",
+      "Kc"
+    ]
+  },
+  "opponent": {
+    "position": "BB",
+    "starting_stack": 1000,
+    "remaining_stack": 789,
+    "committed_this_street": 211,
+    "committed_this_hand": 211
+  },
+  "table": {
+    "street": "preflop",
+    "community_cards": [],
+    "pot": 305
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_small_blind",
+      "amount": 2
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_big_blind",
+      "amount": 4
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "raise",
+      "amount": 11
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 38
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "raise",
+      "amount": 94
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 211
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "fold",
+      "call",
+      "raise"
+    ],
+    "amount_to_match": 117,
+    "call_cost": 117,
+    "call_is_all_in": false,
+    "all_in_available": true,
+    "min_raise_amount": 328,
+    "max_raise_amount": 800
+  },
+  "match_history": []
+}

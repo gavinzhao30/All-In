@@ -1,0 +1,78 @@
+{
+  "game": {
+    "variant": "heads_up_no_limit_holdem",
+    "format": "cash",
+    "hand_number": 1,
+    "small_blind": 5,
+    "big_blind": 10
+  },
+  "player": {
+    "position": "BB",
+    "starting_stack": 520,
+    "remaining_stack": 437,
+    "committed_this_street": 83,
+    "committed_this_hand": 83,
+    "hole_cards": [
+      "Jd",
+      "Js"
+    ]
+  },
+  "opponent": {
+    "position": "BTN",
+    "starting_stack": 520,
+    "remaining_stack": 327,
+    "committed_this_street": 193,
+    "committed_this_hand": 193
+  },
+  "table": {
+    "street": "preflop",
+    "community_cards": [],
+    "pot": 276
+  },
+  "action_history": [
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "post_small_blind",
+      "amount": 5
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "post_big_blind",
+      "amount": 10
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 30
+    },
+    {
+      "street": "preflop",
+      "actor": "player",
+      "action": "raise",
+      "amount": 83
+    },
+    {
+      "street": "preflop",
+      "actor": "opponent",
+      "action": "raise",
+      "amount": 193
+    }
+  ],
+  "legal_actions": {
+    "available": [
+      "fold",
+      "call",
+      "raise"
+    ],
+    "amount_to_match": 110,
+    "call_cost": 110,
+    "call_is_all_in": false,
+    "all_in_available": true,
+    "min_raise_amount": 303,
+    "max_raise_amount": 520
+  },
+  "match_history": []
+}
