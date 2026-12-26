@@ -51,11 +51,34 @@ The validator rejects extra fields and missing history before dispatch. Case IDs
 
 The [live transport](../src/all_in/clients/openai_client.py) sends an HTTPS request to the [OpenAI Responses API](https://developers.openai.com/api/docs/quickstart) using standard service, disabled truncation and `store=false`. It reads `OPENAI_API_KEY` from the calling process when explicitly constructed. The [environment example](../.env.example) contains only a placeholder. Never put a key in prompts, IDs, configuration, logs or Git. No additional API package is required.
 
-**Live spending defaults to $0.** The pilot explicitly uses [separate settings](../configs/openai_pilot.json) with `spending_limit_usd` set to `"uncapped"`. It records costs and restricts requests to the [ten frozen IDs](../benchmarks/pilots/technical_pilot_v1.json). [ALLIN-88](https://linear.app/gavin-zhao/issue/ALLIN-88) handles the shared allocation across evaluations.
+**Live spending defaults to $0.** The technical evaluation explicitly uses [separate settings](../configs/openai_pilot.json) with `spending_limit_usd` set to `"uncapped"`. Both runners record costs. They have disjoint schedules of ten pilot cases and 90 remaining cases.
+
+## Full technical evaluation
+
+The [combined report](../reports/openai_technical_v1.md) and [comparison data](../reports/openai_technical_v1.json) cover all 100 cases in [v1](../benchmarks/v1/benchmark-manifest.json). The [runner](../scripts/run_openai_technical.py) verifies the suite, instructions, configuration and [pilot selection](../benchmarks/pilots/technical_pilot_v1.json). The [scorer](../scripts/score_technical.py) counts one first model reply per ID.
+
+Run a free rehearsal from the repository root. The second invocation should reuse all 100 mock decisions.
+
+```sh
+python -m scripts.run_openai_technical
+python -m scripts.run_openai_technical
+```
+
+With the original private journals present, these commands work offline without an API key.
+
+| Command | Effect |
+| --- | --- |
+| `python -m scripts.run_openai_technical --check` | Verify the live pilot and identify the 90 remaining IDs. |
+| `python -m scripts.run_openai_technical --report` | Recheck saved replies and recompute the combined summary. Requires both complete journals. |
+| `python -m scripts.run_openai_technical --report --write-json` | Also regenerate the tracked JSON data. Review any changes before updating the Markdown report. |
+
+**Paid execution.** `python -m scripts.run_openai_technical --live` requires the original live pilot journal and the local API key. It verifies the pilot before dispatch and can only send the complementary 90 positions. It reuses completed IDs from `runs/technical-main-v1-live.jsonl`. Running it again after a transient outage resumes the same schedule. Keep both journals together. A missing main journal would start a fresh 90-position run.
+
+The reader checks each input hash, case ID, model snapshot, raw reply, validation result, chips added and metered cost. An incomplete run cannot replace the published JSON. Mock and live journals stay separate. The published data omit private request identifiers and raw API logs.
 
 ## Technical pilot
 
-The [ALLIN-11 report](../reports/openai_pilot_v1.md) lists each decision, the manual legality checks, latency and cost. These ten positions count toward the approved 100. The other 90 belong to [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12).
+The [pilot section of the combined report](../reports/openai_technical_v1.md#pilot-and-main-run) covers the ten decisions from [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11). [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12) reused those ten and added 90.
 
 Run the [pilot](../scripts/run_openai_pilot.py) locally with a mock model. This verifies the suite, prompt and settings and writes a separate offline journal.
 
@@ -71,7 +94,7 @@ python -m scripts.run_openai_pilot --report
 
 **Paid mode.** Only `--live` sends requests. A fresh checkout lacks the private live journal, so this option starts a new paid run. Verify the account, model rates, available credits and expiry before using it. If a network requires a trusted HTTP proxy, set `ALLIN_HTTPS_PROXY` to its HTTP URL without credentials. The client opens a tunnel and sends the request over TLS to `api.openai.com`.
 
-The pilot retries transient connection, timeout, rate-limit and server errors and technical failures such as malformed JSON or illegal bets. It repeats the same input up to three times, waiting 2, 4 and 8 seconds. If a connection outage persists, the runner pauses. Resume with the same journal to retry that position and reuse finished decisions. Permanent access errors require investigation.
+Both technical runners retry transient connection, timeout, rate-limit and server errors and technical failures such as malformed JSON or illegal bets. They repeat the same input up to three times, waiting 2, 4 and 8 seconds. If a connection outage persists, the runner pauses. Resume with the same journal to retry that position and reuse finished decisions. Permanent access errors require investigation.
 
 Each position has one score. Connection failures never enter the results. The first model reply determines the score even when a later reply corrects an error. The summary lists final outcomes separately and includes the metered cost of all model replies.
 
@@ -93,7 +116,7 @@ Each run has an ignored `runs/<run_id>.jsonl` file. Keep it private because it c
 | `result` | Original reply text when available, validation result, accepted action, latency, usage, cost and outstanding reservations |
 | `blocked` | Local context or spending check stopped dispatch |
 
-The journal keeps raw model replies and private accounting records for recovery. The default client has no automatic retries. The pilot sets `technical_retries=3` at the decision level. This is independent of the baseline rate-limit setting `max_retries`, which stays at zero. Refusals are final.
+The journal keeps raw model replies and private accounting records for recovery. The default client has no automatic retries. Both technical runners set `technical_retries=3` at the decision level. This is independent of the baseline rate-limit setting `max_retries`, which stays at zero. Refusals are final.
 
 Reopen the same run with the identical mode, settings and prompt. Calling `decide` with a completed ID and matching input returns the stored outcome with `reused=True`. A different input or case under that ID fails. A `start` without a result returns `unresolved` and keeps its reservation. If a write was interrupted mid-line, the reader stops. Preserve the file and reconcile it before restarting.
 
@@ -101,6 +124,7 @@ Reopen the same run with the identical mode, settings and prompt. Calling `decid
 
 ```sh
 python -m unittest tests.test_openai_pilot tests.test_decision_client tests.test_decision_logging tests.test_budget -v
+python -m unittest tests.test_openai_technical tests.test_technical_scoring -v
 python -m unittest discover -s tests -v
 ```
 

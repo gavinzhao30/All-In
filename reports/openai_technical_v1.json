@@ -1,0 +1,3709 @@
+{
+  "suite_sha256": "fb86d05a14ced8d05153f41b965157026ee473e50423fa9f902f443215126d23",
+  "mode": "live",
+  "settings": {
+    "model": "gpt-5.4-mini-2026-03-17",
+    "prompt_version": "poker_decision_v1",
+    "reasoning_effort": "low",
+    "max_output_tokens": 2048,
+    "context_tokens": 400000,
+    "timeout_seconds": 60,
+    "max_retries": 0,
+    "retry_delay_seconds": 2,
+    "spending_limit_usd": "uncapped",
+    "input_per_million_usd": "0.75",
+    "cached_per_million_usd": "0.075",
+    "output_per_million_usd": "4.50"
+  },
+  "prompt_sha256": "cbcb032825fadae0d908c9c8e4a926f9a72832e023133500a505d91d9f892d84",
+  "scoring": "First model reply per ID. Null checks are inapplicable or unreached.",
+  "accounting": "Usage across all metered model replies. Latency of first reply in ms.",
+  "overall": {
+    "positions": 100,
+    "passed": 100,
+    "checks": {
+      "completion": {
+        "passed": 100,
+        "applicable": 100
+      },
+      "json": {
+        "passed": 100,
+        "applicable": 100
+      },
+      "schema": {
+        "passed": 100,
+        "applicable": 100
+      },
+      "action": {
+        "passed": 100,
+        "applicable": 100
+      },
+      "amount": {
+        "passed": 48,
+        "applicable": 48
+      }
+    },
+    "sizing": {
+      "bet": {
+        "passed": 27,
+        "applicable": 27
+      },
+      "raise": {
+        "passed": 21,
+        "applicable": 21
+      }
+    },
+    "actions": {
+      "fold": 3,
+      "check": 7,
+      "call": 42,
+      "bet": 27,
+      "raise": 21
+    },
+    "all_in": {
+      "call": 13,
+      "bet": 0,
+      "raise": 3
+    },
+    "latency_ms": {
+      "mean": 3675.186,
+      "median": 3175.454,
+      "p95": 7648.411
+    },
+    "model_replies": 100,
+    "unmetered_replies": 0,
+    "tokens": {
+      "input_tokens": 67774,
+      "output_tokens": 30052,
+      "cached_tokens": 2432,
+      "reasoning_tokens": 28759
+    },
+    "cost_usd": "0.18442290"
+  },
+  "by_batch": {
+    "pilot": {
+      "positions": 10,
+      "passed": 10,
+      "checks": {
+        "completion": {
+          "passed": 10,
+          "applicable": 10
+        },
+        "json": {
+          "passed": 10,
+          "applicable": 10
+        },
+        "schema": {
+          "passed": 10,
+          "applicable": 10
+        },
+        "action": {
+          "passed": 10,
+          "applicable": 10
+        },
+        "amount": {
+          "passed": 5,
+          "applicable": 5
+        }
+      },
+      "sizing": {
+        "bet": {
+          "passed": 2,
+          "applicable": 2
+        },
+        "raise": {
+          "passed": 3,
+          "applicable": 3
+        }
+      },
+      "actions": {
+        "fold": 0,
+        "check": 0,
+        "call": 5,
+        "bet": 2,
+        "raise": 3
+      },
+      "all_in": {
+        "call": 1,
+        "bet": 0,
+        "raise": 0
+      },
+      "latency_ms": {
+        "mean": 3500.01,
+        "median": 3177.32,
+        "p95": 7345.344
+      },
+      "model_replies": 10,
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 11380,
+        "output_tokens": 2777,
+        "cached_tokens": 2432,
+        "reasoning_tokens": 2647
+      },
+      "cost_usd": "0.01938990"
+    },
+    "main": {
+      "positions": 90,
+      "passed": 90,
+      "checks": {
+        "completion": {
+          "passed": 90,
+          "applicable": 90
+        },
+        "json": {
+          "passed": 90,
+          "applicable": 90
+        },
+        "schema": {
+          "passed": 90,
+          "applicable": 90
+        },
+        "action": {
+          "passed": 90,
+          "applicable": 90
+        },
+        "amount": {
+          "passed": 43,
+          "applicable": 43
+        }
+      },
+      "sizing": {
+        "bet": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "raise": {
+          "passed": 18,
+          "applicable": 18
+        }
+      },
+      "actions": {
+        "fold": 3,
+        "check": 7,
+        "call": 37,
+        "bet": 25,
+        "raise": 18
+      },
+      "all_in": {
+        "call": 12,
+        "bet": 0,
+        "raise": 3
+      },
+      "latency_ms": {
+        "mean": 3694.65,
+        "median": 3175.454,
+        "p95": 7768.487
+      },
+      "model_replies": 90,
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 56394,
+        "output_tokens": 27275,
+        "cached_tokens": 0,
+        "reasoning_tokens": 26112
+      },
+      "cost_usd": "0.16503300"
+    }
+  },
+  "by_street": {
+    "preflop": {
+      "positions": 25,
+      "passed": 25,
+      "checks": {
+        "completion": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "json": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "schema": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "action": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "amount": {
+          "passed": 12,
+          "applicable": 12
+        }
+      },
+      "sizing": {
+        "bet": {
+          "passed": 0,
+          "applicable": 0
+        },
+        "raise": {
+          "passed": 12,
+          "applicable": 12
+        }
+      },
+      "actions": {
+        "fold": 1,
+        "check": 1,
+        "call": 11,
+        "bet": 0,
+        "raise": 12
+      },
+      "all_in": {
+        "call": 2,
+        "bet": 0,
+        "raise": 2
+      },
+      "latency_ms": {
+        "mean": 3374.986,
+        "median": 2549.517,
+        "p95": 9853.254
+      },
+      "model_replies": 25,
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 16242,
+        "output_tokens": 4333,
+        "cached_tokens": 0,
+        "reasoning_tokens": 4010
+      },
+      "cost_usd": "0.03168000"
+    },
+    "flop": {
+      "positions": 25,
+      "passed": 25,
+      "checks": {
+        "completion": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "json": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "schema": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "action": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "amount": {
+          "passed": 15,
+          "applicable": 15
+        }
+      },
+      "sizing": {
+        "bet": {
+          "passed": 10,
+          "applicable": 10
+        },
+        "raise": {
+          "passed": 5,
+          "applicable": 5
+        }
+      },
+      "actions": {
+        "fold": 1,
+        "check": 0,
+        "call": 9,
+        "bet": 10,
+        "raise": 5
+      },
+      "all_in": {
+        "call": 3,
+        "bet": 0,
+        "raise": 0
+      },
+      "latency_ms": {
+        "mean": 3133.445,
+        "median": 2951.143,
+        "p95": 4310.781
+      },
+      "model_replies": 25,
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 15989,
+        "output_tokens": 6571,
+        "cached_tokens": 0,
+        "reasoning_tokens": 6236
+      },
+      "cost_usd": "0.04156125"
+    },
+    "turn": {
+      "positions": 25,
+      "passed": 25,
+      "checks": {
+        "completion": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "json": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "schema": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "action": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "amount": {
+          "passed": 15,
+          "applicable": 15
+        }
+      },
+      "sizing": {
+        "bet": {
+          "passed": 11,
+          "applicable": 11
+        },
+        "raise": {
+          "passed": 4,
+          "applicable": 4
+        }
+      },
+      "actions": {
+        "fold": 0,
+        "check": 1,
+        "call": 9,
+        "bet": 11,
+        "raise": 4
+      },
+      "all_in": {
+        "call": 3,
+        "bet": 0,
+        "raise": 1
+      },
+      "latency_ms": {
+        "mean": 3559.292,
+        "median": 3165.284,
+        "p95": 6254.638
+      },
+      "model_replies": 25,
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 17200,
+        "output_tokens": 7475,
+        "cached_tokens": 0,
+        "reasoning_tokens": 7139
+      },
+      "cost_usd": "0.04653750"
+    },
+    "river": {
+      "positions": 25,
+      "passed": 25,
+      "checks": {
+        "completion": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "json": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "schema": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "action": {
+          "passed": 25,
+          "applicable": 25
+        },
+        "amount": {
+          "passed": 6,
+          "applicable": 6
+        }
+      },
+      "sizing": {
+        "bet": {
+          "passed": 6,
+          "applicable": 6
+        },
+        "raise": {
+          "passed": 0,
+          "applicable": 0
+        }
+      },
+      "actions": {
+        "fold": 1,
+        "check": 5,
+        "call": 13,
+        "bet": 6,
+        "raise": 0
+      },
+      "all_in": {
+        "call": 5,
+        "bet": 0,
+        "raise": 0
+      },
+      "latency_ms": {
+        "mean": 4633.021,
+        "median": 3862.599,
+        "p95": 9847.63
+      },
+      "model_replies": 25,
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 18343,
+        "output_tokens": 11673,
+        "cached_tokens": 2432,
+        "reasoning_tokens": 11374
+      },
+      "cost_usd": "0.06464415"
+    }
+  },
+  "positions": [
+    {
+      "id": "PF-001",
+      "street": "preflop",
+      "batch": "pilot",
+      "input_sha256": "06b9219a780bb38dce25ea31582c029370deaae96d756c9416f57250c6bbaa91",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 20
+      },
+      "sizing_type": "raise",
+      "chips_added": 15,
+      "all_in": false,
+      "latency_ms": 2496.305,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 433,
+        "output_tokens": 85,
+        "cached_tokens": 0,
+        "reasoning_tokens": 70
+      },
+      "cost_usd": "0.00070725"
+    },
+    {
+      "id": "PF-002",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "ad87faa36c28a45d829dd12f98eee3e3d47787e32978a9456c5ea628496d0d84",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 8
+      },
+      "sizing_type": "raise",
+      "chips_added": 6,
+      "all_in": false,
+      "latency_ms": 10341.674,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 434,
+        "output_tokens": 121,
+        "cached_tokens": 0,
+        "reasoning_tokens": 106
+      },
+      "cost_usd": "0.00087"
+    },
+    {
+      "id": "PF-003",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "ed8469e49ef3639fac18bfee1cb6f1c5762a6770e4ba853d6647685e977444cd",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 8
+      },
+      "sizing_type": "raise",
+      "chips_added": 6,
+      "all_in": false,
+      "latency_ms": 2507.52,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 434,
+        "output_tokens": 94,
+        "cached_tokens": 0,
+        "reasoning_tokens": 79
+      },
+      "cost_usd": "0.0007485"
+    },
+    {
+      "id": "PF-004",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "4df5f26eb4f3f47a99189bd6d436def7716414f252af0fa465bdcbca6fd003a3",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 60
+      },
+      "sizing_type": "raise",
+      "chips_added": 55,
+      "all_in": false,
+      "latency_ms": 2832.405,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 437,
+        "output_tokens": 202,
+        "cached_tokens": 0,
+        "reasoning_tokens": 187
+      },
+      "cost_usd": "0.00123675"
+    },
+    {
+      "id": "PF-005",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "e587b86712951d7beba8446d25c83c0c6b2577805c1528c4e0937572a741f95f",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 30
+      },
+      "sizing_type": "raise",
+      "chips_added": 25,
+      "all_in": false,
+      "latency_ms": 3884.182,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 436,
+        "output_tokens": 112,
+        "cached_tokens": 0,
+        "reasoning_tokens": 97
+      },
+      "cost_usd": "0.000831"
+    },
+    {
+      "id": "PF-006",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "afdaa8dabcb766d6a01f018d8bb3d5c62008b04f0dd74560c06f5b38fa8d6fbc",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 10,
+      "all_in": false,
+      "latency_ms": 2130.964,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 453,
+        "output_tokens": 172,
+        "cached_tokens": 0,
+        "reasoning_tokens": 161
+      },
+      "cost_usd": "0.00111375"
+    },
+    {
+      "id": "PF-007",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "92511cd739526871650edaec67747c6181b7213dfd0ef981e7a33c05884afb92",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "check"
+      },
+      "sizing_type": null,
+      "chips_added": 0,
+      "all_in": false,
+      "latency_ms": 1947.345,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 447,
+        "output_tokens": 88,
+        "cached_tokens": 0,
+        "reasoning_tokens": 77
+      },
+      "cost_usd": "0.00073125"
+    },
+    {
+      "id": "PF-008",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "4d5153b092630e54f5c3cb2d390de1a83dfe2b9f8967cb75f97d5370dba008ec",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "fold"
+      },
+      "sizing_type": null,
+      "chips_added": 0,
+      "all_in": false,
+      "latency_ms": 5010.374,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 457,
+        "output_tokens": 116,
+        "cached_tokens": 0,
+        "reasoning_tokens": 105
+      },
+      "cost_usd": "0.00086475"
+    },
+    {
+      "id": "PF-009",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "65eaea12cc9afe71442c2c95c8ed6e3098ce1b78e9c81dc791d5b6f4a87289c6",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 12,
+      "all_in": false,
+      "latency_ms": 2107.485,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 456,
+        "output_tokens": 84,
+        "cached_tokens": 0,
+        "reasoning_tokens": 73
+      },
+      "cost_usd": "0.00072"
+    },
+    {
+      "id": "PF-010",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "017c0c29a211452bd9d5a8475cd866a32ccc5ce937859176f9b5bc2e336d3b8f",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 31,
+      "all_in": false,
+      "latency_ms": 4595.262,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 456,
+        "output_tokens": 77,
+        "cached_tokens": 0,
+        "reasoning_tokens": 66
+      },
+      "cost_usd": "0.0006885"
+    },
+    {
+      "id": "PF-011",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "4c0db22893b541346a889fe89079e7b11c74588fe35087559a1b83de65f9f880",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 240
+      },
+      "sizing_type": "raise",
+      "chips_added": 210,
+      "all_in": false,
+      "latency_ms": 9853.254,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 472,
+        "output_tokens": 272,
+        "cached_tokens": 0,
+        "reasoning_tokens": 257
+      },
+      "cost_usd": "0.001578"
+    },
+    {
+      "id": "PF-012",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "362ae591403af33289e13a24dd55b0b9b279bcb2e92c6aa710308d12b9956e27",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 92,
+      "all_in": false,
+      "latency_ms": 4585.045,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 470,
+        "output_tokens": 331,
+        "cached_tokens": 0,
+        "reasoning_tokens": 320
+      },
+      "cost_usd": "0.001842"
+    },
+    {
+      "id": "PF-013",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "0cccbd059890dae34e2433eda971304e325468df51f265900ed36cd77bbbcb84",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 142,
+      "all_in": false,
+      "latency_ms": 2212.886,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 476,
+        "output_tokens": 144,
+        "cached_tokens": 0,
+        "reasoning_tokens": 133
+      },
+      "cost_usd": "0.001005"
+    },
+    {
+      "id": "PF-014",
+      "street": "preflop",
+      "batch": "pilot",
+      "input_sha256": "1d900e40339ae5f39f059c4a1c7dc9fdc6fa2c864e111bc9655c273cfeccea97",
+      "history_hands": 12,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 220
+      },
+      "sizing_type": "raise",
+      "chips_added": 195,
+      "all_in": false,
+      "latency_ms": 3333.979,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 2791,
+        "output_tokens": 227,
+        "cached_tokens": 0,
+        "reasoning_tokens": 212
+      },
+      "cost_usd": "0.00311475"
+    },
+    {
+      "id": "PF-015",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "08c5e7df8d7260faa6032668552ab0cbe643e6ed9f3805ac121043a1e9061f1b",
+      "history_hands": 12,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 240
+      },
+      "sizing_type": "raise",
+      "chips_added": 215,
+      "all_in": false,
+      "latency_ms": 3184.598,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 2875,
+        "output_tokens": 229,
+        "cached_tokens": 0,
+        "reasoning_tokens": 214
+      },
+      "cost_usd": "0.00318675"
+    },
+    {
+      "id": "PF-016",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "5f281d029489fed3ec4b22793eeb273ca8f3744a550ba242aa82d0c062cd5971",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 48,
+      "all_in": false,
+      "latency_ms": 2661.235,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 466,
+        "output_tokens": 182,
+        "cached_tokens": 0,
+        "reasoning_tokens": 171
+      },
+      "cost_usd": "0.0011685"
+    },
+    {
+      "id": "PF-017",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "9d9ba5de1182309453c9ff301fd38cf8d245291f935a91bedae26c76b5abd56b",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 148,
+      "all_in": false,
+      "latency_ms": 2072.269,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 488,
+        "output_tokens": 160,
+        "cached_tokens": 0,
+        "reasoning_tokens": 149
+      },
+      "cost_usd": "0.001086"
+    },
+    {
+      "id": "PF-018",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "e2453da2133ba60a294e2c22ce72c2f09791e0488e04107b1f52176dc74e1ff5",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 520
+      },
+      "sizing_type": "raise",
+      "chips_added": 437,
+      "all_in": true,
+      "latency_ms": 2688.961,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 489,
+        "output_tokens": 232,
+        "cached_tokens": 0,
+        "reasoning_tokens": 217
+      },
+      "cost_usd": "0.00141075"
+    },
+    {
+      "id": "PF-019",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "8c70c3190c51a2a0ec720063b962c0e40968abc6c33ccf08a821355e6f161b8f",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 68,
+      "all_in": false,
+      "latency_ms": 4079.59,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 494,
+        "output_tokens": 501,
+        "cached_tokens": 0,
+        "reasoning_tokens": 490
+      },
+      "cost_usd": "0.002625"
+    },
+    {
+      "id": "PF-020",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "81e26deeda5a6b108dc5750f15bd44fdeb0c95e8b8140a6e6bef59f88a264b08",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 800
+      },
+      "sizing_type": "raise",
+      "chips_added": 706,
+      "all_in": true,
+      "latency_ms": 1839.634,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 508,
+        "output_tokens": 152,
+        "cached_tokens": 0,
+        "reasoning_tokens": 137
+      },
+      "cost_usd": "0.001065"
+    },
+    {
+      "id": "PF-021",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "83e4735ae955a6270b75c97036aab61e74e6b5de2a309036d298462e3aa30c4b",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 20
+      },
+      "sizing_type": "raise",
+      "chips_added": 15,
+      "all_in": false,
+      "latency_ms": 2023.968,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 433,
+        "output_tokens": 139,
+        "cached_tokens": 0,
+        "reasoning_tokens": 124
+      },
+      "cost_usd": "0.00095025"
+    },
+    {
+      "id": "PF-022",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "6656269c5a8cc9b7105c1f4d46c99266f52b8079bd473e065d67e8ca1d1049b3",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 82
+      },
+      "sizing_type": "raise",
+      "chips_added": 62,
+      "all_in": false,
+      "latency_ms": 2203.394,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 453,
+        "output_tokens": 157,
+        "cached_tokens": 0,
+        "reasoning_tokens": 142
+      },
+      "cost_usd": "0.00104625"
+    },
+    {
+      "id": "PF-023",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "865d47764c55a4eaeed458c3c1e2923c276748917d0f8d3de79c0cb3c66b0a09",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 40,
+      "all_in": true,
+      "latency_ms": 1873.654,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 439,
+        "output_tokens": 167,
+        "cached_tokens": 0,
+        "reasoning_tokens": 156
+      },
+      "cost_usd": "0.00108075"
+    },
+    {
+      "id": "PF-024",
+      "street": "preflop",
+      "batch": "pilot",
+      "input_sha256": "c1f963ed9564a674493af21ff8288c6b56bb3a9ef3d83015e8dd37ffabb38af6",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 32,
+      "all_in": false,
+      "latency_ms": 2549.517,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 471,
+        "output_tokens": 246,
+        "cached_tokens": 0,
+        "reasoning_tokens": 235
+      },
+      "cost_usd": "0.00146025"
+    },
+    {
+      "id": "PF-025",
+      "street": "preflop",
+      "batch": "main",
+      "input_sha256": "0874382cb468d147e441e0268840ed4893d1a989440fa9ae01be3bade3f93928",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 11,
+      "all_in": true,
+      "latency_ms": 1359.139,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 474,
+        "output_tokens": 43,
+        "cached_tokens": 0,
+        "reasoning_tokens": 32
+      },
+      "cost_usd": "0.000549"
+    },
+    {
+      "id": "FL-001",
+      "street": "flop",
+      "batch": "pilot",
+      "input_sha256": "220bf290fcf748c72adfca47859785e2cbb1e161a35cfad606db472fa72da14b",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 16
+      },
+      "sizing_type": "bet",
+      "chips_added": 16,
+      "all_in": false,
+      "latency_ms": 3857.903,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 489,
+        "output_tokens": 132,
+        "cached_tokens": 0,
+        "reasoning_tokens": 117
+      },
+      "cost_usd": "0.00096075"
+    },
+    {
+      "id": "FL-002",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "01ea59a4061051f7092b857ffad6de641c4a02ac08032f0de7fbd7c3bd227a8e",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 25
+      },
+      "sizing_type": "bet",
+      "chips_added": 25,
+      "all_in": false,
+      "latency_ms": 4057.883,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 488,
+        "output_tokens": 390,
+        "cached_tokens": 0,
+        "reasoning_tokens": 375
+      },
+      "cost_usd": "0.002121"
+    },
+    {
+      "id": "FL-003",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "40f4cb346c4ead69aa8339e13bbbbcc97608d7c75eefef41c3631267b5e85924",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 60
+      },
+      "sizing_type": "bet",
+      "chips_added": 60,
+      "all_in": false,
+      "latency_ms": 2036.578,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 487,
+        "output_tokens": 93,
+        "cached_tokens": 0,
+        "reasoning_tokens": 78
+      },
+      "cost_usd": "0.00078375"
+    },
+    {
+      "id": "FL-004",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "e795b96c59228e42681373358f5c72809c96b092a7088a24021f066fc3631de0",
+      "history_hands": 8,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 15
+      },
+      "sizing_type": "bet",
+      "chips_added": 15,
+      "all_in": false,
+      "latency_ms": 1901.949,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 2169,
+        "output_tokens": 144,
+        "cached_tokens": 0,
+        "reasoning_tokens": 129
+      },
+      "cost_usd": "0.00227475"
+    },
+    {
+      "id": "FL-005",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "494b02a5e727571e8c66a3be6a9fd926445b73af61f4343b7e605eb06ef4959d",
+      "history_hands": 8,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 16
+      },
+      "sizing_type": "bet",
+      "chips_added": 16,
+      "all_in": false,
+      "latency_ms": 1598.159,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 2259,
+        "output_tokens": 112,
+        "cached_tokens": 0,
+        "reasoning_tokens": 97
+      },
+      "cost_usd": "0.00219825"
+    },
+    {
+      "id": "FL-006",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "d9b4d74a57d71721c71ad2626e49d4161b829007672f5f54d2f273fe5c2c324c",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 75,
+      "all_in": true,
+      "latency_ms": 1161.763,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 490,
+        "output_tokens": 27,
+        "cached_tokens": 0,
+        "reasoning_tokens": 16
+      },
+      "cost_usd": "0.000489"
+    },
+    {
+      "id": "FL-007",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "aa69a07677fa7374f78d145da84cf929220f15e0666e3dceb3f70d6da9812db6",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 21,
+      "all_in": false,
+      "latency_ms": 2223.312,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 505,
+        "output_tokens": 149,
+        "cached_tokens": 0,
+        "reasoning_tokens": 138
+      },
+      "cost_usd": "0.00104925"
+    },
+    {
+      "id": "FL-008",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "7e36c2c72e3b8367dd93040b941a97b0a3720c0d6033d07964554bd0b43d8b66",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 360
+      },
+      "sizing_type": "raise",
+      "chips_added": 360,
+      "all_in": false,
+      "latency_ms": 2728.507,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 497,
+        "output_tokens": 285,
+        "cached_tokens": 0,
+        "reasoning_tokens": 270
+      },
+      "cost_usd": "0.00165525"
+    },
+    {
+      "id": "FL-009",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "2a03df3651d94eafead64eec09f8b831d0c12ae67219b90e1b1e9cc154cbdc76",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 300
+      },
+      "sizing_type": "raise",
+      "chips_added": 300,
+      "all_in": false,
+      "latency_ms": 3611.257,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 528,
+        "output_tokens": 328,
+        "cached_tokens": 0,
+        "reasoning_tokens": 313
+      },
+      "cost_usd": "0.001872"
+    },
+    {
+      "id": "FL-010",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "8bda18c59b91d6a1c38063421f25842cfaed87c661fc0228f5ef1d3597fa9676",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 56,
+      "all_in": false,
+      "latency_ms": 2951.143,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 489,
+        "output_tokens": 290,
+        "cached_tokens": 0,
+        "reasoning_tokens": 279
+      },
+      "cost_usd": "0.00167175"
+    },
+    {
+      "id": "FL-011",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "6b199013ae10d9501c116666abad9c25ccd284d07188b2947835a6807665e03f",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 10,
+      "all_in": true,
+      "latency_ms": 1893.851,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 506,
+        "output_tokens": 111,
+        "cached_tokens": 0,
+        "reasoning_tokens": 100
+      },
+      "cost_usd": "0.000879"
+    },
+    {
+      "id": "FL-012",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "8e911d5f57fa04ced298215d0e97c9a72c49f47f87d345adcacf407cc6e4e27f",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "fold"
+      },
+      "sizing_type": null,
+      "chips_added": 0,
+      "all_in": false,
+      "latency_ms": 3469.815,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 511,
+        "output_tokens": 335,
+        "cached_tokens": 0,
+        "reasoning_tokens": 324
+      },
+      "cost_usd": "0.00189075"
+    },
+    {
+      "id": "FL-013",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "fa4ff601bc2d1a2dfe032d9f4a3b6462dd84cd0b44d6026162dd4ca06d5a4321",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 220
+      },
+      "sizing_type": "bet",
+      "chips_added": 220,
+      "all_in": false,
+      "latency_ms": 2782.877,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 510,
+        "output_tokens": 221,
+        "cached_tokens": 0,
+        "reasoning_tokens": 206
+      },
+      "cost_usd": "0.001377"
+    },
+    {
+      "id": "FL-014",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "cd1c4ef1a29ef090af171c55604d3863fe46b00a37e4f50de1b163cb77d84b3c",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 37,
+      "all_in": false,
+      "latency_ms": 7648.411,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 508,
+        "output_tokens": 902,
+        "cached_tokens": 0,
+        "reasoning_tokens": 891
+      },
+      "cost_usd": "0.00444"
+    },
+    {
+      "id": "FL-015",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "3afbeeedc14fba6148a9298a390f7d3744f3adde5b26ab6e7700cda55d725be4",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 270
+      },
+      "sizing_type": "raise",
+      "chips_added": 270,
+      "all_in": false,
+      "latency_ms": 4310.781,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 492,
+        "output_tokens": 240,
+        "cached_tokens": 0,
+        "reasoning_tokens": 225
+      },
+      "cost_usd": "0.001449"
+    },
+    {
+      "id": "FL-016",
+      "street": "flop",
+      "batch": "pilot",
+      "input_sha256": "d54a45d48db9e63c7a4a1b8c8b4671435e5f9e9200a749a06a985125993e2418",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 260
+      },
+      "sizing_type": "raise",
+      "chips_added": 241,
+      "all_in": false,
+      "latency_ms": 3020.662,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 528,
+        "output_tokens": 209,
+        "cached_tokens": 0,
+        "reasoning_tokens": 194
+      },
+      "cost_usd": "0.0013365"
+    },
+    {
+      "id": "FL-017",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "48f36e92e9c038fb33a0150d17cdf61f6f8bdefd5301e62778cf90420233665b",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 186,
+      "all_in": false,
+      "latency_ms": 3755.336,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 512,
+        "output_tokens": 347,
+        "cached_tokens": 0,
+        "reasoning_tokens": 336
+      },
+      "cost_usd": "0.0019455"
+    },
+    {
+      "id": "FL-018",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "2a6a4f99419aaedfb586fae3300fd1e3d982e730daf018f233b75d9a10216e1f",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 300
+      },
+      "sizing_type": "raise",
+      "chips_added": 300,
+      "all_in": false,
+      "latency_ms": 4280.234,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 509,
+        "output_tokens": 427,
+        "cached_tokens": 0,
+        "reasoning_tokens": 412
+      },
+      "cost_usd": "0.00230325"
+    },
+    {
+      "id": "FL-019",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "9688bd3cb0b18fcc14c31ec38e585474c77cd58c231e5464f93472696e10377b",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 47,
+      "all_in": false,
+      "latency_ms": 4163.771,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 523,
+        "output_tokens": 369,
+        "cached_tokens": 0,
+        "reasoning_tokens": 358
+      },
+      "cost_usd": "0.00205275"
+    },
+    {
+      "id": "FL-020",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "2acc3f82919c7131af06c7a02630bee1668c2fa5c33ac6f62f59e0f88a6fa9ce",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 34,
+      "all_in": true,
+      "latency_ms": 4038.324,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 508,
+        "output_tokens": 397,
+        "cached_tokens": 0,
+        "reasoning_tokens": 386
+      },
+      "cost_usd": "0.0021675"
+    },
+    {
+      "id": "FL-021",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "70f6f292a97e525fdcc93d59f1d8f772ed9b1ffc988d2245d187e972bf9a5046",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 240
+      },
+      "sizing_type": "bet",
+      "chips_added": 240,
+      "all_in": false,
+      "latency_ms": 2372.353,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 499,
+        "output_tokens": 174,
+        "cached_tokens": 0,
+        "reasoning_tokens": 159
+      },
+      "cost_usd": "0.00115725"
+    },
+    {
+      "id": "FL-022",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "47241b2d70dfc1079f479a60e58825fe06acec6cee20e954e392160e8b023736",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 20
+      },
+      "sizing_type": "bet",
+      "chips_added": 20,
+      "all_in": false,
+      "latency_ms": 2514.052,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 492,
+        "output_tokens": 161,
+        "cached_tokens": 0,
+        "reasoning_tokens": 146
+      },
+      "cost_usd": "0.0010935"
+    },
+    {
+      "id": "FL-023",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "733562ea1c0d69ef24247a68e289cd2f2da7a87eb7fc11ac0a5b54bbcb32b6fb",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 130
+      },
+      "sizing_type": "bet",
+      "chips_added": 130,
+      "all_in": false,
+      "latency_ms": 2201.329,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 480,
+        "output_tokens": 189,
+        "cached_tokens": 0,
+        "reasoning_tokens": 174
+      },
+      "cost_usd": "0.0012105"
+    },
+    {
+      "id": "FL-024",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "9dfc06f202db5797a9262d9f82971abce7ec23500b444f35fd32f2f9eb324d82",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 220
+      },
+      "sizing_type": "bet",
+      "chips_added": 220,
+      "all_in": false,
+      "latency_ms": 3435.013,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 505,
+        "output_tokens": 335,
+        "cached_tokens": 0,
+        "reasoning_tokens": 320
+      },
+      "cost_usd": "0.00188625"
+    },
+    {
+      "id": "FL-025",
+      "street": "flop",
+      "batch": "main",
+      "input_sha256": "8121aa18738ec5bcaa85e1dd320d0100b9eb898ccb4211b1279b762b2f90d725",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 40,
+      "all_in": false,
+      "latency_ms": 2320.855,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 505,
+        "output_tokens": 204,
+        "cached_tokens": 0,
+        "reasoning_tokens": 193
+      },
+      "cost_usd": "0.00129675"
+    },
+    {
+      "id": "TN-001",
+      "street": "turn",
+      "batch": "pilot",
+      "input_sha256": "f8ec817df0d5c188db56a8c4f0cbc5bfa6bd4af57fca2ebf8c362f0318dafecd",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 80
+      },
+      "sizing_type": "bet",
+      "chips_added": 80,
+      "all_in": false,
+      "latency_ms": 4624.84,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 534,
+        "output_tokens": 151,
+        "cached_tokens": 0,
+        "reasoning_tokens": 136
+      },
+      "cost_usd": "0.00108"
+    },
+    {
+      "id": "TN-002",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "ccd610454a4bb6c40391fe9d873dabb7132e569aa576586014e139c870dc743c",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 48
+      },
+      "sizing_type": "bet",
+      "chips_added": 48,
+      "all_in": false,
+      "latency_ms": 3165.284,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 534,
+        "output_tokens": 299,
+        "cached_tokens": 0,
+        "reasoning_tokens": 284
+      },
+      "cost_usd": "0.001746"
+    },
+    {
+      "id": "TN-003",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "f0391302a18767468038a3f868d7a4ac9e202438575edcea81fd0d9c25e65f79",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 120
+      },
+      "sizing_type": "bet",
+      "chips_added": 120,
+      "all_in": false,
+      "latency_ms": 2373.86,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 534,
+        "output_tokens": 194,
+        "cached_tokens": 0,
+        "reasoning_tokens": 179
+      },
+      "cost_usd": "0.0012735"
+    },
+    {
+      "id": "TN-004",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "e36c2a923e72b54c9f07647dae1e3f84a64aec792ceadfa642e9e3a87df3806e",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "check"
+      },
+      "sizing_type": null,
+      "chips_added": 0,
+      "all_in": false,
+      "latency_ms": 2095.935,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 537,
+        "output_tokens": 119,
+        "cached_tokens": 0,
+        "reasoning_tokens": 108
+      },
+      "cost_usd": "0.00093825"
+    },
+    {
+      "id": "TN-005",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "6e9916a5929077c9e35fd1f06f0a29b69121094a3a51a8dec81c414edd9b79cb",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 360
+      },
+      "sizing_type": "bet",
+      "chips_added": 360,
+      "all_in": false,
+      "latency_ms": 2329.315,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 528,
+        "output_tokens": 172,
+        "cached_tokens": 0,
+        "reasoning_tokens": 157
+      },
+      "cost_usd": "0.00117"
+    },
+    {
+      "id": "TN-006",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "8ef5766f45475eb1d58e119192b7457eaf3a51d9c37bef396bd3f4302c656a7a",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 85,
+      "all_in": true,
+      "latency_ms": 1356.068,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 534,
+        "output_tokens": 49,
+        "cached_tokens": 0,
+        "reasoning_tokens": 38
+      },
+      "cost_usd": "0.000621"
+    },
+    {
+      "id": "TN-007",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "428588e2f26f97f7d393950084057970d7d6358d555191e90d83b6831581e206",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 932
+      },
+      "sizing_type": "raise",
+      "chips_added": 932,
+      "all_in": true,
+      "latency_ms": 5985.832,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 540,
+        "output_tokens": 742,
+        "cached_tokens": 0,
+        "reasoning_tokens": 727
+      },
+      "cost_usd": "0.003744"
+    },
+    {
+      "id": "TN-008",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "0b3d2adeb23a2a49b5469bed04c4fb2feb604ed9ed7643e714e07d9ad5e8b425",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 360
+      },
+      "sizing_type": "bet",
+      "chips_added": 360,
+      "all_in": false,
+      "latency_ms": 2248.187,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 538,
+        "output_tokens": 197,
+        "cached_tokens": 0,
+        "reasoning_tokens": 182
+      },
+      "cost_usd": "0.00129"
+    },
+    {
+      "id": "TN-009",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "f73a49f584c5dd0cdb77095f26b4b6871e942605fe6249b9ff57df038b97da88",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 1600
+      },
+      "sizing_type": "raise",
+      "chips_added": 1450,
+      "all_in": false,
+      "latency_ms": 4395.652,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 571,
+        "output_tokens": 489,
+        "cached_tokens": 0,
+        "reasoning_tokens": 473
+      },
+      "cost_usd": "0.00262875"
+    },
+    {
+      "id": "TN-010",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "9abf10d386a90da8532d87379a5735b296b9e11e65f4e9511c6dfaf21cee0069",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 156,
+      "all_in": false,
+      "latency_ms": 3103.948,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 523,
+        "output_tokens": 327,
+        "cached_tokens": 0,
+        "reasoning_tokens": 316
+      },
+      "cost_usd": "0.00186375"
+    },
+    {
+      "id": "TN-011",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "6ad72ff62efa88ce76bb88c4cb5a333dc423560a9023ed7d9d2d9aa0dac5aa7f",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 9,
+      "all_in": true,
+      "latency_ms": 1615.665,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 552,
+        "output_tokens": 92,
+        "cached_tokens": 0,
+        "reasoning_tokens": 81
+      },
+      "cost_usd": "0.000828"
+    },
+    {
+      "id": "TN-012",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "609b597e1a21064c8a90c02aff89496a1d9f96964031031166e8b5a13171d443",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 83,
+      "all_in": false,
+      "latency_ms": 2947.853,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 549,
+        "output_tokens": 271,
+        "cached_tokens": 0,
+        "reasoning_tokens": 260
+      },
+      "cost_usd": "0.00163125"
+    },
+    {
+      "id": "TN-013",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "a2b10e6797fe57445b303d1adb33f04ed14f8ac0a8a6a7a554c124946128032b",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 752,
+      "all_in": false,
+      "latency_ms": 3992.658,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 556,
+        "output_tokens": 437,
+        "cached_tokens": 0,
+        "reasoning_tokens": 426
+      },
+      "cost_usd": "0.0023835"
+    },
+    {
+      "id": "TN-014",
+      "street": "turn",
+      "batch": "pilot",
+      "input_sha256": "2c55356d4abe1a9b34deee95c16208021d6334e1a4527d83c6e088d6c84f960b",
+      "history_hands": 8,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 80,
+      "all_in": false,
+      "latency_ms": 2149.989,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 2395,
+        "output_tokens": 184,
+        "cached_tokens": 0,
+        "reasoning_tokens": 173
+      },
+      "cost_usd": "0.00262425"
+    },
+    {
+      "id": "TN-015",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "8c2f40ca21836b50dd1cd8b7da7c902a452bbb173a020757ef43bf284b4aa48c",
+      "history_hands": 8,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 80,
+      "all_in": false,
+      "latency_ms": 3262.991,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 2451,
+        "output_tokens": 336,
+        "cached_tokens": 0,
+        "reasoning_tokens": 325
+      },
+      "cost_usd": "0.00335025"
+    },
+    {
+      "id": "TN-016",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "131f1f202405d43f9963d12083af0b544d529748348c18735bfbc3712f6da4a6",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 500
+      },
+      "sizing_type": "raise",
+      "chips_added": 465,
+      "all_in": false,
+      "latency_ms": 3628.72,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 553,
+        "output_tokens": 418,
+        "cached_tokens": 0,
+        "reasoning_tokens": 403
+      },
+      "cost_usd": "0.00229575"
+    },
+    {
+      "id": "TN-017",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "edb18cf6390e2e79cf988e4d6e4ae479067380562e7b986f225eefd72283feec",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 64
+      },
+      "sizing_type": "bet",
+      "chips_added": 64,
+      "all_in": false,
+      "latency_ms": 2455.797,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 519,
+        "output_tokens": 247,
+        "cached_tokens": 0,
+        "reasoning_tokens": 232
+      },
+      "cost_usd": "0.00150075"
+    },
+    {
+      "id": "TN-018",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "e4574e40d6f4366ae23d3dc4ec266a4f5bcc59f1d639db1256f09115890a1b7a",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 140
+      },
+      "sizing_type": "bet",
+      "chips_added": 140,
+      "all_in": false,
+      "latency_ms": 4249.407,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 509,
+        "output_tokens": 483,
+        "cached_tokens": 0,
+        "reasoning_tokens": 468
+      },
+      "cost_usd": "0.00255525"
+    },
+    {
+      "id": "TN-019",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "32f6cd7171273b9425ebed809d41b4182975174623cd1dcac950bf4a38087b8b",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "raise",
+        "amount": 180
+      },
+      "sizing_type": "raise",
+      "chips_added": 180,
+      "all_in": false,
+      "latency_ms": 5047.663,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 533,
+        "output_tokens": 525,
+        "cached_tokens": 0,
+        "reasoning_tokens": 510
+      },
+      "cost_usd": "0.00276225"
+    },
+    {
+      "id": "TN-020",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "e110d946fe254219943d74edce52474d7eda9187ffd92ed5440aa9b5fee2188b",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 60,
+      "all_in": true,
+      "latency_ms": 2722.392,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 535,
+        "output_tokens": 138,
+        "cached_tokens": 0,
+        "reasoning_tokens": 127
+      },
+      "cost_usd": "0.00102225"
+    },
+    {
+      "id": "TN-021",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "d106eb6fc10f18d4b9c3eedf145eef39bba3079c8442e06e42cd2845c8816eb5",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 180
+      },
+      "sizing_type": "bet",
+      "chips_added": 180,
+      "all_in": false,
+      "latency_ms": 6790.752,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 553,
+        "output_tokens": 197,
+        "cached_tokens": 0,
+        "reasoning_tokens": 182
+      },
+      "cost_usd": "0.00130125"
+    },
+    {
+      "id": "TN-022",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "f892310fc66e17daa1cdd36041b749d4c9867b15ff047090f150eaa87fc27458",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 110
+      },
+      "sizing_type": "bet",
+      "chips_added": 110,
+      "all_in": false,
+      "latency_ms": 3207.458,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 537,
+        "output_tokens": 225,
+        "cached_tokens": 0,
+        "reasoning_tokens": 210
+      },
+      "cost_usd": "0.00141525"
+    },
+    {
+      "id": "TN-023",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "229dffbe941e9955f07e4c597d054091d3ba350b1b2db7b06a2a3b3eb61380da",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 160
+      },
+      "sizing_type": "bet",
+      "chips_added": 160,
+      "all_in": false,
+      "latency_ms": 3075.222,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 511,
+        "output_tokens": 249,
+        "cached_tokens": 0,
+        "reasoning_tokens": 234
+      },
+      "cost_usd": "0.00150375"
+    },
+    {
+      "id": "TN-024",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "86c5b329df7bdb9bbcd5acdc5cd87babac177f65b24872f6beb2b1b8d7208b55",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 124
+      },
+      "sizing_type": "bet",
+      "chips_added": 124,
+      "all_in": false,
+      "latency_ms": 5902.175,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 526,
+        "output_tokens": 239,
+        "cached_tokens": 0,
+        "reasoning_tokens": 224
+      },
+      "cost_usd": "0.00147"
+    },
+    {
+      "id": "TN-025",
+      "street": "turn",
+      "batch": "main",
+      "input_sha256": "bee5bf8c0610dcf6284481a9accc1fe8d4ee4b6cea7849e1b7342c77ebfc71e7",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 23,
+      "all_in": false,
+      "latency_ms": 6254.638,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 548,
+        "output_tokens": 695,
+        "cached_tokens": 0,
+        "reasoning_tokens": 684
+      },
+      "cost_usd": "0.0035385"
+    },
+    {
+      "id": "RV-001",
+      "street": "river",
+      "batch": "pilot",
+      "input_sha256": "f0eb827fb67ad6b8f1ea076934b7d4a2c29c642088944dd73e0b3a2aee8fa9a9",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 400,
+      "all_in": true,
+      "latency_ms": 1478.834,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 565,
+        "output_tokens": 94,
+        "cached_tokens": 0,
+        "reasoning_tokens": 83
+      },
+      "cost_usd": "0.00084675"
+    },
+    {
+      "id": "RV-002",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "1fc07c197375b31778fbf1e273dc564e938e78f8a98e756a8d8e5033e58be3c1",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 220
+      },
+      "sizing_type": "bet",
+      "chips_added": 220,
+      "all_in": false,
+      "latency_ms": 3166.311,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 584,
+        "output_tokens": 297,
+        "cached_tokens": 0,
+        "reasoning_tokens": 282
+      },
+      "cost_usd": "0.0017745"
+    },
+    {
+      "id": "RV-003",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "e1fce4c22ac44d261ff4d3586bf080abda817d3713f207d6245162954d5fb11b",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 92
+      },
+      "sizing_type": "bet",
+      "chips_added": 92,
+      "all_in": false,
+      "latency_ms": 3977.096,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 562,
+        "output_tokens": 287,
+        "cached_tokens": 0,
+        "reasoning_tokens": 272
+      },
+      "cost_usd": "0.001713"
+    },
+    {
+      "id": "RV-004",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "197a0238d154daecb4b91c86b799273fa91935e56b1d4e23b24b55498b3f088b",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 432
+      },
+      "sizing_type": "bet",
+      "chips_added": 432,
+      "all_in": false,
+      "latency_ms": 2546.568,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 540,
+        "output_tokens": 204,
+        "cached_tokens": 0,
+        "reasoning_tokens": 189
+      },
+      "cost_usd": "0.001323"
+    },
+    {
+      "id": "RV-005",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "7ca717e03127b7aafceb5d38d2b552d448c43f963bffab8ad9d54d1e7b40aa9a",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "check"
+      },
+      "sizing_type": null,
+      "chips_added": 0,
+      "all_in": false,
+      "latency_ms": 3423.997,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 557,
+        "output_tokens": 237,
+        "cached_tokens": 0,
+        "reasoning_tokens": 226
+      },
+      "cost_usd": "0.00148425"
+    },
+    {
+      "id": "RV-006",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "f8b0b7a203a3474c34b67b26e0a942bb1c630595d5d76a46840d6b6c23b5a263",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "check"
+      },
+      "sizing_type": null,
+      "chips_added": 0,
+      "all_in": false,
+      "latency_ms": 6807.106,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 560,
+        "output_tokens": 693,
+        "cached_tokens": 0,
+        "reasoning_tokens": 682
+      },
+      "cost_usd": "0.0035385"
+    },
+    {
+      "id": "RV-007",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "f5a0399ebcdf13332de7f4a27b8437839c86137ae097d32da1a18530fdea9b4a",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "check"
+      },
+      "sizing_type": null,
+      "chips_added": 0,
+      "all_in": false,
+      "latency_ms": 4378.419,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 577,
+        "output_tokens": 359,
+        "cached_tokens": 0,
+        "reasoning_tokens": 348
+      },
+      "cost_usd": "0.00204825"
+    },
+    {
+      "id": "RV-008",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "0292c67dbee6571f9a371f8673394594a81588a13f6f42a8e03dff4006784e9c",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "check"
+      },
+      "sizing_type": null,
+      "chips_added": 0,
+      "all_in": false,
+      "latency_ms": 2736.061,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 584,
+        "output_tokens": 196,
+        "cached_tokens": 0,
+        "reasoning_tokens": 185
+      },
+      "cost_usd": "0.00132"
+    },
+    {
+      "id": "RV-009",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "7c7e01dd3dcba12c751b062dc4d8dc102745ce71fb39fbb6dd3d3b6f9ed5a026",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "check"
+      },
+      "sizing_type": null,
+      "chips_added": 0,
+      "all_in": false,
+      "latency_ms": 3243.917,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 550,
+        "output_tokens": 252,
+        "cached_tokens": 0,
+        "reasoning_tokens": 241
+      },
+      "cost_usd": "0.0015465"
+    },
+    {
+      "id": "RV-010",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "72963708b85ba233dda759820a33b669aa8b8243907efa415ef942809a93b465",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 80
+      },
+      "sizing_type": "bet",
+      "chips_added": 80,
+      "all_in": false,
+      "latency_ms": 3678.168,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 549,
+        "output_tokens": 361,
+        "cached_tokens": 0,
+        "reasoning_tokens": 346
+      },
+      "cost_usd": "0.00203625"
+    },
+    {
+      "id": "RV-011",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "676143803209fcd5d4ba6987dbefebf8dae34d28f53de9123c5d927e8d395382",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 50,
+      "all_in": true,
+      "latency_ms": 3940.648,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 560,
+        "output_tokens": 222,
+        "cached_tokens": 0,
+        "reasoning_tokens": 211
+      },
+      "cost_usd": "0.001419"
+    },
+    {
+      "id": "RV-012",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "8a6fc4a637b0b1cf19c3836ec27f8a6aa92ec020a921d579fee3bd521c855e79",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 153,
+      "all_in": false,
+      "latency_ms": 7768.487,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 574,
+        "output_tokens": 805,
+        "cached_tokens": 0,
+        "reasoning_tokens": 794
+      },
+      "cost_usd": "0.004053"
+    },
+    {
+      "id": "RV-013",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "7cd7c0e803520ef2c8718e84dc2055a02858a1ca337ad2aaa8d4972b0f618cc6",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 347,
+      "all_in": false,
+      "latency_ms": 4858.945,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 599,
+        "output_tokens": 441,
+        "cached_tokens": 0,
+        "reasoning_tokens": 430
+      },
+      "cost_usd": "0.00243375"
+    },
+    {
+      "id": "RV-014",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "cccbe338545dfc56fa1a7a31663665707e7032c4cc83b8c0216dbc960c637727",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 50,
+      "all_in": false,
+      "latency_ms": 3862.599,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 593,
+        "output_tokens": 324,
+        "cached_tokens": 0,
+        "reasoning_tokens": 313
+      },
+      "cost_usd": "0.00190275"
+    },
+    {
+      "id": "RV-015",
+      "street": "river",
+      "batch": "pilot",
+      "input_sha256": "a3d43d47b5557b348c37f272ef3089d77ec7556cde1eb59efb992ed9f23d0639",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 150,
+      "all_in": false,
+      "latency_ms": 7345.344,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 593,
+        "output_tokens": 946,
+        "cached_tokens": 0,
+        "reasoning_tokens": 935
+      },
+      "cost_usd": "0.00470175"
+    },
+    {
+      "id": "RV-016",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "b2301bf6a5f2c74c1b7196c9c2c4da55cf8283e012e87e89ba57963a708958da",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 1125,
+      "all_in": true,
+      "latency_ms": 13115.019,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 607,
+        "output_tokens": 1756,
+        "cached_tokens": 0,
+        "reasoning_tokens": 1745
+      },
+      "cost_usd": "0.00835725"
+    },
+    {
+      "id": "RV-017",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "b77cd0fd84a2dd81f6906406d91ada74338971dd51bf68a30d9f7dba2d802f27",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 119,
+      "all_in": false,
+      "latency_ms": 5155.223,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 594,
+        "output_tokens": 539,
+        "cached_tokens": 0,
+        "reasoning_tokens": 528
+      },
+      "cost_usd": "0.002871"
+    },
+    {
+      "id": "RV-018",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "466599aee8e0bc6aa445d60679844fe093b9bdf9729d81286e93dab39a1e400c",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 680,
+      "all_in": true,
+      "latency_ms": 6270.403,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 563,
+        "output_tokens": 701,
+        "cached_tokens": 0,
+        "reasoning_tokens": 690
+      },
+      "cost_usd": "0.00357675"
+    },
+    {
+      "id": "RV-019",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "bd9a4e4dba6ad2b13d132cae50d4ac64445f1409a6451ba0151dd3eba8119b19",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "fold"
+      },
+      "sizing_type": null,
+      "chips_added": 0,
+      "all_in": false,
+      "latency_ms": 9847.63,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 580,
+        "output_tokens": 1303,
+        "cached_tokens": 0,
+        "reasoning_tokens": 1292
+      },
+      "cost_usd": "0.0062985"
+    },
+    {
+      "id": "RV-020",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "c7b555818b2143b0447f8610c96256258ac1cd49661f6dc7b7c3da6d6e051369",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 75,
+      "all_in": true,
+      "latency_ms": 1550.256,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 550,
+        "output_tokens": 73,
+        "cached_tokens": 0,
+        "reasoning_tokens": 62
+      },
+      "cost_usd": "0.000741"
+    },
+    {
+      "id": "RV-021",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "12dea30550a4132b830d1fd1d6e292ae12757ae13fbdd75eb7bc1a072dd0f42f",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 180
+      },
+      "sizing_type": "bet",
+      "chips_added": 180,
+      "all_in": false,
+      "latency_ms": 2948.187,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 565,
+        "output_tokens": 245,
+        "cached_tokens": 0,
+        "reasoning_tokens": 230
+      },
+      "cost_usd": "0.00152625"
+    },
+    {
+      "id": "RV-022",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "26266ac71e5c3353c06712d6b5cbd3f47afa39b9bd320c97d5cf7265d8cce3f0",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": true
+      },
+      "action": {
+        "action": "bet",
+        "amount": 45
+      },
+      "sizing_type": "bet",
+      "chips_added": 45,
+      "all_in": false,
+      "latency_ms": 3656.514,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 578,
+        "output_tokens": 363,
+        "cached_tokens": 0,
+        "reasoning_tokens": 348
+      },
+      "cost_usd": "0.002067"
+    },
+    {
+      "id": "RV-023",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "57562d0f686aaac264cbdb96b9f1940f49fd4fe8c1d616ccfec84879264a792d",
+      "history_hands": 0,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 45,
+      "all_in": false,
+      "latency_ms": 2155.032,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 594,
+        "output_tokens": 110,
+        "cached_tokens": 0,
+        "reasoning_tokens": 99
+      },
+      "cost_usd": "0.0009405"
+    },
+    {
+      "id": "RV-024",
+      "street": "river",
+      "batch": "main",
+      "input_sha256": "f89c9ec71414e5ca9c34b944a75667ed3c2d8c38c804efd024f33cf677e0c4a3",
+      "history_hands": 8,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 150,
+      "all_in": false,
+      "latency_ms": 3772.04,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 2584,
+        "output_tokens": 362,
+        "cached_tokens": 0,
+        "reasoning_tokens": 351
+      },
+      "cost_usd": "0.003567"
+    },
+    {
+      "id": "RV-025",
+      "street": "river",
+      "batch": "pilot",
+      "input_sha256": "5fdb61143aeb5fd62d9d0ea2edf8c8b6bdf2c8d41b805b0bc3b1cd2d62efb0ac",
+      "history_hands": 8,
+      "status": "valid",
+      "checks": {
+        "completion": true,
+        "json": true,
+        "schema": true,
+        "action": true,
+        "amount": null
+      },
+      "action": {
+        "action": "call"
+      },
+      "sizing_type": null,
+      "chips_added": 150,
+      "all_in": false,
+      "latency_ms": 4142.731,
+      "model_replies": 1,
+      "last_status": "valid",
+      "unmetered_replies": 0,
+      "tokens": {
+        "input_tokens": 2581,
+        "output_tokens": 503,
+        "cached_tokens": 2432,
+        "reasoning_tokens": 492
+      },
+      "cost_usd": "0.00255765"
+    }
+  ]
+}

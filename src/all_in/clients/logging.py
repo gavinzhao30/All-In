@@ -1,5 +1,6 @@
 """Append-only JSONL journal for one sequential evaluation run."""
 
+import hashlib
 import json
 import os
 import re
@@ -63,10 +64,15 @@ class RunLog:
         if entry["event"] == "start":
             if last and (last["event"] != "result" or entry["attempt"] != last["attempt"] + 1):
                 raise ValueError("Conflicting attempt in journal.")
+            if hashlib.sha256(entry["input"].encode("utf-8")).hexdigest() != entry["input_sha256"]:
+                raise ValueError("Journal input differs from its recorded hash.")
             self.budget.reserved += Decimal(entry["maximum_usd"])
         elif entry["event"] == "result":
             if not last or last["event"] != "start" or last["attempt"] != entry["attempt"]:
                 raise ValueError("Result without a matching request.")
+            if any(last[k] != entry[k] for k in ("run_id", "input_sha256", "case_id",
+                                                 "match_id", "hand_number")):
+                raise ValueError("Result does not match the original input.")
             actual = entry["cost_usd"]
             self.budget.settle(Decimal(last["maximum_usd"]),
                                None if actual is None else Decimal(actual))

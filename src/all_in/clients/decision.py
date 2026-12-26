@@ -65,7 +65,8 @@ class Settings:
             raise ValueError("Expected a nonnegative retry delay.")
 
 
-def _validate_reply(turn, reply):
+def validate_reply(turn, reply):
+    """Check a live or saved model reply without sending another request."""
     if reply.status != "completed":
         return reply.status, None, None
     if not reply.text:
@@ -195,7 +196,7 @@ class DecisionClient:
         except OSError:
             reply = Reply(None, None, "network_error")
         latency = round((time.monotonic() - started) * 1000, 3)
-        status, action, added = _validate_reply(turn, reply)
+        status, action, added = validate_reply(turn, reply)
         cost = self.budget.cost(reply.usage) if reply.usage else None
         return {
             **base, "event": "result", "status": status, "raw_reply": reply.text,

@@ -4,7 +4,7 @@ All In is a project to train a language model to play **heads-up no-limit Texas 
 
 The main research question is whether training a model on poker decisions and then letting it play simulated matches improves its results against unfamiliar opponents. A second question is how much the model gains from remembering earlier hands.
 
-**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [run all 100 technical positions offline](#try-the-decision-client-offline). The [first OpenAI pilot](reports/openai_pilot_v1.md) returned 10 legal decisions in 10 positions. The full simulator, trained player and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
+**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [run all 100 technical positions offline](#try-the-decision-client-offline). In the [OpenAI technical evaluation](reports/openai_technical_v1.md), **100/100** first replies passed every applicable check. The full simulator, trained player and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
 
 [Quick start](#quick-start) · [Decision client](docs/openai-client.md) · [Gameplay](#how-a-match-will-work) · [Technical suite v1](docs/postflop-benchmark.md) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
 
@@ -268,10 +268,11 @@ The [technical evaluation suite](benchmarks/v1/benchmark-manifest.json) contains
 
 Send only the turn JSON to the model. Keep all cases, histories and close variants out of training. Apply the [same technical checks](docs/postflop-benchmark.md#using-a-position) to OpenAI and each Qwen version. Count one result per position. Retry connection failures with the same input and exclude them from results. Score the first model reply even if a later retry fixes a formatting or legality error. Report errors by street, latency, tokens and cost.
 
-1. **Pilot complete.** [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11) covered all four streets. [All ten decisions passed](reports/openai_pilot_v1.md) with $0.01938990 in metered usage. [Rehearse the pilot offline](docs/openai-client.md#technical-pilot).
-2. In [ALLIN-88](https://linear.app/gavin-zhao/issue/ALLIN-88), allocate the remaining credits across the three evaluations. The technical sample is **100 total positions**, including the ten pilot cases. The other evaluations have separate sample sizes.
-3. In [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12/complete-the-openai-technical-evaluation), run the **remaining 90** with the same settings and link the report to the inputs and settings. Estimated additional cost is **$0.15**. If pilot cases inform prompt tuning, move them to development and replace them in a new held-out version.
-4. Run the [strategy set](https://linear.app/gavin-zhao/issue/ALLIN-93) and [paired matches](https://linear.app/gavin-zhao/issue/ALLIN-99) within their allocations. [Publish the three results together](https://linear.app/gavin-zhao/issue/ALLIN-100) and count the pilot cost once.
+**Completed.** GPT-5.4 mini passed **100/100** positions on the first model reply. The [combined report](reports/openai_technical_v1.md) includes the ten pilot decisions from [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11) and 90 new decisions from [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12). Together they used **$0.18442290** in metered tokens. Mean response time was **3.68 seconds**.
+
+Use the [JSON results](reports/openai_technical_v1.json) to compare model versions or [rehearse the evaluation offline](docs/openai-client.md#full-technical-evaluation).
+
+**Next.** [ALLIN-88](https://linear.app/gavin-zhao/issue/ALLIN-88) will account for technical spending once and allocate the remaining credits to the [strategy set](https://linear.app/gavin-zhao/issue/ALLIN-93) and [paired matches](https://linear.app/gavin-zhao/issue/ALLIN-99). [ALLIN-100](https://linear.app/gavin-zhao/issue/ALLIN-100) will bring the three results together.
 
 ### Full matches
 
@@ -292,7 +293,7 @@ The [model client](src/all_in/clients/decision.py) uses the [versioned prompt](p
 | `src/all_in/` | Decision client today, with the simulator, training code and evaluation tools planned |
 | `data/raw/` | Original hand histories and source datasets |
 | `data/processed/` | Prepared examples, with training and evaluation sets kept separate |
-| `reports/` | Reviewed evaluation results, including the [OpenAI pilot](reports/openai_pilot_v1.md) |
+| `reports/` | Reviewed evaluation results, including the [OpenAI technical evaluation](reports/openai_technical_v1.md) |
 | `runs/` | Private local journals with settings, raw replies, usage and cost |
 | `checkpoints/` | Saved model weights and LoRA adapters |
 
