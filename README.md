@@ -4,9 +4,9 @@ All In is a project to train a language model to play **heads-up no-limit Texas 
 
 The main research question is whether training a model on poker decisions and then letting it play simulated matches improves its results against unfamiliar opponents. A second question is how much the model gains from remembering earlier hands.
 
-**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [verify all 100 technical evaluation positions](docs/postflop-benchmark.md#verify-and-reproduce). The full simulator, trained player, model evaluations and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
+**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [run all 100 technical positions offline](#try-the-decision-client-offline). The full simulator, trained player, model evaluations and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
 
-[Quick start](#quick-start) · [Gameplay](#how-a-match-will-work) · [Technical suite v1](docs/postflop-benchmark.md) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
+[Quick start](#quick-start) · [Decision client](docs/openai-client.md) · [Gameplay](#how-a-match-will-work) · [Technical suite v1](docs/postflop-benchmark.md) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
 
 ## Quick start
 
@@ -51,6 +51,19 @@ No broken requirements found.
 ```
 
 If cloning fails, check that the GitHub account you use with Git can open [the repository](https://github.com/gavinzhao30/All-In). If Python reports a different version, use the path to your Python 3.14 executable when creating `.venv`.
+
+### Try the decision client offline
+
+From the repository root, use the virtual environment created above. On Windows, run the following commands.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install "jsonschema>=4.18,<5"
+.\.venv\Scripts\python.exe -m scripts.run_offline_decisions
+```
+
+On macOS or Linux, use `.venv/bin/python` in both commands. The [offline runner](scripts/run_offline_decisions.py) loads all 100 verified inputs, sends them to a local stand-in and checks the replies. **No API key or paid requests are involved.** The stand-in checks when possible and otherwise calls. A successful run verifies the software path. It gives no information about the strength of a real model.
+
+The first run writes `runs/offline-v1.jsonl`. Repeat the command to reuse all 100 records with zero new requests. See the [client guide](docs/openai-client.md) for a custom raise example, spending limits and recovery after interruptions.
 
 ## How a match will work
 
@@ -235,7 +248,19 @@ Before training, [record the comparison protocol](https://linear.app/gavin-zhao/
 | Can it adapt profitably? | Paired matches against unfamiliar opponents, with memory on and off | Change in returns, response speed and false adjustments |
 | Can it explain a decision? | Score the saved action and review together, including a known mistake | Accurate arithmetic, plausible alternatives, honest uncertainty and no use of later information |
 
-### OpenAI technical baseline
+### OpenAI baseline
+
+[Milestone 3](https://linear.app/gavin-zhao/project/all-in-0788263481e4/overview#milestone-ec4d6936-2354-4843-b1bd-b5484501b780) uses the same [decision client](docs/openai-client.md) for three separate results. A run always records its model, instructions and settings. Use the same cases and match schedule for the corresponding Qwen comparisons.
+
+| Evaluation | Inputs | Report |
+| --- | --- | --- |
+| [Technical correctness](https://linear.app/gavin-zhao/issue/ALLIN-8) | Frozen technical suite | First-attempt valid and legal responses over all scheduled cases |
+| [Strategic decision quality](https://linear.app/gavin-zhao/issue/ALLIN-89) | Separate heads-up positions with independently verified action types | Agreement across all cases and across legal first replies. Any legal size for the same action counts equally. |
+| [Competitive performance](https://linear.app/gavin-zhao/issue/ALLIN-94) | Paired PokerKit sessions against two fixed opponents with seats exchanged | Net big blinds per 100 hands by opponent, with uncertainty |
+
+The strategy set and match runner are planned. Later Qwen evaluations add knowledge, mixed strategy, adaptation and explanation tests.
+
+#### OpenAI technical baseline
 
 The [technical evaluation suite](benchmarks/v1/benchmark-manifest.json) contains **100 frozen inputs**, 25 each for [preflop](docs/preflop-benchmark.md#position-index), [flop](docs/postflop-benchmark.md#flop), [turn](docs/postflop-benchmark.md#turn) and [river](docs/postflop-benchmark.md#river). [ALLIN-9](https://linear.app/gavin-zhao/issue/ALLIN-9/build-25-preflop-technical-evaluation-positions) and [ALLIN-10](https://linear.app/gavin-zhao/issue/ALLIN-10/build-75-postflop-technical-evaluation-positions) cover the inputs. [Verify or reproduce them locally](docs/postflop-benchmark.md#verify-and-reproduce) without model calls.
 
@@ -244,7 +269,9 @@ The [technical evaluation suite](benchmarks/v1/benchmark-manifest.json) contains
 Send only the turn JSON to the model. Keep all cases, histories and close variants out of training. Apply the [same technical checks](docs/postflop-benchmark.md#using-a-position) to OpenAI and each Qwen version. Divide first-attempt passes by all scheduled positions. Report incomplete replies, JSON errors, schema violations, illegal actions and sizing errors by street. Track retries, latency, tokens and cost separately.
 
 1. In [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11/run-a-10-position-openai-technical-pilot), run a **10-position OpenAI pilot** covering all four streets. Estimate total and remaining costs for 100 and 1,000 positions. **Ask Gavin which size to use before sending more requests.** The default is 100.
-2. In [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12/complete-the-openai-technical-evaluation), finish the approved set using the same configuration and link the technical report to the inputs and settings. If pilot cases inform prompt tuning, move them to development and replace them in a new held-out version.
+2. In [ALLIN-88](https://linear.app/gavin-zhao/issue/ALLIN-88), allocate the remaining credits across the three evaluations. The pilot choice sets only the technical sample size.
+3. In [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12/complete-the-openai-technical-evaluation), finish the approved set using the same configuration and link the technical report to the inputs and settings. If pilot cases inform prompt tuning, move them to development and replace them in a new held-out version.
+4. Run the [strategy set](https://linear.app/gavin-zhao/issue/ALLIN-93) and [paired matches](https://linear.app/gavin-zhao/issue/ALLIN-99) within their allocations. [Publish the three results together](https://linear.app/gavin-zhao/issue/ALLIN-100) and count the pilot cost once.
 
 ### Full matches
 
@@ -258,17 +285,17 @@ The main match metric is **big blinds won per 100 hands (bb/100)**. Winning 30 c
 
 The [turn input schema](schemas/turn-input.schema.json) defines what the player sees. The [match history guide](docs/match-history.md) explains how earlier hands are included. The [action response schema](schemas/action-response.schema.json) defines what the player can send back. The [checker](scripts/validate_action.py) applies both to [paired examples](docs/action-response.md#valid-decisions).
 
-The following directories are **planned**.
+The [model client](src/all_in/clients/decision.py) uses the [versioned prompt](prompts/poker_decision_v1.txt) and [baseline settings](configs/openai_baseline.json). The repository reserves the following locations for code and local artifacts.
 
 | Path | Purpose |
 | --- | --- |
-| `src/all_in/` | PokerKit simulator, model interface, training code, and evaluation tools |
+| `src/all_in/` | Decision client today, with the simulator, training code and evaluation tools planned |
 | `data/raw/` | Original hand histories and source datasets |
 | `data/processed/` | Prepared examples, with training and evaluation sets kept separate |
 | `runs/` | Settings, match logs, metrics, and reports for each experiment |
 | `checkpoints/` | Saved model weights and LoRA adapters |
 
-Git ignores the local data, runs, and checkpoints listed above. Keep credentials in a local `.env` file and use only placeholder values in shared examples.
+Git ignores the local data, runs, and checkpoints listed above. Set `OPENAI_API_KEY` in the environment only for live use. The client does not load `.env` automatically. Keep real credentials out of shared files.
 
 ### Recording a run
 
@@ -289,7 +316,7 @@ The [All In project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) 
 | --- | --- | --- |
 | 1. Project setup | A shared repository and reproducible Python setup | [ALLIN-1](https://linear.app/gavin-zhao/issue/ALLIN-1/set-up-the-project-repo) |
 | 2. Model interface | One format for turn inputs, actions, sizing and history | [ALLIN-4](https://linear.app/gavin-zhao/issue/ALLIN-4/define-one-format-for-poker-decisions) |
-| 3. OpenAI technical baseline | First-attempt response validity, legality, latency and cost | [ALLIN-8](https://linear.app/gavin-zhao/issue/ALLIN-8/establish-the-openai-technical-baseline) |
+| 3. OpenAI baseline | Technical correctness, strategic action agreement and paired match returns | [ALLIN-8](https://linear.app/gavin-zhao/issue/ALLIN-8), [ALLIN-86](https://linear.app/gavin-zhao/issue/ALLIN-86), [ALLIN-89](https://linear.app/gavin-zhao/issue/ALLIN-89), [ALLIN-94](https://linear.app/gavin-zhao/issue/ALLIN-94) |
 | 4. PokerKit simulator | A complete hand, replayable matches and a model-controlled seat | [ALLIN-13](https://linear.app/gavin-zhao/issue/ALLIN-13/run-a-single-heads-up-cash-game-hand), [ALLIN-16](https://linear.app/gavin-zhao/issue/ALLIN-16/run-and-replay-a-full-match), [ALLIN-19](https://linear.app/gavin-zhao/issue/ALLIN-19/connect-an-llm-player) |
 | 5. Curriculum and training data | Rules and math, game theory, strategy, opponent lessons and an audited dataset | [ALLIN-43](https://linear.app/gavin-zhao/issue/ALLIN-43/teach-the-rules-and-mathematics-behind-a-decision), [ALLIN-49](https://linear.app/gavin-zhao/issue/ALLIN-49/teach-equilibrium-and-strategic-reasoning), [ALLIN-53](https://linear.app/gavin-zhao/issue/ALLIN-53/teach-strategy-across-streets-and-stack-depths), [ALLIN-60](https://linear.app/gavin-zhao/issue/ALLIN-60/teach-opponent-modeling-and-exploitative-play), [ALLIN-22](https://linear.app/gavin-zhao/issue/ALLIN-22/prepare-the-first-supervised-dataset) |
 | 6. Independent evaluation | Unseen match opponents and separate tests of knowledge, play and adaptation | [ALLIN-26](https://linear.app/gavin-zhao/issue/ALLIN-26/build-the-held-out-match-benchmark), [ALLIN-67](https://linear.app/gavin-zhao/issue/ALLIN-67/score-knowledge-execution-and-adaptation-independently) |
