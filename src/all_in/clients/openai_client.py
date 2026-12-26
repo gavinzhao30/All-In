@@ -4,6 +4,7 @@ import http.client
 import json
 import os
 from dataclasses import dataclass, replace
+from urllib.parse import urlsplit
 
 from .budget import Usage
 
@@ -56,13 +57,25 @@ def _decode(data: dict) -> Reply:
 class OpenAIClient:
     mode = "live"
 
-    def __init__(self):
+    def __init__(self, *, proxy_url=None):
         self._key = os.environ.get("OPENAI_API_KEY", "").strip()
         if not self._key or not self._key.isascii() or not self._key.isprintable():
             raise ValueError("Set OPENAI_API_KEY locally before a live run.")
+        self._proxy = None
+        if proxy_url:
+            proxy = urlsplit(proxy_url)
+            if (proxy.scheme != "http" or not proxy.hostname or proxy.username is not None
+                    or proxy.path not in ("", "/") or proxy.query or proxy.fragment):
+                raise ValueError("Expected a system HTTP proxy address without credentials.")
+            self._proxy = (proxy.hostname, proxy.port or 80)
 
     def send(self, payload: dict, timeout: int) -> Reply:
-        connection = http.client.HTTPSConnection("api.openai.com", timeout=timeout)
+        if self._proxy:
+            # CONNECT first. The API key goes inside TLS to the fixed OpenAI host.
+            connection = http.client.HTTPSConnection(*self._proxy, timeout=timeout)
+            connection.set_tunnel("api.openai.com", 443)
+        else:
+            connection = http.client.HTTPSConnection("api.openai.com", timeout=timeout)
         try:
             connection.request(
                 "POST", "/v1/responses", body=json.dumps(payload).encode("utf-8"),

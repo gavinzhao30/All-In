@@ -30,6 +30,7 @@ class RunLog:
         self.path = root / (identifier(run_id) + ".jsonl")
         self.budget = budget
         self.latest = {}
+        self.outcomes = []
         self.file = self.path.open("a+", encoding="utf-8", newline="\n")
         try:
             _lock(self.file)
@@ -69,8 +70,11 @@ class RunLog:
             actual = entry["cost_usd"]
             self.budget.settle(Decimal(last["maximum_usd"]),
                                None if actual is None else Decimal(actual))
+            self.outcomes.append(entry)
         elif entry["event"] != "blocked":
             raise ValueError("Unknown journal event.")
+        else:
+            self.outcomes.append(entry)
         self.latest[key] = entry
 
     def append(self, entry):

@@ -156,6 +156,17 @@ class DecisionTests(unittest.TestCase):
 
     @patch.dict(os.environ, {"OPENAI_API_KEY": "private-test-key"})
     @patch("http.client.HTTPSConnection")
+    def test_proxy_uses_tls_to_fixed_destination(self, connection):
+        connection.return_value.getresponse.return_value.status = 429
+        client = OpenAIClient(proxy_url="http://proxy.example:8080")
+        client.send({"input": "mock"}, 15)
+        connection.assert_called_once_with("proxy.example", 8080, timeout=15)
+        connection.return_value.set_tunnel.assert_called_once_with("api.openai.com", 443)
+        with self.assertRaises(ValueError):
+            OpenAIClient(proxy_url="http://user:password@proxy.example:8080")
+
+    @patch.dict(os.environ, {"OPENAI_API_KEY": "private-test-key"})
+    @patch("http.client.HTTPSConnection")
     def test_transport_failures_and_incomplete_output(self, connection):
         get = connection.return_value.getresponse
         get.side_effect = TimeoutError("private-test-key")

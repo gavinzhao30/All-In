@@ -51,7 +51,29 @@ The validator rejects extra fields and missing history before dispatch. Case IDs
 
 The [live transport](../src/all_in/clients/openai_client.py) sends an HTTPS request to the [OpenAI Responses API](https://developers.openai.com/api/docs/quickstart) using standard service, disabled truncation and `store=false`. It reads `OPENAI_API_KEY` from the calling process when explicitly constructed. The [environment example](../.env.example) contains only a placeholder. Never put a key in prompts, IDs, configuration, logs or Git. No additional API package is required.
 
-**Live spending defaults to $0.** The first real requests belong to [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11). Verify account access, current rates, credit balance and expiry first. That runner must explicitly supply an `OpenAIClient()` and a positive per-run limit. After ten positions, stop for Gavin’s technical sample-size decision. [ALLIN-88](https://linear.app/gavin-zhao/issue/ALLIN-88) handles the shared allocation across evaluations.
+**Live spending defaults to $0.** The pilot explicitly uses [separate settings](../configs/openai_pilot.json) with `spending_limit_usd` set to `"uncapped"`. It records costs and restricts requests to the [ten frozen IDs](../benchmarks/pilots/technical_pilot_v1.json). [ALLIN-88](https://linear.app/gavin-zhao/issue/ALLIN-88) handles the shared allocation across evaluations.
+
+## Technical pilot
+
+The [ALLIN-11 report](../reports/openai_pilot_v1.md) lists each decision, the manual legality checks, latency and cost. These ten positions count toward the approved 100. The other 90 belong to [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12).
+
+Run the [pilot](../scripts/run_openai_pilot.py) locally with a mock model. This verifies the suite, prompt and settings and writes a separate offline journal.
+
+```sh
+python -m scripts.run_openai_pilot
+```
+
+On the machine with the original live journal, recompute the summary without a key or any API calls.
+
+```sh
+python -m scripts.run_openai_pilot --report
+```
+
+**Paid mode.** Only `--live` sends requests. A fresh checkout lacks the private live journal, so this option starts a new paid run. Verify the account, model rates, available credits and expiry before using it. If a network requires a trusted HTTP proxy, set `ALLIN_HTTPS_PROXY` to its HTTP URL without credentials. The client opens a tunnel and sends the request over TLS to `api.openai.com`.
+
+The pilot retries transient connection, timeout, rate-limit and server errors and technical failures such as malformed JSON or illegal bets. It repeats the same input up to three times, waiting 2, 4 and 8 seconds. If a connection outage persists, the runner pauses. Resume with the same journal to retry that position and reuse finished decisions. Permanent access errors require investigation.
+
+Each position has one score. Connection failures never enter the results. The first model reply determines the score even when a later reply corrects an error. The summary lists final outcomes separately and includes the metered cost of all model replies.
 
 ## Context and cost
 
@@ -71,14 +93,14 @@ Each run has an ignored `runs/<run_id>.jsonl` file. Keep it private because it c
 | `result` | Original reply text when available, validation result, accepted action, latency, usage, cost and outstanding reservations |
 | `blocked` | Local context or spending check stopped dispatch |
 
-Report the **first attempt** separately even if a later attempt succeeds. Only rate limits can trigger configured retries. Malformed, incomplete, refused or illegal replies remain failures. A future match runner can explicitly request a correction under a separate decision ID while preserving the original record.
+The journal keeps raw model replies and private accounting records for recovery. The default client has no automatic retries. The pilot sets `technical_retries=3` at the decision level. This is independent of the baseline rate-limit setting `max_retries`, which stays at zero. Refusals are final.
 
-Reopen the same run with the identical mode, settings and prompt. Calling `decide` for an existing ID and matching input returns the stored outcome with `reused=True`. A different input or case under that ID fails. A `start` without a result returns `unresolved` and keeps its reservation. Never replay a possibly billed request automatically. If a write was interrupted mid-line, the reader stops. Preserve the file and reconcile it before restarting. Never start a fresh live run just to bypass an uncertain charge.
+Reopen the same run with the identical mode, settings and prompt. Calling `decide` with a completed ID and matching input returns the stored outcome with `reused=True`. A different input or case under that ID fails. A `start` without a result returns `unresolved` and keeps its reservation. If a write was interrupted mid-line, the reader stops. Preserve the file and reconcile it before restarting.
 
 ## Verification
 
 ```sh
-python -m unittest tests.test_decision_client tests.test_decision_logging tests.test_budget -v
+python -m unittest tests.test_openai_pilot tests.test_decision_client tests.test_decision_logging tests.test_budget -v
 python -m unittest discover -s tests -v
 ```
 

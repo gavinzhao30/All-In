@@ -32,7 +32,9 @@ class Usage:
 
 class Budget:
     def __init__(self, settings):
-        self.limit = dollars(settings.spending_limit_usd)
+        # Only an explicit opt-in disables the dollar cap. Zero still blocks.
+        limit = settings.spending_limit_usd
+        self.limit = None if limit == "uncapped" else dollars(limit)
         self.input = dollars(settings.input_per_million_usd)
         self.cached = dollars(settings.cached_per_million_usd)
         self.output = dollars(settings.output_per_million_usd)
@@ -48,7 +50,7 @@ class Budget:
                 + usage.output_tokens * self.output) / 1_000_000
 
     def fits(self, maximum: Decimal) -> bool:
-        return self.spent + self.reserved + maximum <= self.limit
+        return self.limit is None or self.spent + self.reserved + maximum <= self.limit
 
     def settle(self, maximum: Decimal, cost: Decimal | None):
         # No reliable usage after an interrupted request. Keep its reservation.

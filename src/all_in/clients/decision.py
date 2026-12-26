@@ -20,6 +20,17 @@ from .openai_client import Reply
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CONFIG = ROOT / "configs/openai_baseline.json"
 
+# Only identical requests are repeated. Never retry a completed legal decision,
+# an unconfirmed in-flight write, a budget block or a permanent access error.
+TRANSIENT_ERRORS = frozenset({
+    "network_error", "timeout", "rate_limited", "invalid_envelope", "http_408",
+    "http_500", "http_502", "http_503", "http_504",
+})
+RETRYABLE = TRANSIENT_ERRORS | {
+    "incomplete", "unexpected_output",
+    "invalid_json", "invalid_schema", "unavailable_action", "illegal_amount",
+}
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -111,9 +122,12 @@ class DecisionClient:
         self.log.close()
 
     def decide(self, turn: dict, *, decision_id: str, case_id: str | None = None,
-               match_id: str | None = None) -> dict:
+               match_id: str | None = None, technical_retries: int = 0) -> dict:
+        """Retry technical failures with a bounded delay and reuse completed decisions."""
         if self.log.file.closed:
             raise ValueError("This run is closed.")
+        if type(technical_retries) is not int or not 0 <= technical_retries <= 5:
+            raise ValueError("Expected zero to five technical retries.")
         validate_turn(turn)
         payload = _payload(self.settings, self.prompt, turn)
         body = payload["input"].encode("utf-8")
@@ -125,17 +139,29 @@ class DecisionClient:
             "input_sha256": hashlib.sha256(body).hexdigest(),
         }
         previous = self.log.latest.get(decision_id)
+        first = 1
+        retry_until = technical_retries
         if previous:
             if any(previous[k] != value for k, value in ids.items()):
                 raise ValueError("Decision ID reused with different input or identifiers.")
+            # An explicit technical retry policy can recover a recorded error.
             # A start with no result could already have incurred a charge.
-            return {**deepcopy(previous), "reused": True}
+            if (previous["event"] != "result" or previous["status"] not in RETRYABLE
+                    or not technical_retries):
+                return {**deepcopy(previous), "reused": True}
+            first = previous["attempt"] + 1
+            if previous["status"] in TRANSIENT_ERRORS:
+                # A resumed run gets a fresh chance after a prolonged outage.
+                retry_until += first - 1
+            elif previous["attempt"] > technical_retries:
+                return {**deepcopy(previous), "reused": True}
 
         # Byte-level tokenization cannot produce more text tokens than UTF-8
         # bytes. Allow extra room for message framing and reserve uncached rates.
         input_bound = len(body) + len(self.prompt.encode("utf-8")) + 256
         maximum = self.budget.cost(Usage(input_bound, self.settings.max_output_tokens))
-        for attempt in range(1, self.settings.max_retries + 2):
+        last = 1 + max(retry_until, self.settings.max_retries)
+        for attempt in range(first, last + 1):
             base = {**ids, "attempt": attempt, "input_token_bound": input_bound,
                     "maximum_usd": str(maximum)}
             blocked = None
@@ -149,13 +175,16 @@ class DecisionClient:
                 self.log.append(entry)
                 return deepcopy(entry)
 
+            if attempt > first:
+                time.sleep(self.settings.retry_delay_seconds * 2 ** (attempt - first - 1))
             self.log.append({**base, "event": "start", "status": "unresolved",
                              "action": None, "input": payload["input"]})
             entry = self._request(turn, payload, base)
             self.log.append(entry)
-            if entry["status"] != "rate_limited" or attempt > self.settings.max_retries:
+            retry = (entry["status"] in RETRYABLE and attempt <= retry_until
+                     or entry["status"] == "rate_limited" and attempt <= self.settings.max_retries)
+            if not retry:
                 return deepcopy(entry)
-            time.sleep(self.settings.retry_delay_seconds)
 
     def _request(self, turn, payload, base):
         started = time.monotonic()
