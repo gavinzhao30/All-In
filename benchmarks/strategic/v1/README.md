@@ -1,10 +1,12 @@
 # OpenSolver strategic benchmark v1
 
-The target is 5,000 decisions, with 250 per street at each of five effective
+The [frozen set](../../../reports/strategic_benchmark_v1.md) contains 5,000 decisions, with 250 per street at each of five effective
 stack depths. A fixed seed controls board selection, candidate order and the
 round-robin evaluation order. Every case starts a match with empty prior history.
 Turn and river cases carry the solver's conditional ranges through earlier
-actions in that hand. Mixed strategies remain eligible.
+actions in that hand. Mixed strategies remain eligible. The generator skips hands
+that block every positive-weight opponent holding. The validator checks this
+condition for every position and independently prices every legal river call.
 
 Run from the repository root with the project virtual environment active and the
 [pinned OpenSolver release](../../../docs/solver-integration.md) installed.

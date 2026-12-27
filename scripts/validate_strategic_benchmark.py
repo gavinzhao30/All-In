@@ -10,7 +10,7 @@ from scripts.benchmark_solver import ROUNDS, check_result
 from scripts.generate_strategic_benchmark import PLAN, WORK, read
 from scripts.postflop_engine import replay
 from scripts.solve_preflop import write
-from scripts.strategic_positions import digest, excluded_inputs, identity, parts
+from scripts.strategic_positions import digest, excluded_inputs, has_opponent, identity, parts
 from scripts.validate_action import chips_added
 from scripts.validate_history import validate_turn
 from src.all_in.solvers.opensolver_client import ROOT, checksum, settings
@@ -80,6 +80,8 @@ def verify(work):
         check_result(data["results"], target, pot)
         origin, = [r for r in data["nodes"] if r["node"] == node]
         saved = origin["hands"][ref["hand"]]
+        if not has_opponent(origin, ref["hand"], turn["table"]["community_cards"]):
+            raise ValueError(f"No compatible opponent for {item['id']}.")
         if (set(parts(ref["hand"])) != set(turn["player"]["hole_cards"])
                 or state_key(origin["turn"]) != (actor, oop, ip, pot, eff)
                 or origin["turn"]["table"] != turn["table"]
@@ -108,7 +110,7 @@ def verify(work):
         situation = ("facing all-in" if turn["legal_actions"]["call_is_all_in"] else
                      "after " + last[-1]["action"] if last else "first to act")
         details["situation"][situation] += 1
-        if st == "river" and "call" in probabilities and river_checks_by_depth[depth] < 40:
+        if st == "river" and "call" in probabilities:
             call, = [a for a in ref["strategy"] if a["action"] == "call"]
             err = abs(call["ev_chips"] - river_call_ev(dict(origin, turn=turn)))
             if err > .02:
@@ -122,7 +124,8 @@ def verify(work):
     if any(n > plan["positions_per_postflop_tree"] for t, n in trees.items()
            if not t.endswith("/preflop")):
         raise ValueError("Postflop tree exceeded its position cap.")
-    if not river_checks or set(labels) != {"fold", "check", "call", "bet", "raise"}:
+    if (set(river_checks_by_depth) != set(cfg["positions_by_stack_bb"])
+            or set(labels) != {"fold", "check", "call", "bet", "raise"}):
         raise ValueError("Incomplete river audit or preferred action coverage.")
     stacks = {d: {s: sum(quotas[(d, s, seat)] for seat in ("BB", "BTN")) for s in ROUNDS}
               for d in sorted(cfg["positions_by_stack_bb"], key=float)}

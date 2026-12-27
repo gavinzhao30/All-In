@@ -1,6 +1,6 @@
 """Seeded selection and PokerKit validation for the held-out strategy set."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import permutations
 import hashlib
@@ -149,6 +149,13 @@ def excluded_inputs(root, cfg):
     return result
 
 
+def has_opponent(record, hand, board):
+    """Require a positive-weight opponent combination after card removal."""
+    blocked = set(board).union(parts(hand))
+    return any(weight > 0 and blocked.isdisjoint(parts(other))
+               for other, weight in record["opponent_weights"].items())
+
+
 def choose(cfg, street, board, prior, nodes, rng, seen, limit, seat_limits):
     """Alternate seats and sample across nodes and made-hand categories."""
     buckets = defaultdict(list)
@@ -161,7 +168,7 @@ def choose(cfg, street, board, prior, nodes, rng, seen, limit, seat_limits):
     keys = list(buckets)
     rng.shuffle(keys)
     output = []
-    rejected = 0
+    rejected = Counter()
     seats = ["BB", "BTN"]
     if seat_limits["BTN"] > seat_limits["BB"]:
         seats.reverse()
@@ -175,10 +182,13 @@ def choose(cfg, street, board, prior, nodes, rng, seen, limit, seat_limits):
                 while entries:
                     hand, draws, ref = entries.pop()
                     rec = nodes[key[1]]
+                    if not has_opponent(rec, hand, board):
+                        rejected["no compatible opponent"] += 1
+                        continue
                     t = turn_at(cfg, street, board, prior, moves_at(rec["node"], street == "preflop"), hand)
                     tag = identity(t)
                     if tag in seen:
-                        rejected += 1
+                        rejected["duplicate or reserved"] += 1
                         continue
                     pos_id = "STR-" + tag[:24]
                     reference = dict(ref, id=pos_id, key=tag, hand=hand, node=rec["node"],

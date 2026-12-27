@@ -47,6 +47,7 @@ class StrategicBenchmarkTests(unittest.TestCase):
         for node, role, path in (("r:0", "OOP", []), ("r:0:c", "IP", ["x"])):
             origin = turn_at(cfg, "flop", board, prior, path)
             nodes.append({"node": node, "actor": role, "turn": origin,
+                          "opponent_weights": {"2h3h": 1.0},
                           "hands": {h: {"strategy": [], "ev_chips": 0., "reach": 1.}
                                     for h in ("KcKd", "AcAs", "TcTd", "JcJd")}})
         excluded = identity(turn_at(cfg, "flop", board, prior, [], "KcKd"))
@@ -57,6 +58,17 @@ class StrategicBenchmarkTests(unittest.TestCase):
         self.assertEqual(len(rows), 4)
         self.assertNotIn(excluded, {row["reference"]["key"] for row in rows})
         self.assertEqual(sum(r["turn"]["player"]["position"] == "BTN" for r in rows), 2)
+
+    def test_blocked_hands_do_not_consume_the_seat_quota(self):
+        cfg = settings()
+        board, prior = ["Qs", "8d", "7s"], [[250, "c"]]
+        node = {"node": "r:0", "actor": "OOP", "turn": turn_at(cfg, "flop", board, prior, []),
+                "hands": {"4h4d": {"reach": 1.}, "AcAs": {"reach": 1.}},
+                "opponent_weights": {"4d4c": .5, "4h4c": .5, "QsJh": 1., "2h3h": 0.}}
+        rows, rejected = choose(cfg, "flop", board, prior, [node], seeded(5), set(), 2,
+                                {"BTN": 0, "BB": 2})
+        self.assertEqual([row["reference"]["hand"] for row in rows], ["AcAs"])
+        self.assertEqual(rejected, {"no compatible opponent": 1})
 
     def test_frozen_bundle_refuses_corrupted_inputs(self):
         cfg = settings()

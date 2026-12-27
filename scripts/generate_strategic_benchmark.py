@@ -74,13 +74,12 @@ def run_depth(cfg, plan, work, depth, exclusions):
     rejection_log = out / "solve-failures.jsonl"
 
     def record(st, tree_id, board, prior, nodes, limit, rng):
-        accepted, duplicates = choose(local, st, board, prior, nodes, rng, seen, limit, counts[st])
+        accepted, rejected = choose(local, st, board, prior, nodes, rng, seen, limit, counts[st])
         for row in accepted:
             row["reference"]["tree"] = tree_id
         rows[st].extend(accepted)
-        if duplicates:
-            append(selection_log, {"tree": tree_id, "reason": "duplicate or reserved",
-                                   "candidates": duplicates})
+        for reason, count in rejected.items():
+            append(selection_log, {"tree": tree_id, "reason": reason, "candidates": count})
         return len(accepted)
 
     pre = preflop_nodes(local, source)
