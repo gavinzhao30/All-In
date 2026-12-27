@@ -1,0 +1,55 @@
+{
+  "source": "https://github.com/weston/OpenSolver",
+  "revision": "e3aa3756006121bf833de440236d211dd69a8851",
+  "version": "OpenSolver 0.1.0",
+  "windows_solver_sha256": "eb4b3e30a75ac34629f67f0c437523c5041b2ba5da14d2c525ab57e3d9504fcf",
+  "threads": 8,
+  "timeout_seconds": 180,
+  "depth_test_timeout_seconds": 540,
+  "preflop_memory_gib": 4,
+  "big_blind": 100,
+  "stack": 10000,
+  "rake": 0,
+  "ante": 0,
+  "quality": {
+    "preflop_bb_per_100": 0.5,
+    "postflop_pot_fraction": 0.005,
+    "tighter_factor": 0.4,
+    "frequency_tolerance": 0.0001,
+    "max_frequency_change": 0.05,
+    "min_hand_reach": 0.01
+  },
+  "preflop": {
+    "flops": 25,
+    "depth": "flop",
+    "open_bb": "2.5,allin",
+    "three_bet": "4x",
+    "four_bet": "2.3x",
+    "five_bet": "allin"
+  },
+  "postflop_ranges": {
+    "OOP": "22+,A2s+,K5s+,Q7s+,J8s+,T8s+,98s,87s,76s,65s,54s,ATo+,KJo+,QJo",
+    "IP": "22+,A2s+,K2s+,Q5s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A8o+,KTo+,QTo+,JTo"
+  },
+  "root_bet_percent": {"flop": [33, 66, 100], "turn": [50, 100], "river": [50, 100, 150]},
+  "extra_bet_percent": 75,
+  "later_bet_percent": 66,
+  "cases": {
+    "preflop": {
+      "board": [], "previous": [],
+      "decisions": [["As Ah", []], ["7c 2d", [250]], ["Ks Kh", [250, 1000]]]
+    },
+    "flop": {
+      "board": ["Qs", "8d", "7s"], "previous": [[250, "c"]],
+      "decisions": [["8c 8h", []], ["As Ks", ["x"]], ["Th 9h", [330]]]
+    },
+    "turn": {
+      "board": ["Kh", "9s", "4s", "6d"], "previous": [[250, "c"], ["x", 250, "c"]],
+      "decisions": [["6s 6c", []], ["As 5s", ["x"]], ["Kd Qd", [500]]]
+    },
+    "river": {
+      "board": ["As", "Jd", "8c", "6s", "3h"], "previous": [[250, "c"], ["x", 250, "c"], ["x", 500, "c"]],
+      "decisions": [["Js Jh", []], ["Ac Qc", [1000]], ["Ah Ad", [9000]]]
+    }
+  }
+}

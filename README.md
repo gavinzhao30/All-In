@@ -255,10 +255,14 @@ Before training, [record the comparison protocol](https://linear.app/gavin-zhao/
 | Evaluation | Inputs | Report |
 | --- | --- | --- |
 | [Technical correctness](https://linear.app/gavin-zhao/issue/ALLIN-8) | Frozen technical suite | Share of positions with a valid, legal first model reply |
-| [Strategic decision quality](https://linear.app/gavin-zhao/issue/ALLIN-89) | Separate heads-up positions with independently verified action types | Agreement across all cases and across legal first replies. Any legal size for the same action counts equally. |
+| [Strategic decision quality](https://linear.app/gavin-zhao/issue/ALLIN-89) | Separate heads-up positions with offline OpenSolver references | Preferred action accuracy and solver-supported action rate. Any legal size for the same action counts equally. |
 | [Competitive performance](https://linear.app/gavin-zhao/issue/ALLIN-94) | Paired PokerKit sessions against two fixed opponents with seats exchanged | Net big blinds per 100 hands by opponent, with uncertainty |
 
-The strategy set and match runner are planned. Later Qwen evaluations add knowledge, mixed strategy, adaptation and explanation tests.
+#### OpenSolver validation
+
+The [local integration](docs/solver-integration.md) uses PokerKit to validate game states and OpenSolver to calculate reference strategies offline. The [feasibility report](reports/opensolver_feasibility_v1.md) covers 12 development decisions, three per street. It records solver accuracy, sensitivity to settings, runtime and memory. These checks require no model API key.
+
+[ALLIN-91](https://linear.app/gavin-zhao/issue/ALLIN-91) will build a separate held-out set targeting 5,000–10,000 positions. OpenSolver sees private ranges and a limited menu of bet sizes. The LLM sees only the player view and retains every legal whole-chip size. [ALLIN-92](https://linear.app/gavin-zhao/issue/ALLIN-92) will distinguish the solver’s most frequent action type from other supported choices in mixed strategies. The strategic evaluation and paired matches are still pending.
 
 #### OpenAI technical baseline
 
@@ -290,11 +294,11 @@ The [model client](src/all_in/clients/decision.py) uses the [versioned prompt](p
 
 | Path | Purpose |
 | --- | --- |
-| `src/all_in/` | Decision client today, with the simulator, training code and evaluation tools planned |
+| `src/all_in/` | Decision client and the [offline solver integration](src/all_in/solvers/) |
 | `data/raw/` | Original hand histories and source datasets |
 | `data/processed/` | Prepared examples, with training and evaluation sets kept separate |
 | `reports/` | Reviewed evaluation results, including the [OpenAI technical evaluation](reports/openai_technical_v1.md) |
-| `runs/` | Private local journals with settings, raw replies, usage and cost |
+| `runs/` | Private local journals and solver outputs, including settings, raw replies, usage and costs |
 | `checkpoints/` | Saved model weights and LoRA adapters |
 
 Git ignores the local data, runs, and checkpoints listed above. Set `OPENAI_API_KEY` in the environment only for live use. The client does not load `.env` automatically. Keep real credentials out of shared files.
