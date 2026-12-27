@@ -53,7 +53,7 @@ class TechnicalScoringTests(unittest.TestCase):
         self.assertEqual(stats["latency_ms"], {"mean": 50.5, "median": 50.5, "p95": 95})
         self.assertEqual(stats["all_in"]["raise"], 100)
 
-    def test_published_results_reconcile_without_private_journals(self):
+    def test_published_results_reconcile_from_per_position_data(self):
         report = json.loads((ROOT / "reports/openai_technical_v1.json").read_text(encoding="utf-8"))
         self.assertEqual(report["mode"], "live")
         self.assertEqual(report["settings"], asdict(self.settings))

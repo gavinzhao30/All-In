@@ -34,6 +34,7 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(ids, "PF-001 PF-014 PF-024 FL-001 FL-016 TN-001 TN-014 RV-001 RV-015 RV-025".split())
         self.assertEqual([len(turns[k]["match_history"]) for k in ids],
                          [0, 12, 0, 0, 0, 0, 8, 0, 0, 8])
+        self.assertEqual((settings.model, settings.reasoning_effort), ("gpt-6.2-sol", "medium"))
         self.assertEqual(settings.max_retries, 0)
         self.assertTrue(Budget(settings).fits(Decimal("250.01")))
         self.assertFalse(Budget(Settings.load()).fits(Decimal("0.01")))
@@ -53,7 +54,7 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(report["first_reply_passes"], 7)
         self.assertEqual(report["outcomes"], {"valid": 10})
         self.assertEqual(report["tokens"]["reasoning_tokens"], 1040)
-        self.assertEqual(Decimal(report["known_cost_usd"]), Decimal("0.010335"))
+        self.assertEqual(Decimal(report["known_cost_usd"]), Decimal("0.02418"))
         delta = (Decimal(report["cost_usd"]["total_100"])
                  - Decimal(report["cost_usd"]["remaining_90"]))
         self.assertEqual(delta, Decimal(report["known_cost_usd"]))

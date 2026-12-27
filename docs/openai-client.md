@@ -51,7 +51,7 @@ The validator rejects extra fields and missing history before dispatch. Case IDs
 
 The [live transport](../src/all_in/clients/openai_client.py) sends an HTTPS request to the [OpenAI Responses API](https://developers.openai.com/api/docs/quickstart) using standard service, disabled truncation and `store=false`. It reads `OPENAI_API_KEY` from the calling process when explicitly constructed. The [environment example](../.env.example) contains only a placeholder. Never put a key in prompts, IDs, configuration, logs or Git. No additional API package is required.
 
-**Live spending defaults to $0.** The historical technical evaluation preserves its original model in [separate settings](../configs/openai_pilot.json) with `spending_limit_usd` set to `"uncapped"`. Both runners record costs. They have disjoint schedules of ten pilot cases and 90 remaining cases.
+**Live spending defaults to $0.** The technical evaluation uses [GPT-6.2 Sol with medium reasoning](../configs/openai_pilot.json) with `spending_limit_usd` set to `"uncapped"`. Both runners record costs. They have disjoint schedules of ten pilot cases and 90 remaining cases.
 
 ## Strategic evaluation
 
@@ -68,7 +68,7 @@ python -m scripts.run_openai_technical
 python -m scripts.run_openai_technical
 ```
 
-With the original private journals present, these commands work offline without an API key.
+The [pilot](../runs/technical-pilot-v1-live.jsonl) and [main](../runs/technical-main-v1-live.jsonl) journals are included in the repository. These commands work offline without an API key.
 
 | Command | Effect |
 | --- | --- |
@@ -78,7 +78,7 @@ With the original private journals present, these commands work offline without 
 
 **Paid execution.** `python -m scripts.run_openai_technical --live` requires the original live pilot journal and the local API key. It verifies the pilot before dispatch and can only send the complementary 90 positions. It reuses completed IDs from `runs/technical-main-v1-live.jsonl`. Running it again after a transient outage resumes the same schedule. Keep both journals together. A missing main journal would start a fresh 90-position run.
 
-The reader checks each input hash, case ID, model snapshot, raw reply, validation result, chips added and metered cost. An incomplete run cannot replace the published JSON. Mock and live journals stay separate. The published data omit private request identifiers and raw API logs.
+The reader checks each input hash, case ID, model ID, raw reply, validation result, chips added and metered cost. An incomplete run cannot replace the published JSON. Mock and live journals stay separate. The report JSON contains per-position scores. The two journals preserve the exact requests, original replies and usage records for replay.
 
 ## Technical pilot
 
@@ -90,13 +90,13 @@ Run the [pilot](../scripts/run_openai_pilot.py) locally with a mock model. This 
 python -m scripts.run_openai_pilot
 ```
 
-On the machine with the original live journal, recompute the summary without a key or any API calls.
+From a clean checkout, recompute the summary without a key or any API calls.
 
 ```sh
 python -m scripts.run_openai_pilot --report
 ```
 
-**Paid mode.** Only `--live` sends requests. A fresh checkout lacks the private live journal, so this option starts a new paid run. Verify the account, model rates, available credits and expiry before using it. If a network requires a trusted HTTP proxy, set `ALLIN_HTTPS_PROXY` to its HTTP URL without credentials. The client opens a tunnel and sends the request over TLS to `api.openai.com`.
+**Paid mode.** Only `--live` sends requests. The runner reuses completed IDs in the checked-in journal. A fresh collection requires a separate working copy with empty pilot and main journals. Verify the account, model rates, available credits and expiry before using it. If a network requires a trusted HTTP proxy, set `ALLIN_HTTPS_PROXY` to its HTTP URL without credentials. The client opens a tunnel and sends the request over TLS to `api.openai.com`.
 
 Both technical runners retry transient connection, timeout, rate-limit and server errors and technical failures such as malformed JSON or illegal bets. They repeat the same input up to three times, waiting 2, 4 and 8 seconds. If a connection outage persists, the runner pauses. Resume with the same journal to retry that position and reuse finished decisions. Permanent access errors require investigation.
 
@@ -111,7 +111,7 @@ Each position has one score. Connection failures never enter the results. The fi
 
 ## Logs and recovery
 
-Each run has an ignored `runs/<run_id>.jsonl` file. Keep it private because it contains game data and model responses. Use one sequential client per run and close it before reading the file. The client locks the journal against a second writer.
+The client writes `runs/<run_id>.jsonl` by default. Git tracks the two completed technical journals and the frozen strategic evaluation. Other run logs are ignored. Use one sequential client per run and close it before reading the file. The client locks the journal against a second writer.
 
 | Event | Meaning |
 | --- | --- |

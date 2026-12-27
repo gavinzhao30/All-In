@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "configs/openai_pilot.json"
 MANIFEST = ROOT / "benchmarks/pilots/technical_pilot_v1.json"
 PILOT_HASH = "2c37ff0838e17ea55b570e7fabcbfd3167d3620821441116e364e22fb089121a"
-SETTINGS_HASH = "a70c53fc04899305412e5ffff8fd05964535ff87f9326360fb35023f9f581d6e"
+SETTINGS_HASH = "e82223f9a629959971a45c518915e78914d770776f73265f959a272dd8d1ae3e"
 TECHNICAL_RETRIES = 3
 
 

@@ -71,7 +71,7 @@ def run(transport, *, log_dir=ROOT / "runs", read_only=False, pilot_only=False):
         name = f"technical-{batch}-v1-{mode}"
         path = log_dir / (name + ".jsonl")
         if existing and (not path.is_file() or not path.stat().st_size):
-            raise FileNotFoundError(f"Missing private journal for {name}.")
+            raise FileNotFoundError(f"Missing decision journal for {name}.")
         return DecisionClient(transport, settings=settings, run_id=name,
                               suite_digest=FROZEN_V1, log_dir=log_dir)
 

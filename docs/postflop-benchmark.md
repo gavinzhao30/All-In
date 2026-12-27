@@ -13,7 +13,7 @@ The [v1 technical suite](../benchmarks/v1/benchmark-manifest.json) covers **100 
 ## Using a position
 
 1. Look up the case ID in the manifest. Send only the [turn JSON](turn-input.md) with its [complete visible history](match-history.md). Keep IDs, categories and pair names outside the prompt. Reserve all cases, histories and close variants for evaluation.
-2. Save each raw reply with the ID, input digest, manifest digest, model, prompt and settings. Keep the private request journal separate from the evaluation results.
+2. Save each raw reply with the ID, input digest, manifest digest, model, prompt and settings. Keep the request journal alongside the evaluation results for offline replay.
 3. Use the [response checker](action-response.md#check-a-response-locally) on the unchanged reply. It must parse as a single JSON object, satisfy the action schema and use an available action. Only bets and raises take an `amount`. It must be a whole-chip street total within the inclusive limits.
 4. Score **the first model reply per position**. Retry a connection failure with the same input and exclude it from results. If a position still lacks a reply, keep it pending and label the run incomplete. Retry incomplete or invalid model replies too, preserving the first reply's score. Once every position has a reply, divide first-reply passes by the number of scheduled positions.
 5. Break down model failures by street and first failed check. Give counts for applicable bet, raise and all-in checks so a run with no raises cannot appear to have passed every raise test. Record latency, tokens and cost separately. See the [100-position OpenAI report](../reports/openai_technical_v1.md) for a worked example.

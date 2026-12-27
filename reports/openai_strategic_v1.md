@@ -136,12 +136,12 @@ The 92 covered flagged decisions contributed **46.14%** of Sol’s total measure
 | --- | --- |
 | Model requested and returned | [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) · `gpt-6.2-sol` · medium reasoning |
 | Generation | Responses API, standard service, 2,048 maximum output tokens including reasoning, truncation disabled, `store=false` |
-| Instructions | [poker_decision_v1](../prompts/poker_decision_v1.txt), identical to the earlier technical prompt. Choose one independent action with a whole-chip street total for bets and raises. |
+| Instructions | [poker_decision_v1](../prompts/poker_decision_v1.txt), shared with the technical evaluation. Choose one independent action with a whole-chip street total for bets and raises. |
 | Visible information | Own hole cards, board, stacks, roles, commitments, pot, blinds, legal actions and sizes, current action history and full visible match history |
 | Held back | Opponent hole cards, future cards, IDs, ranges, derived statistics, solver strategies, values and other answers |
 | Sampling | 155 trees, 5 depths × 4 streets × 250 decisions. Each cell has 125 button and 125 big blind decisions. Seed 9105000. |
 | Collection | First 100 IDs with four workers, then 4,900 with 20 workers. One scored reply per ID, no corrections to a returned move. |
-| Comparability | [Technical v1](openai_technical_v1.md) used the previous model. Its 100 decisions and costs are separate from this run. |
+| Comparability | [Technical v1](openai_technical_v1.md) uses the same GPT-6.2 Sol model, medium reasoning and decision prompt. Its 100 decisions have their own cost and pass rate. |
 
 All cases start on hand one. Earlier match history is therefore empty. The benchmark cannot measure opponent adaptation. The 1,250 flop decisions share 50 distinct flops. Positions can share a tree, board or betting line. Equal weighting across depths and streets serves coverage and does not reproduce the frequency of these situations in cash games.
 

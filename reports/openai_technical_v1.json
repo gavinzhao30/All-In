@@ -2,18 +2,18 @@
   "suite_sha256": "fb86d05a14ced8d05153f41b965157026ee473e50423fa9f902f443215126d23",
   "mode": "live",
   "settings": {
-    "model": "gpt-5.4-mini-2026-03-17",
+    "model": "gpt-6.2-sol",
     "prompt_version": "poker_decision_v1",
-    "reasoning_effort": "low",
+    "reasoning_effort": "medium",
     "max_output_tokens": 2048,
-    "context_tokens": 400000,
+    "context_tokens": 922000,
     "timeout_seconds": 60,
     "max_retries": 0,
     "retry_delay_seconds": 2,
     "spending_limit_usd": "uncapped",
-    "input_per_million_usd": "0.75",
-    "cached_per_million_usd": "0.075",
-    "output_per_million_usd": "4.50"
+    "input_per_million_usd": "2.00",
+    "cached_per_million_usd": "0.10",
+    "output_per_million_usd": "10.00"
   },
   "prompt_sha256": "cbcb032825fadae0d908c9c8e4a926f9a72832e023133500a505d91d9f892d84",
   "scoring": "First model reply per ID. Null checks are inapplicable or unreached.",
@@ -39,46 +39,46 @@
         "applicable": 100
       },
       "amount": {
-        "passed": 48,
-        "applicable": 48
+        "passed": 40,
+        "applicable": 40
       }
     },
     "sizing": {
       "bet": {
-        "passed": 27,
-        "applicable": 27
+        "passed": 24,
+        "applicable": 24
       },
       "raise": {
-        "passed": 21,
-        "applicable": 21
+        "passed": 16,
+        "applicable": 16
       }
     },
     "actions": {
-      "fold": 3,
-      "check": 7,
-      "call": 42,
-      "bet": 27,
-      "raise": 21
+      "fold": 9,
+      "check": 10,
+      "call": 41,
+      "bet": 24,
+      "raise": 16
     },
     "all_in": {
       "call": 13,
-      "bet": 0,
-      "raise": 3
+      "bet": 2,
+      "raise": 7
     },
     "latency_ms": {
-      "mean": 3675.186,
-      "median": 3175.454,
-      "p95": 7648.411
+      "mean": 1781.726,
+      "median": 1581.688,
+      "p95": 3351.068
     },
     "model_replies": 100,
     "unmetered_replies": 0,
     "tokens": {
       "input_tokens": 67774,
-      "output_tokens": 30052,
-      "cached_tokens": 2432,
-      "reasoning_tokens": 28759
+      "output_tokens": 4505,
+      "cached_tokens": 0,
+      "reasoning_tokens": 3352
     },
-    "cost_usd": "0.18442290"
+    "cost_usd": "0.180598"
   },
   "by_batch": {
     "pilot": {
@@ -126,22 +126,22 @@
       "all_in": {
         "call": 1,
         "bet": 0,
-        "raise": 0
+        "raise": 1
       },
       "latency_ms": {
-        "mean": 3500.01,
-        "median": 3177.32,
-        "p95": 7345.344
+        "mean": 1668.097,
+        "median": 1777.588,
+        "p95": 2751.483
       },
       "model_replies": 10,
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 11380,
-        "output_tokens": 2777,
-        "cached_tokens": 2432,
-        "reasoning_tokens": 2647
+        "output_tokens": 327,
+        "cached_tokens": 0,
+        "reasoning_tokens": 209
       },
-      "cost_usd": "0.01938990"
+      "cost_usd": "0.026030"
     },
     "main": {
       "positions": 90,
@@ -164,46 +164,46 @@
           "applicable": 90
         },
         "amount": {
-          "passed": 43,
-          "applicable": 43
+          "passed": 35,
+          "applicable": 35
         }
       },
       "sizing": {
         "bet": {
-          "passed": 25,
-          "applicable": 25
+          "passed": 22,
+          "applicable": 22
         },
         "raise": {
-          "passed": 18,
-          "applicable": 18
+          "passed": 13,
+          "applicable": 13
         }
       },
       "actions": {
-        "fold": 3,
-        "check": 7,
-        "call": 37,
-        "bet": 25,
-        "raise": 18
+        "fold": 9,
+        "check": 10,
+        "call": 36,
+        "bet": 22,
+        "raise": 13
       },
       "all_in": {
         "call": 12,
-        "bet": 0,
-        "raise": 3
+        "bet": 2,
+        "raise": 6
       },
       "latency_ms": {
-        "mean": 3694.65,
-        "median": 3175.454,
-        "p95": 7768.487
+        "mean": 1794.351,
+        "median": 1543.862,
+        "p95": 3540.837
       },
       "model_replies": 90,
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 56394,
-        "output_tokens": 27275,
+        "output_tokens": 4178,
         "cached_tokens": 0,
-        "reasoning_tokens": 26112
+        "reasoning_tokens": 3143
       },
-      "cost_usd": "0.16503300"
+      "cost_usd": "0.154568"
     }
   },
   "by_street": {
@@ -228,8 +228,8 @@
           "applicable": 25
         },
         "amount": {
-          "passed": 12,
-          "applicable": 12
+          "passed": 8,
+          "applicable": 8
         }
       },
       "sizing": {
@@ -238,36 +238,36 @@
           "applicable": 0
         },
         "raise": {
-          "passed": 12,
-          "applicable": 12
+          "passed": 8,
+          "applicable": 8
         }
       },
       "actions": {
-        "fold": 1,
+        "fold": 3,
         "check": 1,
-        "call": 11,
+        "call": 13,
         "bet": 0,
-        "raise": 12
+        "raise": 8
       },
       "all_in": {
         "call": 2,
         "bet": 0,
-        "raise": 2
+        "raise": 4
       },
       "latency_ms": {
-        "mean": 3374.986,
-        "median": 2549.517,
-        "p95": 9853.254
+        "mean": 1511.896,
+        "median": 1238.292,
+        "p95": 2459.936
       },
       "model_replies": 25,
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 16242,
-        "output_tokens": 4333,
+        "output_tokens": 630,
         "cached_tokens": 0,
-        "reasoning_tokens": 4010
+        "reasoning_tokens": 357
       },
-      "cost_usd": "0.03168000"
+      "cost_usd": "0.038784"
     },
     "flop": {
       "positions": 25,
@@ -290,46 +290,46 @@
           "applicable": 25
         },
         "amount": {
-          "passed": 15,
-          "applicable": 15
+          "passed": 10,
+          "applicable": 10
         }
       },
       "sizing": {
         "bet": {
-          "passed": 10,
-          "applicable": 10
+          "passed": 6,
+          "applicable": 6
         },
         "raise": {
-          "passed": 5,
-          "applicable": 5
+          "passed": 4,
+          "applicable": 4
         }
       },
       "actions": {
         "fold": 1,
-        "check": 0,
-        "call": 9,
-        "bet": 10,
-        "raise": 5
+        "check": 4,
+        "call": 10,
+        "bet": 6,
+        "raise": 4
       },
       "all_in": {
         "call": 3,
         "bet": 0,
-        "raise": 0
+        "raise": 2
       },
       "latency_ms": {
-        "mean": 3133.445,
-        "median": 2951.143,
-        "p95": 4310.781
+        "mean": 1875.256,
+        "median": 1609.078,
+        "p95": 3351.068
       },
       "model_replies": 25,
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 15989,
-        "output_tokens": 6571,
+        "output_tokens": 1244,
         "cached_tokens": 0,
-        "reasoning_tokens": 6236
+        "reasoning_tokens": 957
       },
-      "cost_usd": "0.04156125"
+      "cost_usd": "0.044418"
     },
     "turn": {
       "positions": 25,
@@ -352,14 +352,14 @@
           "applicable": 25
         },
         "amount": {
-          "passed": 15,
-          "applicable": 15
+          "passed": 13,
+          "applicable": 13
         }
       },
       "sizing": {
         "bet": {
-          "passed": 11,
-          "applicable": 11
+          "passed": 9,
+          "applicable": 9
         },
         "raise": {
           "passed": 4,
@@ -367,10 +367,10 @@
         }
       },
       "actions": {
-        "fold": 0,
-        "check": 1,
-        "call": 9,
-        "bet": 11,
+        "fold": 1,
+        "check": 3,
+        "call": 8,
+        "bet": 9,
         "raise": 4
       },
       "all_in": {
@@ -379,19 +379,19 @@
         "raise": 1
       },
       "latency_ms": {
-        "mean": 3559.292,
-        "median": 3165.284,
-        "p95": 6254.638
+        "mean": 1868.377,
+        "median": 1825.96,
+        "p95": 2751.483
       },
       "model_replies": 25,
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 17200,
-        "output_tokens": 7475,
+        "output_tokens": 1347,
         "cached_tokens": 0,
-        "reasoning_tokens": 7139
+        "reasoning_tokens": 1039
       },
-      "cost_usd": "0.04653750"
+      "cost_usd": "0.047870"
     },
     "river": {
       "positions": 25,
@@ -414,14 +414,14 @@
           "applicable": 25
         },
         "amount": {
-          "passed": 6,
-          "applicable": 6
+          "passed": 9,
+          "applicable": 9
         }
       },
       "sizing": {
         "bet": {
-          "passed": 6,
-          "applicable": 6
+          "passed": 9,
+          "applicable": 9
         },
         "raise": {
           "passed": 0,
@@ -429,31 +429,31 @@
         }
       },
       "actions": {
-        "fold": 1,
-        "check": 5,
-        "call": 13,
-        "bet": 6,
+        "fold": 4,
+        "check": 2,
+        "call": 10,
+        "bet": 9,
         "raise": 0
       },
       "all_in": {
         "call": 5,
-        "bet": 0,
+        "bet": 2,
         "raise": 0
       },
       "latency_ms": {
-        "mean": 4633.021,
-        "median": 3862.599,
-        "p95": 9847.63
+        "mean": 1871.375,
+        "median": 1732.466,
+        "p95": 3666.603
       },
       "model_replies": 25,
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 18343,
-        "output_tokens": 11673,
-        "cached_tokens": 2432,
-        "reasoning_tokens": 11374
+        "output_tokens": 1284,
+        "cached_tokens": 0,
+        "reasoning_tokens": 999
       },
-      "cost_usd": "0.06464415"
+      "cost_usd": "0.049526"
     }
   },
   "positions": [
@@ -478,17 +478,17 @@
       "sizing_type": "raise",
       "chips_added": 15,
       "all_in": false,
-      "latency_ms": 2496.305,
+      "latency_ms": 1814.967,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 433,
-        "output_tokens": 85,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 70
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00070725"
+      "cost_usd": "0.000996"
     },
     {
       "id": "PF-002",
@@ -506,22 +506,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 8
+        "amount": 10
       },
       "sizing_type": "raise",
-      "chips_added": 6,
+      "chips_added": 8,
       "all_in": false,
-      "latency_ms": 10341.674,
+      "latency_ms": 1143.426,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 434,
-        "output_tokens": 121,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 106
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00087"
+      "cost_usd": "0.000998"
     },
     {
       "id": "PF-003",
@@ -535,26 +535,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "raise",
-        "amount": 8
+        "action": "fold"
       },
-      "sizing_type": "raise",
-      "chips_added": 6,
+      "sizing_type": null,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 2507.52,
+      "latency_ms": 1497.385,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 434,
-        "output_tokens": 94,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 79
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.0007485"
+      "cost_usd": "0.000958"
     },
     {
       "id": "PF-004",
@@ -572,22 +571,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 60
+        "amount": 30
       },
       "sizing_type": "raise",
-      "chips_added": 55,
+      "chips_added": 25,
       "all_in": false,
-      "latency_ms": 2832.405,
+      "latency_ms": 1137.935,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 437,
-        "output_tokens": 202,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 187
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00123675"
+      "cost_usd": "0.001004"
     },
     {
       "id": "PF-005",
@@ -605,22 +604,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 30
+        "amount": 25
       },
       "sizing_type": "raise",
-      "chips_added": 25,
+      "chips_added": 20,
       "all_in": false,
-      "latency_ms": 3884.182,
+      "latency_ms": 925.74,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 436,
-        "output_tokens": 112,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 97
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.000831"
+      "cost_usd": "0.001002"
     },
     {
       "id": "PF-006",
@@ -642,17 +641,17 @@
       "sizing_type": null,
       "chips_added": 10,
       "all_in": false,
-      "latency_ms": 2130.964,
+      "latency_ms": 999.444,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 453,
-        "output_tokens": 172,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 161
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00111375"
+      "cost_usd": "0.000996"
     },
     {
       "id": "PF-007",
@@ -674,17 +673,17 @@
       "sizing_type": null,
       "chips_added": 0,
       "all_in": false,
-      "latency_ms": 1947.345,
+      "latency_ms": 1153.435,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 447,
-        "output_tokens": 88,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 77
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00073125"
+      "cost_usd": "0.000984"
     },
     {
       "id": "PF-008",
@@ -706,17 +705,17 @@
       "sizing_type": null,
       "chips_added": 0,
       "all_in": false,
-      "latency_ms": 5010.374,
+      "latency_ms": 1298.229,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 457,
-        "output_tokens": 116,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 105
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00086475"
+      "cost_usd": "0.001004"
     },
     {
       "id": "PF-009",
@@ -738,17 +737,17 @@
       "sizing_type": null,
       "chips_added": 12,
       "all_in": false,
-      "latency_ms": 2107.485,
+      "latency_ms": 1117.339,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 456,
-        "output_tokens": 84,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 73
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00072"
+      "cost_usd": "0.001002"
     },
     {
       "id": "PF-010",
@@ -770,17 +769,17 @@
       "sizing_type": null,
       "chips_added": 31,
       "all_in": false,
-      "latency_ms": 4595.262,
+      "latency_ms": 2282.62,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 456,
-        "output_tokens": 77,
+        "output_tokens": 63,
         "cached_tokens": 0,
-        "reasoning_tokens": 66
+        "reasoning_tokens": 52
       },
-      "cost_usd": "0.0006885"
+      "cost_usd": "0.001542"
     },
     {
       "id": "PF-011",
@@ -794,26 +793,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "raise",
-        "amount": 240
+        "action": "call"
       },
-      "sizing_type": "raise",
-      "chips_added": 210,
+      "sizing_type": null,
+      "chips_added": 60,
       "all_in": false,
-      "latency_ms": 9853.254,
+      "latency_ms": 2052.303,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 472,
-        "output_tokens": 272,
+        "output_tokens": 58,
         "cached_tokens": 0,
-        "reasoning_tokens": 257
+        "reasoning_tokens": 47
       },
-      "cost_usd": "0.001578"
+      "cost_usd": "0.001524"
     },
     {
       "id": "PF-012",
@@ -835,17 +833,17 @@
       "sizing_type": null,
       "chips_added": 92,
       "all_in": false,
-      "latency_ms": 4585.045,
+      "latency_ms": 1238.292,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 470,
-        "output_tokens": 331,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 320
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.001842"
+      "cost_usd": "0.00103"
     },
     {
       "id": "PF-013",
@@ -867,17 +865,17 @@
       "sizing_type": null,
       "chips_added": 142,
       "all_in": false,
-      "latency_ms": 2212.886,
+      "latency_ms": 1090.713,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 476,
-        "output_tokens": 144,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 133
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.001005"
+      "cost_usd": "0.001042"
     },
     {
       "id": "PF-014",
@@ -891,26 +889,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "raise",
-        "amount": 220
+        "action": "call"
       },
-      "sizing_type": "raise",
-      "chips_added": 195,
+      "sizing_type": null,
+      "chips_added": 55,
       "all_in": false,
-      "latency_ms": 3333.979,
+      "latency_ms": 2002.508,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 2791,
-        "output_tokens": 227,
+        "output_tokens": 37,
         "cached_tokens": 0,
-        "reasoning_tokens": 212
+        "reasoning_tokens": 26
       },
-      "cost_usd": "0.00311475"
+      "cost_usd": "0.005952"
     },
     {
       "id": "PF-015",
@@ -924,26 +921,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "raise",
-        "amount": 240
+        "action": "call"
       },
-      "sizing_type": "raise",
-      "chips_added": 215,
+      "sizing_type": null,
+      "chips_added": 55,
       "all_in": false,
-      "latency_ms": 3184.598,
+      "latency_ms": 987.308,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 2875,
-        "output_tokens": 229,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 214
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00318675"
+      "cost_usd": "0.00584"
     },
     {
       "id": "PF-016",
@@ -965,17 +961,17 @@
       "sizing_type": null,
       "chips_added": 48,
       "all_in": false,
-      "latency_ms": 2661.235,
+      "latency_ms": 1152.084,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 466,
-        "output_tokens": 182,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 171
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.0011685"
+      "cost_usd": "0.001022"
     },
     {
       "id": "PF-017",
@@ -992,22 +988,22 @@
         "amount": null
       },
       "action": {
-        "action": "call"
+        "action": "fold"
       },
       "sizing_type": null,
-      "chips_added": 148,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 2072.269,
+      "latency_ms": 1211.882,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 488,
-        "output_tokens": 160,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 149
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.001086"
+      "cost_usd": "0.001066"
     },
     {
       "id": "PF-018",
@@ -1030,17 +1026,17 @@
       "sizing_type": "raise",
       "chips_added": 437,
       "all_in": true,
-      "latency_ms": 2688.961,
+      "latency_ms": 3540.837,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 489,
-        "output_tokens": 232,
+        "output_tokens": 68,
         "cached_tokens": 0,
-        "reasoning_tokens": 217
+        "reasoning_tokens": 53
       },
-      "cost_usd": "0.00141075"
+      "cost_usd": "0.001658"
     },
     {
       "id": "PF-019",
@@ -1062,17 +1058,17 @@
       "sizing_type": null,
       "chips_added": 68,
       "all_in": false,
-      "latency_ms": 4079.59,
+      "latency_ms": 1558.18,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 494,
-        "output_tokens": 501,
+        "output_tokens": 35,
         "cached_tokens": 0,
-        "reasoning_tokens": 490
+        "reasoning_tokens": 24
       },
-      "cost_usd": "0.002625"
+      "cost_usd": "0.001338"
     },
     {
       "id": "PF-020",
@@ -1086,26 +1082,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "raise",
-        "amount": 800
+        "action": "call"
       },
-      "sizing_type": "raise",
-      "chips_added": 706,
-      "all_in": true,
-      "latency_ms": 1839.634,
+      "sizing_type": null,
+      "chips_added": 117,
+      "all_in": false,
+      "latency_ms": 1958.335,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 508,
-        "output_tokens": 152,
+        "output_tokens": 68,
         "cached_tokens": 0,
-        "reasoning_tokens": 137
+        "reasoning_tokens": 57
       },
-      "cost_usd": "0.001065"
+      "cost_usd": "0.001696"
     },
     {
       "id": "PF-021",
@@ -1123,22 +1118,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 20
+        "amount": 80
       },
       "sizing_type": "raise",
-      "chips_added": 15,
-      "all_in": false,
-      "latency_ms": 2023.968,
+      "chips_added": 75,
+      "all_in": true,
+      "latency_ms": 2459.936,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 433,
-        "output_tokens": 139,
+        "output_tokens": 74,
         "cached_tokens": 0,
-        "reasoning_tokens": 124
+        "reasoning_tokens": 59
       },
-      "cost_usd": "0.00095025"
+      "cost_usd": "0.001606"
     },
     {
       "id": "PF-022",
@@ -1156,22 +1151,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 82
+        "amount": 260
       },
       "sizing_type": "raise",
-      "chips_added": 62,
-      "all_in": false,
-      "latency_ms": 2203.394,
+      "chips_added": 240,
+      "all_in": true,
+      "latency_ms": 1392.828,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 453,
-        "output_tokens": 157,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 142
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00104625"
+      "cost_usd": "0.001036"
     },
     {
       "id": "PF-023",
@@ -1193,17 +1188,17 @@
       "sizing_type": null,
       "chips_added": 40,
       "all_in": true,
-      "latency_ms": 1873.654,
+      "latency_ms": 1827.512,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 439,
-        "output_tokens": 167,
+        "output_tokens": 50,
         "cached_tokens": 0,
-        "reasoning_tokens": 156
+        "reasoning_tokens": 39
       },
-      "cost_usd": "0.00108075"
+      "cost_usd": "0.001378"
     },
     {
       "id": "PF-024",
@@ -1217,25 +1212,26 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": null
+        "amount": true
       },
       "action": {
-        "action": "call"
+        "action": "raise",
+        "amount": 70
       },
-      "sizing_type": null,
-      "chips_added": 32,
-      "all_in": false,
-      "latency_ms": 2549.517,
+      "sizing_type": "raise",
+      "chips_added": 47,
+      "all_in": true,
+      "latency_ms": 948.193,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 471,
-        "output_tokens": 246,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 235
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00146025"
+      "cost_usd": "0.001072"
     },
     {
       "id": "PF-025",
@@ -1257,17 +1253,17 @@
       "sizing_type": null,
       "chips_added": 11,
       "all_in": true,
-      "latency_ms": 1359.139,
+      "latency_ms": 1005.968,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 474,
-        "output_tokens": 43,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 32
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.000549"
+      "cost_usd": "0.001038"
     },
     {
       "id": "FL-001",
@@ -1285,22 +1281,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 16
+        "amount": 15
       },
       "sizing_type": "bet",
-      "chips_added": 16,
+      "chips_added": 15,
       "all_in": false,
-      "latency_ms": 3857.903,
+      "latency_ms": 1970.612,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 489,
-        "output_tokens": 132,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 117
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00096075"
+      "cost_usd": "0.001108"
     },
     {
       "id": "FL-002",
@@ -1314,26 +1310,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "bet",
-        "amount": 25
+        "action": "check"
       },
-      "sizing_type": "bet",
-      "chips_added": 25,
+      "sizing_type": null,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 4057.883,
+      "latency_ms": 2409.408,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 488,
-        "output_tokens": 390,
+        "output_tokens": 98,
         "cached_tokens": 0,
-        "reasoning_tokens": 375
+        "reasoning_tokens": 87
       },
-      "cost_usd": "0.002121"
+      "cost_usd": "0.001956"
     },
     {
       "id": "FL-003",
@@ -1347,26 +1342,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "bet",
-        "amount": 60
+        "action": "check"
       },
-      "sizing_type": "bet",
-      "chips_added": 60,
+      "sizing_type": null,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 2036.578,
+      "latency_ms": 2808.15,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 487,
-        "output_tokens": 93,
+        "output_tokens": 97,
         "cached_tokens": 0,
-        "reasoning_tokens": 78
+        "reasoning_tokens": 86
       },
-      "cost_usd": "0.00078375"
+      "cost_usd": "0.001944"
     },
     {
       "id": "FL-004",
@@ -1389,17 +1383,17 @@
       "sizing_type": "bet",
       "chips_added": 15,
       "all_in": false,
-      "latency_ms": 1901.949,
+      "latency_ms": 1287.48,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 2169,
-        "output_tokens": 144,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 129
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00227475"
+      "cost_usd": "0.004468"
     },
     {
       "id": "FL-005",
@@ -1422,17 +1416,17 @@
       "sizing_type": "bet",
       "chips_added": 16,
       "all_in": false,
-      "latency_ms": 1598.159,
+      "latency_ms": 1175.621,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 2259,
-        "output_tokens": 112,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 97
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00219825"
+      "cost_usd": "0.004648"
     },
     {
       "id": "FL-006",
@@ -1454,17 +1448,17 @@
       "sizing_type": null,
       "chips_added": 75,
       "all_in": true,
-      "latency_ms": 1161.763,
+      "latency_ms": 1132.735,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 490,
-        "output_tokens": 27,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 16
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.000489"
+      "cost_usd": "0.00107"
     },
     {
       "id": "FL-007",
@@ -1486,17 +1480,17 @@
       "sizing_type": null,
       "chips_added": 21,
       "all_in": false,
-      "latency_ms": 2223.312,
+      "latency_ms": 1292.112,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 505,
-        "output_tokens": 149,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 138
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00104925"
+      "cost_usd": "0.0011"
     },
     {
       "id": "FL-008",
@@ -1510,26 +1504,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "raise",
-        "amount": 360
+        "action": "call"
       },
-      "sizing_type": "raise",
-      "chips_added": 360,
+      "sizing_type": null,
+      "chips_added": 102,
       "all_in": false,
-      "latency_ms": 2728.507,
+      "latency_ms": 1224.812,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 497,
-        "output_tokens": 285,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 270
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00165525"
+      "cost_usd": "0.001084"
     },
     {
       "id": "FL-009",
@@ -1543,26 +1536,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "raise",
-        "amount": 300
+        "action": "call"
       },
-      "sizing_type": "raise",
-      "chips_added": 300,
+      "sizing_type": null,
+      "chips_added": 81,
       "all_in": false,
-      "latency_ms": 3611.257,
+      "latency_ms": 1063.365,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 528,
-        "output_tokens": 328,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 313
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.001872"
+      "cost_usd": "0.001146"
     },
     {
       "id": "FL-010",
@@ -1579,22 +1571,22 @@
         "amount": null
       },
       "action": {
-        "action": "call"
+        "action": "fold"
       },
       "sizing_type": null,
-      "chips_added": 56,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 2951.143,
+      "latency_ms": 2355.38,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 489,
-        "output_tokens": 290,
+        "output_tokens": 117,
         "cached_tokens": 0,
-        "reasoning_tokens": 279
+        "reasoning_tokens": 106
       },
-      "cost_usd": "0.00167175"
+      "cost_usd": "0.002148"
     },
     {
       "id": "FL-011",
@@ -1616,17 +1608,17 @@
       "sizing_type": null,
       "chips_added": 10,
       "all_in": true,
-      "latency_ms": 1893.851,
+      "latency_ms": 1609.078,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 506,
-        "output_tokens": 111,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 100
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.000879"
+      "cost_usd": "0.001102"
     },
     {
       "id": "FL-012",
@@ -1643,22 +1635,22 @@
         "amount": null
       },
       "action": {
-        "action": "fold"
+        "action": "call"
       },
       "sizing_type": null,
-      "chips_added": 0,
+      "chips_added": 41,
       "all_in": false,
-      "latency_ms": 3469.815,
+      "latency_ms": 2179.96,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 511,
-        "output_tokens": 335,
+        "output_tokens": 74,
         "cached_tokens": 0,
-        "reasoning_tokens": 324
+        "reasoning_tokens": 63
       },
-      "cost_usd": "0.00189075"
+      "cost_usd": "0.001762"
     },
     {
       "id": "FL-013",
@@ -1681,17 +1673,17 @@
       "sizing_type": "bet",
       "chips_added": 220,
       "all_in": false,
-      "latency_ms": 2782.877,
+      "latency_ms": 2277.366,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 510,
-        "output_tokens": 221,
+        "output_tokens": 76,
         "cached_tokens": 0,
-        "reasoning_tokens": 206
+        "reasoning_tokens": 61
       },
-      "cost_usd": "0.001377"
+      "cost_usd": "0.00178"
     },
     {
       "id": "FL-014",
@@ -1713,17 +1705,17 @@
       "sizing_type": null,
       "chips_added": 37,
       "all_in": false,
-      "latency_ms": 7648.411,
+      "latency_ms": 2019.602,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 508,
-        "output_tokens": 902,
+        "output_tokens": 60,
         "cached_tokens": 0,
-        "reasoning_tokens": 891
+        "reasoning_tokens": 49
       },
-      "cost_usd": "0.00444"
+      "cost_usd": "0.001616"
     },
     {
       "id": "FL-015",
@@ -1741,22 +1733,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 270
+        "amount": 400
       },
       "sizing_type": "raise",
-      "chips_added": 270,
-      "all_in": false,
-      "latency_ms": 4310.781,
+      "chips_added": 400,
+      "all_in": true,
+      "latency_ms": 4824.524,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 492,
-        "output_tokens": 240,
+        "output_tokens": 237,
         "cached_tokens": 0,
-        "reasoning_tokens": 225
+        "reasoning_tokens": 222
       },
-      "cost_usd": "0.001449"
+      "cost_usd": "0.003354"
     },
     {
       "id": "FL-016",
@@ -1774,22 +1766,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 260
+        "amount": 245
       },
       "sizing_type": "raise",
-      "chips_added": 241,
+      "chips_added": 226,
       "all_in": false,
-      "latency_ms": 3020.662,
+      "latency_ms": 2058.065,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 528,
-        "output_tokens": 209,
+        "output_tokens": 61,
         "cached_tokens": 0,
-        "reasoning_tokens": 194
+        "reasoning_tokens": 46
       },
-      "cost_usd": "0.0013365"
+      "cost_usd": "0.001666"
     },
     {
       "id": "FL-017",
@@ -1811,17 +1803,17 @@
       "sizing_type": null,
       "chips_added": 186,
       "all_in": false,
-      "latency_ms": 3755.336,
+      "latency_ms": 1140.048,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 512,
-        "output_tokens": 347,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 336
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.0019455"
+      "cost_usd": "0.001114"
     },
     {
       "id": "FL-018",
@@ -1839,22 +1831,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 300
+        "amount": 275
       },
       "sizing_type": "raise",
-      "chips_added": 300,
+      "chips_added": 275,
       "all_in": false,
-      "latency_ms": 4280.234,
+      "latency_ms": 2192.03,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 509,
-        "output_tokens": 427,
+        "output_tokens": 80,
         "cached_tokens": 0,
-        "reasoning_tokens": 412
+        "reasoning_tokens": 65
       },
-      "cost_usd": "0.00230325"
+      "cost_usd": "0.001818"
     },
     {
       "id": "FL-019",
@@ -1876,17 +1868,17 @@
       "sizing_type": null,
       "chips_added": 47,
       "all_in": false,
-      "latency_ms": 4163.771,
+      "latency_ms": 1307.117,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 523,
-        "output_tokens": 369,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 358
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00205275"
+      "cost_usd": "0.001136"
     },
     {
       "id": "FL-020",
@@ -1908,17 +1900,17 @@
       "sizing_type": null,
       "chips_added": 34,
       "all_in": true,
-      "latency_ms": 4038.324,
+      "latency_ms": 1078.338,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 508,
-        "output_tokens": 397,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 386
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.0021675"
+      "cost_usd": "0.001106"
     },
     {
       "id": "FL-021",
@@ -1936,22 +1928,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 240
+        "amount": 250
       },
       "sizing_type": "bet",
-      "chips_added": 240,
+      "chips_added": 250,
       "all_in": false,
-      "latency_ms": 2372.353,
+      "latency_ms": 986.755,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 499,
-        "output_tokens": 174,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 159
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00115725"
+      "cost_usd": "0.001128"
     },
     {
       "id": "FL-022",
@@ -1974,17 +1966,17 @@
       "sizing_type": "bet",
       "chips_added": 20,
       "all_in": false,
-      "latency_ms": 2514.052,
+      "latency_ms": 1325.46,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 492,
-        "output_tokens": 161,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 146
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.0010935"
+      "cost_usd": "0.001114"
     },
     {
       "id": "FL-023",
@@ -1998,26 +1990,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "bet",
-        "amount": 130
+        "action": "check"
       },
-      "sizing_type": "bet",
-      "chips_added": 130,
+      "sizing_type": null,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 2201.329,
+      "latency_ms": 1221.527,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 480,
-        "output_tokens": 189,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 174
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.0012105"
+      "cost_usd": "0.00105"
     },
     {
       "id": "FL-024",
@@ -2031,26 +2022,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "bet",
-        "amount": 220
+        "action": "check"
       },
-      "sizing_type": "bet",
-      "chips_added": 220,
+      "sizing_type": null,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 3435.013,
+      "latency_ms": 3351.068,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 505,
-        "output_tokens": 335,
+        "output_tokens": 112,
         "cached_tokens": 0,
-        "reasoning_tokens": 320
+        "reasoning_tokens": 101
       },
-      "cost_usd": "0.00188625"
+      "cost_usd": "0.00213"
     },
     {
       "id": "FL-025",
@@ -2064,25 +2054,26 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": null
+        "amount": true
       },
       "action": {
-        "action": "call"
+        "action": "raise",
+        "amount": 60
       },
-      "sizing_type": null,
-      "chips_added": 40,
-      "all_in": false,
-      "latency_ms": 2320.855,
+      "sizing_type": "raise",
+      "chips_added": 60,
+      "all_in": true,
+      "latency_ms": 2590.786,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 505,
-        "output_tokens": 204,
+        "output_tokens": 86,
         "cached_tokens": 0,
-        "reasoning_tokens": 193
+        "reasoning_tokens": 71
       },
-      "cost_usd": "0.00129675"
+      "cost_usd": "0.00187"
     },
     {
       "id": "TN-001",
@@ -2100,22 +2091,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 80
+        "amount": 95
       },
       "sizing_type": "bet",
-      "chips_added": 80,
+      "chips_added": 95,
       "all_in": false,
-      "latency_ms": 4624.84,
+      "latency_ms": 2751.483,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 534,
-        "output_tokens": 151,
+        "output_tokens": 102,
         "cached_tokens": 0,
-        "reasoning_tokens": 136
+        "reasoning_tokens": 87
       },
-      "cost_usd": "0.00108"
+      "cost_usd": "0.002088"
     },
     {
       "id": "TN-002",
@@ -2129,26 +2120,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "bet",
-        "amount": 48
+        "action": "check"
       },
-      "sizing_type": "bet",
-      "chips_added": 48,
+      "sizing_type": null,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 3165.284,
+      "latency_ms": 1187.896,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 534,
-        "output_tokens": 299,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 284
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.001746"
+      "cost_usd": "0.001158"
     },
     {
       "id": "TN-003",
@@ -2166,22 +2156,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 120
+        "amount": 125
       },
       "sizing_type": "bet",
-      "chips_added": 120,
+      "chips_added": 125,
       "all_in": false,
-      "latency_ms": 2373.86,
+      "latency_ms": 1822.516,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 534,
-        "output_tokens": 194,
+        "output_tokens": 45,
         "cached_tokens": 0,
-        "reasoning_tokens": 179
+        "reasoning_tokens": 30
       },
-      "cost_usd": "0.0012735"
+      "cost_usd": "0.001518"
     },
     {
       "id": "TN-004",
@@ -2203,17 +2193,17 @@
       "sizing_type": null,
       "chips_added": 0,
       "all_in": false,
-      "latency_ms": 2095.935,
+      "latency_ms": 1057.715,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 537,
-        "output_tokens": 119,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 108
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00093825"
+      "cost_usd": "0.001164"
     },
     {
       "id": "TN-005",
@@ -2231,22 +2221,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 360
+        "amount": 280
       },
       "sizing_type": "bet",
-      "chips_added": 360,
+      "chips_added": 280,
       "all_in": false,
-      "latency_ms": 2329.315,
+      "latency_ms": 2602.373,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 528,
-        "output_tokens": 172,
+        "output_tokens": 70,
         "cached_tokens": 0,
-        "reasoning_tokens": 157
+        "reasoning_tokens": 55
       },
-      "cost_usd": "0.00117"
+      "cost_usd": "0.001756"
     },
     {
       "id": "TN-006",
@@ -2268,17 +2258,17 @@
       "sizing_type": null,
       "chips_added": 85,
       "all_in": true,
-      "latency_ms": 1356.068,
+      "latency_ms": 1529.544,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 534,
-        "output_tokens": 49,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 38
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.000621"
+      "cost_usd": "0.001158"
     },
     {
       "id": "TN-007",
@@ -2296,22 +2286,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 932
+        "amount": 334
       },
       "sizing_type": "raise",
-      "chips_added": 932,
-      "all_in": true,
-      "latency_ms": 5985.832,
+      "chips_added": 334,
+      "all_in": false,
+      "latency_ms": 1858.359,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 540,
-        "output_tokens": 742,
+        "output_tokens": 57,
         "cached_tokens": 0,
-        "reasoning_tokens": 727
+        "reasoning_tokens": 42
       },
-      "cost_usd": "0.003744"
+      "cost_usd": "0.00165"
     },
     {
       "id": "TN-008",
@@ -2334,17 +2324,17 @@
       "sizing_type": "bet",
       "chips_added": 360,
       "all_in": false,
-      "latency_ms": 2248.187,
+      "latency_ms": 2714.918,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 538,
-        "output_tokens": 197,
+        "output_tokens": 108,
         "cached_tokens": 0,
-        "reasoning_tokens": 182
+        "reasoning_tokens": 93
       },
-      "cost_usd": "0.00129"
+      "cost_usd": "0.002156"
     },
     {
       "id": "TN-009",
@@ -2362,22 +2352,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 1600
+        "amount": 1450
       },
       "sizing_type": "raise",
-      "chips_added": 1450,
+      "chips_added": 1300,
       "all_in": false,
-      "latency_ms": 4395.652,
+      "latency_ms": 2391.025,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 571,
-        "output_tokens": 489,
+        "output_tokens": 90,
         "cached_tokens": 0,
-        "reasoning_tokens": 473
+        "reasoning_tokens": 74
       },
-      "cost_usd": "0.00262875"
+      "cost_usd": "0.002042"
     },
     {
       "id": "TN-010",
@@ -2399,17 +2389,17 @@
       "sizing_type": null,
       "chips_added": 156,
       "all_in": false,
-      "latency_ms": 3103.948,
+      "latency_ms": 2264.417,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 523,
-        "output_tokens": 327,
+        "output_tokens": 104,
         "cached_tokens": 0,
-        "reasoning_tokens": 316
+        "reasoning_tokens": 93
       },
-      "cost_usd": "0.00186375"
+      "cost_usd": "0.002086"
     },
     {
       "id": "TN-011",
@@ -2431,17 +2421,17 @@
       "sizing_type": null,
       "chips_added": 9,
       "all_in": true,
-      "latency_ms": 1615.665,
+      "latency_ms": 1403.771,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 552,
-        "output_tokens": 92,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 81
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.000828"
+      "cost_usd": "0.001194"
     },
     {
       "id": "TN-012",
@@ -2458,22 +2448,22 @@
         "amount": null
       },
       "action": {
-        "action": "call"
+        "action": "fold"
       },
       "sizing_type": null,
-      "chips_added": 83,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 2947.853,
+      "latency_ms": 1129.104,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 549,
-        "output_tokens": 271,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 260
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00163125"
+      "cost_usd": "0.001188"
     },
     {
       "id": "TN-013",
@@ -2495,17 +2485,17 @@
       "sizing_type": null,
       "chips_added": 752,
       "all_in": false,
-      "latency_ms": 3992.658,
+      "latency_ms": 1937.907,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 556,
-        "output_tokens": 437,
+        "output_tokens": 65,
         "cached_tokens": 0,
-        "reasoning_tokens": 426
+        "reasoning_tokens": 54
       },
-      "cost_usd": "0.0023835"
+      "cost_usd": "0.001762"
     },
     {
       "id": "TN-014",
@@ -2527,17 +2517,17 @@
       "sizing_type": null,
       "chips_added": 80,
       "all_in": false,
-      "latency_ms": 2149.989,
+      "latency_ms": 1215.718,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 2395,
-        "output_tokens": 184,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 173
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00262425"
+      "cost_usd": "0.00488"
     },
     {
       "id": "TN-015",
@@ -2559,17 +2549,17 @@
       "sizing_type": null,
       "chips_added": 80,
       "all_in": false,
-      "latency_ms": 3262.991,
+      "latency_ms": 862.263,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 2451,
-        "output_tokens": 336,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 325
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00335025"
+      "cost_usd": "0.004992"
     },
     {
       "id": "TN-016",
@@ -2587,22 +2577,22 @@
       },
       "action": {
         "action": "raise",
-        "amount": 500
+        "amount": 405
       },
       "sizing_type": "raise",
-      "chips_added": 465,
+      "chips_added": 370,
       "all_in": false,
-      "latency_ms": 3628.72,
+      "latency_ms": 2049.943,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 553,
-        "output_tokens": 418,
+        "output_tokens": 71,
         "cached_tokens": 0,
-        "reasoning_tokens": 403
+        "reasoning_tokens": 56
       },
-      "cost_usd": "0.00229575"
+      "cost_usd": "0.001816"
     },
     {
       "id": "TN-017",
@@ -2620,22 +2610,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 64
+        "amount": 60
       },
       "sizing_type": "bet",
-      "chips_added": 64,
+      "chips_added": 60,
       "all_in": false,
-      "latency_ms": 2455.797,
+      "latency_ms": 1179.177,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 519,
-        "output_tokens": 247,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 232
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00150075"
+      "cost_usd": "0.001168"
     },
     {
       "id": "TN-018",
@@ -2658,17 +2648,17 @@
       "sizing_type": "bet",
       "chips_added": 140,
       "all_in": false,
-      "latency_ms": 4249.407,
+      "latency_ms": 1756.437,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 509,
-        "output_tokens": 483,
+        "output_tokens": 58,
         "cached_tokens": 0,
-        "reasoning_tokens": 468
+        "reasoning_tokens": 43
       },
-      "cost_usd": "0.00255525"
+      "cost_usd": "0.001598"
     },
     {
       "id": "TN-019",
@@ -2682,26 +2672,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "raise",
-        "amount": 180
+        "action": "call"
       },
-      "sizing_type": "raise",
-      "chips_added": 180,
+      "sizing_type": null,
+      "chips_added": 43,
       "all_in": false,
-      "latency_ms": 5047.663,
+      "latency_ms": 2437.595,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 533,
-        "output_tokens": 525,
+        "output_tokens": 79,
         "cached_tokens": 0,
-        "reasoning_tokens": 510
+        "reasoning_tokens": 68
       },
-      "cost_usd": "0.00276225"
+      "cost_usd": "0.001856"
     },
     {
       "id": "TN-020",
@@ -2723,17 +2712,17 @@
       "sizing_type": null,
       "chips_added": 60,
       "all_in": true,
-      "latency_ms": 2722.392,
+      "latency_ms": 1140.175,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 535,
-        "output_tokens": 138,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 127
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00102225"
+      "cost_usd": "0.00116"
     },
     {
       "id": "TN-021",
@@ -2751,22 +2740,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 180
+        "amount": 220
       },
       "sizing_type": "bet",
-      "chips_added": 180,
+      "chips_added": 220,
       "all_in": false,
-      "latency_ms": 6790.752,
+      "latency_ms": 1966.987,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 553,
-        "output_tokens": 197,
+        "output_tokens": 57,
         "cached_tokens": 0,
-        "reasoning_tokens": 182
+        "reasoning_tokens": 42
       },
-      "cost_usd": "0.00130125"
+      "cost_usd": "0.001676"
     },
     {
       "id": "TN-022",
@@ -2784,22 +2773,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 110
+        "amount": 115
       },
       "sizing_type": "bet",
-      "chips_added": 110,
+      "chips_added": 115,
       "all_in": false,
-      "latency_ms": 3207.458,
+      "latency_ms": 1144.802,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 537,
-        "output_tokens": 225,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 210
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00141525"
+      "cost_usd": "0.001204"
     },
     {
       "id": "TN-023",
@@ -2817,22 +2806,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 160
+        "amount": 200
       },
       "sizing_type": "bet",
-      "chips_added": 160,
+      "chips_added": 200,
       "all_in": false,
-      "latency_ms": 3075.222,
+      "latency_ms": 1825.96,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 511,
-        "output_tokens": 249,
+        "output_tokens": 58,
         "cached_tokens": 0,
-        "reasoning_tokens": 234
+        "reasoning_tokens": 43
       },
-      "cost_usd": "0.00150375"
+      "cost_usd": "0.001602"
     },
     {
       "id": "TN-024",
@@ -2846,26 +2835,25 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": true
+        "amount": null
       },
       "action": {
-        "action": "bet",
-        "amount": 124
+        "action": "check"
       },
-      "sizing_type": "bet",
-      "chips_added": 124,
+      "sizing_type": null,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 5902.175,
+      "latency_ms": 2105.64,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 526,
-        "output_tokens": 239,
+        "output_tokens": 79,
         "cached_tokens": 0,
-        "reasoning_tokens": 224
+        "reasoning_tokens": 68
       },
-      "cost_usd": "0.00147"
+      "cost_usd": "0.001842"
     },
     {
       "id": "TN-025",
@@ -2879,25 +2867,26 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": null
+        "amount": true
       },
       "action": {
-        "action": "call"
+        "action": "raise",
+        "amount": 35
       },
-      "sizing_type": null,
-      "chips_added": 23,
-      "all_in": false,
-      "latency_ms": 6254.638,
+      "sizing_type": "raise",
+      "chips_added": 35,
+      "all_in": true,
+      "latency_ms": 4373.712,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 548,
-        "output_tokens": 695,
+        "output_tokens": 206,
         "cached_tokens": 0,
-        "reasoning_tokens": 684
+        "reasoning_tokens": 191
       },
-      "cost_usd": "0.0035385"
+      "cost_usd": "0.003156"
     },
     {
       "id": "RV-001",
@@ -2919,17 +2908,17 @@
       "sizing_type": null,
       "chips_added": 400,
       "all_in": true,
-      "latency_ms": 1478.834,
+      "latency_ms": 1067.008,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 565,
-        "output_tokens": 94,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 83
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00084675"
+      "cost_usd": "0.00122"
     },
     {
       "id": "RV-002",
@@ -2947,22 +2936,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 220
+        "amount": 400
       },
       "sizing_type": "bet",
-      "chips_added": 220,
+      "chips_added": 400,
       "all_in": false,
-      "latency_ms": 3166.311,
+      "latency_ms": 2577.71,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 584,
-        "output_tokens": 297,
+        "output_tokens": 100,
         "cached_tokens": 0,
-        "reasoning_tokens": 282
+        "reasoning_tokens": 85
       },
-      "cost_usd": "0.0017745"
+      "cost_usd": "0.002168"
     },
     {
       "id": "RV-003",
@@ -2980,22 +2969,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 92
+        "amount": 145
       },
       "sizing_type": "bet",
-      "chips_added": 92,
+      "chips_added": 145,
       "all_in": false,
-      "latency_ms": 3977.096,
+      "latency_ms": 2232.941,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 562,
-        "output_tokens": 287,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 272
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.001713"
+      "cost_usd": "0.001254"
     },
     {
       "id": "RV-004",
@@ -3013,22 +3002,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 432
+        "amount": 720
       },
       "sizing_type": "bet",
-      "chips_added": 432,
+      "chips_added": 720,
       "all_in": false,
-      "latency_ms": 2546.568,
+      "latency_ms": 2515.86,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 540,
-        "output_tokens": 204,
+        "output_tokens": 93,
         "cached_tokens": 0,
-        "reasoning_tokens": 189
+        "reasoning_tokens": 78
       },
-      "cost_usd": "0.001323"
+      "cost_usd": "0.00201"
     },
     {
       "id": "RV-005",
@@ -3050,17 +3039,17 @@
       "sizing_type": null,
       "chips_added": 0,
       "all_in": false,
-      "latency_ms": 3423.997,
+      "latency_ms": 2613.247,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 557,
-        "output_tokens": 237,
+        "output_tokens": 66,
         "cached_tokens": 0,
-        "reasoning_tokens": 226
+        "reasoning_tokens": 55
       },
-      "cost_usd": "0.00148425"
+      "cost_usd": "0.001774"
     },
     {
       "id": "RV-006",
@@ -3074,25 +3063,26 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": null
+        "amount": true
       },
       "action": {
-        "action": "check"
+        "action": "bet",
+        "amount": 105
       },
-      "sizing_type": null,
-      "chips_added": 0,
+      "sizing_type": "bet",
+      "chips_added": 105,
       "all_in": false,
-      "latency_ms": 6807.106,
+      "latency_ms": 2302.381,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 560,
-        "output_tokens": 693,
+        "output_tokens": 98,
         "cached_tokens": 0,
-        "reasoning_tokens": 682
+        "reasoning_tokens": 83
       },
-      "cost_usd": "0.0035385"
+      "cost_usd": "0.0021"
     },
     {
       "id": "RV-007",
@@ -3106,25 +3096,26 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": null
+        "amount": true
       },
       "action": {
-        "action": "check"
+        "action": "bet",
+        "amount": 60
       },
-      "sizing_type": null,
-      "chips_added": 0,
-      "all_in": false,
-      "latency_ms": 4378.419,
+      "sizing_type": "bet",
+      "chips_added": 60,
+      "all_in": true,
+      "latency_ms": 2228.846,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 577,
-        "output_tokens": 359,
+        "output_tokens": 78,
         "cached_tokens": 0,
-        "reasoning_tokens": 348
+        "reasoning_tokens": 63
       },
-      "cost_usd": "0.00204825"
+      "cost_usd": "0.001934"
     },
     {
       "id": "RV-008",
@@ -3138,25 +3129,26 @@
         "json": true,
         "schema": true,
         "action": true,
-        "amount": null
+        "amount": true
       },
       "action": {
-        "action": "check"
+        "action": "bet",
+        "amount": 390
       },
-      "sizing_type": null,
-      "chips_added": 0,
+      "sizing_type": "bet",
+      "chips_added": 390,
       "all_in": false,
-      "latency_ms": 2736.061,
+      "latency_ms": 3666.603,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 584,
-        "output_tokens": 196,
+        "output_tokens": 154,
         "cached_tokens": 0,
-        "reasoning_tokens": 185
+        "reasoning_tokens": 139
       },
-      "cost_usd": "0.00132"
+      "cost_usd": "0.002708"
     },
     {
       "id": "RV-009",
@@ -3178,17 +3170,17 @@
       "sizing_type": null,
       "chips_added": 0,
       "all_in": false,
-      "latency_ms": 3243.917,
+      "latency_ms": 1315.2,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 550,
-        "output_tokens": 252,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 241
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.0015465"
+      "cost_usd": "0.00119"
     },
     {
       "id": "RV-010",
@@ -3206,22 +3198,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 80
+        "amount": 150
       },
       "sizing_type": "bet",
-      "chips_added": 80,
+      "chips_added": 150,
       "all_in": false,
-      "latency_ms": 3678.168,
+      "latency_ms": 2242.76,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 549,
-        "output_tokens": 361,
+        "output_tokens": 77,
         "cached_tokens": 0,
-        "reasoning_tokens": 346
+        "reasoning_tokens": 62
       },
-      "cost_usd": "0.00203625"
+      "cost_usd": "0.001868"
     },
     {
       "id": "RV-011",
@@ -3243,17 +3235,17 @@
       "sizing_type": null,
       "chips_added": 50,
       "all_in": true,
-      "latency_ms": 3940.648,
+      "latency_ms": 1605.197,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 560,
-        "output_tokens": 222,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 211
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.001419"
+      "cost_usd": "0.00121"
     },
     {
       "id": "RV-012",
@@ -3270,22 +3262,22 @@
         "amount": null
       },
       "action": {
-        "action": "call"
+        "action": "fold"
       },
       "sizing_type": null,
-      "chips_added": 153,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 7768.487,
+      "latency_ms": 4702.059,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 574,
-        "output_tokens": 805,
+        "output_tokens": 190,
         "cached_tokens": 0,
-        "reasoning_tokens": 794
+        "reasoning_tokens": 179
       },
-      "cost_usd": "0.004053"
+      "cost_usd": "0.003048"
     },
     {
       "id": "RV-013",
@@ -3302,22 +3294,22 @@
         "amount": null
       },
       "action": {
-        "action": "call"
+        "action": "fold"
       },
       "sizing_type": null,
-      "chips_added": 347,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 4858.945,
+      "latency_ms": 1732.466,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 599,
-        "output_tokens": 441,
+        "output_tokens": 49,
         "cached_tokens": 0,
-        "reasoning_tokens": 430
+        "reasoning_tokens": 38
       },
-      "cost_usd": "0.00243375"
+      "cost_usd": "0.001688"
     },
     {
       "id": "RV-014",
@@ -3339,17 +3331,17 @@
       "sizing_type": null,
       "chips_added": 50,
       "all_in": false,
-      "latency_ms": 3862.599,
+      "latency_ms": 1161.069,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 593,
-        "output_tokens": 324,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 313
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00190275"
+      "cost_usd": "0.001276"
     },
     {
       "id": "RV-015",
@@ -3371,17 +3363,17 @@
       "sizing_type": null,
       "chips_added": 150,
       "all_in": false,
-      "latency_ms": 7345.344,
+      "latency_ms": 1740.209,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 593,
-        "output_tokens": 946,
+        "output_tokens": 61,
         "cached_tokens": 0,
-        "reasoning_tokens": 935
+        "reasoning_tokens": 50
       },
-      "cost_usd": "0.00470175"
+      "cost_usd": "0.001796"
     },
     {
       "id": "RV-016",
@@ -3403,17 +3395,17 @@
       "sizing_type": null,
       "chips_added": 1125,
       "all_in": true,
-      "latency_ms": 13115.019,
+      "latency_ms": 906.905,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 607,
-        "output_tokens": 1756,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 1745
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00835725"
+      "cost_usd": "0.001304"
     },
     {
       "id": "RV-017",
@@ -3430,22 +3422,22 @@
         "amount": null
       },
       "action": {
-        "action": "call"
+        "action": "fold"
       },
       "sizing_type": null,
-      "chips_added": 119,
+      "chips_added": 0,
       "all_in": false,
-      "latency_ms": 5155.223,
+      "latency_ms": 2002.718,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 594,
-        "output_tokens": 539,
+        "output_tokens": 88,
         "cached_tokens": 0,
-        "reasoning_tokens": 528
+        "reasoning_tokens": 77
       },
-      "cost_usd": "0.002871"
+      "cost_usd": "0.002068"
     },
     {
       "id": "RV-018",
@@ -3467,17 +3459,17 @@
       "sizing_type": null,
       "chips_added": 680,
       "all_in": true,
-      "latency_ms": 6270.403,
+      "latency_ms": 1243.17,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 563,
-        "output_tokens": 701,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 690
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00357675"
+      "cost_usd": "0.001216"
     },
     {
       "id": "RV-019",
@@ -3499,17 +3491,17 @@
       "sizing_type": null,
       "chips_added": 0,
       "all_in": false,
-      "latency_ms": 9847.63,
+      "latency_ms": 1197.384,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 580,
-        "output_tokens": 1303,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 1292
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.0062985"
+      "cost_usd": "0.00125"
     },
     {
       "id": "RV-020",
@@ -3531,17 +3523,17 @@
       "sizing_type": null,
       "chips_added": 75,
       "all_in": true,
-      "latency_ms": 1550.256,
+      "latency_ms": 1017.672,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 550,
-        "output_tokens": 73,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 62
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.000741"
+      "cost_usd": "0.00119"
     },
     {
       "id": "RV-021",
@@ -3559,22 +3551,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 180
+        "amount": 240
       },
       "sizing_type": "bet",
-      "chips_added": 180,
+      "chips_added": 240,
       "all_in": false,
-      "latency_ms": 2948.187,
+      "latency_ms": 1207.451,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 565,
-        "output_tokens": 245,
+        "output_tokens": 13,
         "cached_tokens": 0,
-        "reasoning_tokens": 230
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00152625"
+      "cost_usd": "0.00126"
     },
     {
       "id": "RV-022",
@@ -3592,22 +3584,22 @@
       },
       "action": {
         "action": "bet",
-        "amount": 45
+        "amount": 69
       },
       "sizing_type": "bet",
-      "chips_added": 45,
-      "all_in": false,
-      "latency_ms": 3656.514,
+      "chips_added": 69,
+      "all_in": true,
+      "latency_ms": 2328.823,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 578,
-        "output_tokens": 363,
+        "output_tokens": 105,
         "cached_tokens": 0,
-        "reasoning_tokens": 348
+        "reasoning_tokens": 90
       },
-      "cost_usd": "0.002067"
+      "cost_usd": "0.002206"
     },
     {
       "id": "RV-023",
@@ -3629,17 +3621,17 @@
       "sizing_type": null,
       "chips_added": 45,
       "all_in": false,
-      "latency_ms": 2155.032,
+      "latency_ms": 1022.462,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 594,
-        "output_tokens": 110,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 99
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.0009405"
+      "cost_usd": "0.001278"
     },
     {
       "id": "RV-024",
@@ -3661,17 +3653,17 @@
       "sizing_type": null,
       "chips_added": 150,
       "all_in": false,
-      "latency_ms": 3772.04,
+      "latency_ms": 1042.014,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 2584,
-        "output_tokens": 362,
+        "output_tokens": 9,
         "cached_tokens": 0,
-        "reasoning_tokens": 351
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.003567"
+      "cost_usd": "0.005258"
     },
     {
       "id": "RV-025",
@@ -3693,17 +3685,17 @@
       "sizing_type": null,
       "chips_added": 150,
       "all_in": false,
-      "latency_ms": 4142.731,
+      "latency_ms": 1112.208,
       "model_replies": 1,
       "last_status": "valid",
       "unmetered_replies": 0,
       "tokens": {
         "input_tokens": 2581,
-        "output_tokens": 503,
-        "cached_tokens": 2432,
-        "reasoning_tokens": 492
+        "output_tokens": 9,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
       },
-      "cost_usd": "0.00255765"
+      "cost_usd": "0.005252"
     }
   ]
 }

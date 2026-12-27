@@ -43,6 +43,8 @@ checkpoint-*/
 pytorch_model*.bin
 adapter_model.bin
 /runs/*
+!/runs/technical-pilot-v1-live.jsonl
+!/runs/technical-main-v1-live.jsonl
 !/runs/strategic-v1/
 /runs/strategic-v1/*
 !/runs/strategic-v1/coverage.json

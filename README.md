@@ -4,7 +4,7 @@ All In is a project to train a language model to play **heads-up no-limit Texas 
 
 The main research question is whether training a model on poker decisions and then letting it play simulated matches improves its results against unfamiliar opponents. A second question is how much the model gains from remembering earlier hands.
 
-**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [run all 100 technical positions offline](#try-the-decision-client-offline). The [GPT-6.2 Sol strategic evaluation](reports/openai_strategic_v1.md) covers **5,000 decisions** against OpenSolver. In the earlier [OpenAI technical evaluation](reports/openai_technical_v1.md), **100/100** first replies passed every applicable check. The full simulator, trained player and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
+**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [run all 100 technical positions offline](#try-the-decision-client-offline). The [GPT-6.2 Sol strategic evaluation](reports/openai_strategic_v1.md) covers **5,000 decisions** against OpenSolver. In the [GPT-6.2 Sol technical evaluation](reports/openai_technical_v1.md), **100/100** first replies passed every applicable check. The full simulator, trained player and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
 
 [Quick start](#quick-start) · [Decision client](docs/openai-client.md) · [Gameplay](#how-a-match-will-work) · [Technical suite v1](docs/postflop-benchmark.md) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
 
@@ -252,7 +252,7 @@ OpenAI and Qwen share the technical, strategic and competitive benchmarks. Qwen 
 
 ### OpenAI baseline
 
-[Milestone 3](https://linear.app/gavin-zhao/project/all-in-0788263481e4/overview#milestone-ec4d6936-2354-4843-b1bd-b5484501b780) uses the same [decision client](docs/openai-client.md) for three separate results. The [current baseline](configs/openai_baseline.json) is **GPT-6.2 Sol** (`gpt-6.2-sol`) with **medium reasoning** for strategy and competitive play. The technical report preserves the original model and settings. Use the same cases and match schedule for the corresponding Qwen comparisons.
+[Milestone 3](https://linear.app/gavin-zhao/project/all-in-0788263481e4/overview#milestone-ec4d6936-2354-4843-b1bd-b5484501b780) uses the same [decision client](docs/openai-client.md) for three separate results. The [current baseline](configs/openai_baseline.json) is **GPT-6.2 Sol** (`gpt-6.2-sol`) with **medium reasoning** for technical correctness, strategic decisions and competitive matches. Use the same cases and match schedule for the corresponding Qwen comparisons.
 
 | Evaluation | Inputs | Report |
 | --- | --- | --- |
@@ -293,9 +293,9 @@ The [technical evaluation suite](benchmarks/v1/benchmark-manifest.json) contains
 
 Send only the turn JSON to the model. Keep all cases, histories and close variants out of training. Apply the [same technical checks](docs/postflop-benchmark.md#using-a-position) to OpenAI and each Qwen version. Count one result per position. Retry connection failures with the same input and exclude them from results. Score the first model reply even if a later retry fixes a formatting or legality error. Report errors by street, latency, tokens and cost.
 
-**Historical run.** GPT-5.4 mini passed **100/100** positions on the first model reply. The [combined report](reports/openai_technical_v1.md) includes the ten pilot decisions from [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11) and 90 new decisions from [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12). Together they used **$0.18442290** in metered tokens. Mean response time was **3.68 seconds**.
+**GPT-6.2 Sol with medium reasoning** passed **100/100** positions on the first model reply. The [combined report](reports/openai_technical_v1.md) includes the ten pilot decisions from [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11) and 90 new decisions from [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12). Together they used **$0.180598** in metered tokens. All 24 bets and 16 raises used legal amounts. Median response time was **1.582 seconds** and the mean was **1.782 seconds**.
 
-Use the [JSON results](reports/openai_technical_v1.json) to compare model versions or [rehearse the evaluation offline](docs/openai-client.md#full-technical-evaluation).
+Use the [JSON results](reports/openai_technical_v1.json) to compare model versions or [replay the saved decisions offline](reports/openai_technical_v1.md#reproduction).
 
 **Next.** [ALLIN-94](https://linear.app/gavin-zhao/issue/ALLIN-94) measures GPT-6.2 Sol in paired matches against two fixed opponents. [ALLIN-100](https://linear.app/gavin-zhao/issue/ALLIN-100) will bring the three results together with each run’s own model and costs.
 
@@ -319,7 +319,7 @@ The [model client](src/all_in/clients/decision.py) uses the [versioned prompt](p
 | `data/raw/` | Original hand histories and source datasets |
 | `data/processed/` | Prepared examples, with training and evaluation sets kept separate |
 | `reports/` | Reviewed evaluation results, including the [OpenAI technical evaluation](reports/openai_technical_v1.md) |
-| `runs/` | Frozen strategic benchmark and scored Sol run. Other local journals and solver outputs are ignored. |
+| `runs/` | Frozen strategic benchmark and both completed Sol evaluations. Other local journals and solver outputs are ignored. |
 | `checkpoints/` | Saved model weights and LoRA adapters |
 
 Git ignores the local data, runs, and checkpoints listed above. Set `OPENAI_API_KEY` in the environment only for live use. The client does not load `.env` automatically. Keep real credentials out of shared files.
