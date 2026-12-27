@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "support_threshold": 0.05,
+  "frequency_tolerance": 0.0001,
+  "ties": "all_leaders_within_tolerance",
+  "reference_group": "first_maximum_in_solver_order",
+  "response": "first_model_reply",
+  "ev": "direct_or_linear_between_same_action_sizes",
+  "excluded_references": {}
+}
