@@ -71,7 +71,7 @@ In a separate hand-checked group with five evaluated replies, four were legal. T
 
 ## Reproduce
 
-From the repository root with the [project environment](../README.md#quick-start) active, run the following commands. The unit tests use checked-in fixtures. The full synthetic checks require the private ALLIN-91 bundle. The optional size comparisons also require the [local solver and development trees](../docs/solver-integration.md#reproduce-the-validation).
+From the repository root with the [project environment](../README.md#quick-start) active, run the following commands. The unit tests use checked-in fixtures. The full synthetic checks use the checked-in ALLIN-91 inputs and references. The optional size comparisons also require the [local solver and development trees](../docs/solver-integration.md#reproduce-the-validation).
 
 ```sh
 python -m unittest discover -s tests -q

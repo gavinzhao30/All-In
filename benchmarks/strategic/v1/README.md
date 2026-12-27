@@ -24,8 +24,8 @@ depths so they never write the same tree. Review memory and convergence failures
 in the depth directories when a stratum falls short. Use a new output directory
 for a new version after the set is frozen.
 
-Keep the working directory off GitHub. Pass just each `turn` object to the model.
-The private reference file maps its ID to the hand, node, per-size action
-probabilities, EVs and tree record. The public summary records only hashes and
-aggregate counts. Exclude frozen decision fingerprints and their suit-permuted
+Git tracks the finalized coverage, ordered manifest, inputs and references in
+`runs/strategic-v1/`. Generated trees and intermediate candidates stay local.
+Pass only each `turn` object to the model. The reference file maps each ID to
+the hand, node, per-size action probabilities, EVs and tree record. Exclude frozen decision fingerprints and their suit-permuted
 or chip-scaled equivalents from future data used for training or tuning.

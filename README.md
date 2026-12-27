@@ -10,7 +10,7 @@ The main research question is whether training a model on poker decisions and th
 
 ## Quick start
 
-You’ll need **Git**, access to this private GitHub repository, and **Python 3.14** with the `venv` module. The setup below uses only the Python standard library. The [response checker](docs/action-response.md#check-a-response-locally) uses `jsonschema`. Install [PokerKit for full technical verification](docs/postflop-benchmark.md#verify-and-reproduce). These checks need neither a GPU nor an API key.
+You’ll need **Git** and **Python 3.14** with the `venv` module. The setup below uses only the Python standard library. The [response checker](docs/action-response.md#check-a-response-locally) uses `jsonschema`. Install [PokerKit for full technical verification](docs/postflop-benchmark.md#verify-and-reproduce). These checks need neither a GPU nor an API key.
 
 ### 1. Clone the repository
 
@@ -270,7 +270,7 @@ The [configuration](configs/opensolver.json) uses 100 weighted flops for preflop
 
 [ALLIN-92](https://linear.app/gavin-zhao/issue/ALLIN-92) added an [offline scorer](docs/strategic-scoring.md) for saved OpenAI and Qwen replies. It measures preferred action accuracy, solver support at a 5% threshold and size-sensitive EV loss. The [validation report](reports/strategic_scoring_validation_v1.md) covers three synthetic strategies, interpolation errors and the effect of rare, high-loss decisions on the mean.
 
-The [strategic benchmark guide](benchmarks/strategic/v1/README.md) documents local generation, checkpoint reuse and verification. Held-out turns and solver references are stored privately.
+The [strategic benchmark guide](benchmarks/strategic/v1/README.md) documents local generation, checkpoint reuse and verification. The repository includes the frozen turns, solver references and Sol responses for offline replay. Reserve these files for evaluation and exclude them from training and tuning.
 
 #### OpenAI strategic baseline
 
@@ -319,7 +319,7 @@ The [model client](src/all_in/clients/decision.py) uses the [versioned prompt](p
 | `data/raw/` | Original hand histories and source datasets |
 | `data/processed/` | Prepared examples, with training and evaluation sets kept separate |
 | `reports/` | Reviewed evaluation results, including the [OpenAI technical evaluation](reports/openai_technical_v1.md) |
-| `runs/` | Private local journals and solver outputs, including settings, raw replies, usage and costs |
+| `runs/` | Frozen strategic benchmark and scored Sol run. Other local journals and solver outputs are ignored. |
 | `checkpoints/` | Saved model weights and LoRA adapters |
 
 Git ignores the local data, runs, and checkpoints listed above. Set `OPENAI_API_KEY` in the environment only for live use. The client does not load `.env` automatically. Keep real credentials out of shared files.

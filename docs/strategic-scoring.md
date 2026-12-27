@@ -4,7 +4,7 @@ Use the [offline scorer](../scripts/score_strategic.py) to compare a model's sav
 
 ## Run it
 
-From the project root, activate the [Python environment](../README.md#quick-start). By default the scorer reads the private `manifest.json`, `inputs.jsonl` and `references.jsonl` in `runs/strategic-v1/`. Use `--benchmark PATH` for a copy elsewhere. It checks the input and reference hashes, solver settings, unique IDs and order against the [published manifest](../benchmarks/strategic/v1/manifest.json). A mismatch stops scoring. It does not rebuild trees.
+From the project root, activate the [Python environment](../README.md#quick-start). By default the scorer reads the checked-in `manifest.json`, `inputs.jsonl` and `references.jsonl` in `runs/strategic-v1/`. Use `--benchmark PATH` for a copy elsewhere. It checks the input and reference hashes, solver settings, unique IDs and order against the [published manifest](../benchmarks/strategic/v1/manifest.json). A mismatch stops scoring. It does not rebuild trees.
 
 ```sh
 python -m scripts.score_strategic runs/my-model.jsonl --name my-model

@@ -89,7 +89,7 @@ The 677 unsupported choices were all legal poker actions. Of the 638 with measur
 
 ### How individual decisions were checked
 
-These examples summarize individual traces without exposing the private cards, IDs, complete betting lines or solver tables. The last row uses a test fixture because the live run had no invalid replies.
+These examples summarize individual traces. The full records are available in the checked-in benchmark and run. The last row uses a test fixture because the live run had no invalid replies.
 
 | Situation | Sol’s choice | Preferred | Supported | EV loss |
 | --- | --- | --- | --- | --- |
@@ -181,10 +181,10 @@ At the [recorded rates](../configs/openai_strategic_v1.json), USD per million to
 
 ## Reproduce the results
 
-The [aggregate JSON](openai_strategic_v1.json) contains all denominators, method-specific loss distributions, action counts, hashes and usage. Reproducing individual decisions requires the private benchmark and journals. Neither raw replies nor the answer key is in Git.
+The [aggregate JSON](openai_strategic_v1.json) contains all denominators, method-specific loss distributions, action counts, hashes and usage. Git tracks the frozen benchmark, original live decision journals, checkpoint, plan and individual scores. Use these files only for evaluation.
 
-1. Activate the [project environment](../README.md#quick-start). Keep the frozen manifest, inputs and references in `runs/strategic-v1/` and the original plan, checkpoint and 100 decision journals in `runs/openai-strategic-v1/live/`.
-2. Run the [offline report](../scripts/report_openai_strategic.py) from the repository root. It writes a private `summary.json` and `scores.jsonl`. The second command checks the full aggregate against the published JSON.
+1. Activate the [project environment](../README.md#quick-start). The frozen manifest, inputs and references are checked in under `runs/strategic-v1/` and the original plan, checkpoint and 100 decision journals are under `runs/openai-strategic-v1/live/`.
+2. Run the [offline report](../scripts/report_openai_strategic.py) from the repository root. It writes a local `summary.json` and refreshes `scores.jsonl`. The second command checks the full aggregate against the published JSON.
 
 ```sh
 python -m scripts.report_openai_strategic
@@ -192,17 +192,17 @@ python -c "import json,pathlib as p,sys; read=lambda path: json.loads(p.Path(pat
 ```
 
 3. To export the verified aggregate again, use `python -m scripts.report_openai_strategic --publish`. All report commands work offline. Run `python -m unittest tests.test_openai_strategic` for the [fixture tests](../tests/test_openai_strategic.py) on a clean checkout without any private records.
-4. For Qwen, supply the same player inputs and save the checkpoint’s own first responses in the [compact reply format](../docs/strategic-scoring.md). Run `python -m scripts.score_strategic runs/qwen.jsonl --name qwen` against the same private cases. No OpenAI calls or solver reruns are needed.
+4. For Qwen, supply the same player inputs and save the checkpoint’s own first responses in the [compact reply format](../docs/strategic-scoring.md). Run `python -m scripts.score_strategic runs/qwen.jsonl --name qwen` against the same held-out cases. No OpenAI calls or solver reruns are needed.
 
 ### Verification performed
 
 * The [collector](../scripts/run_openai_strategic.py) froze IDs, model settings, prompt, solver and scoring hashes and the 94 diagnostic IDs before collection. The replay checked every recorded request against the exact player input and verified all 5,000 unique response IDs, returned model names, legal moves and chip amounts.
 * A second calculation grouped frequencies, recomputed EVs using the surrounding sizes and checked both units, counts and missing values. Per-reply costs agreed with aggregate token arithmetic. Replaying the same replies through the model-independent compact path reproduced every score.
-* The private plan SHA-256 is `4d71b715ba776702a8e4d18ed15aef7716b264148dc86a795cad06b124b37a74`. The [JSON](openai_strategic_v1.json) also records the ordered score digest and the separate input and reference hashes. The API returned a model alias. Saved replies are the reproducible record. Future live generations can change.
+* The frozen plan SHA-256 is `4d71b715ba776702a8e4d18ed15aef7716b264148dc86a795cad06b124b37a74`. The [JSON](openai_strategic_v1.json) also records the ordered score digest and the separate input and reference hashes. The API returned a model alias. Saved replies are the reproducible record. Future live generations can change.
 
 ### Collecting replies
 
-To rehearse with the private benchmark, run `python -m scripts.run_openai_strategic` and then `python -m scripts.report_openai_strategic --mock`. Mock files are separate from live files.
+To rehearse with the frozen benchmark, run `python -m scripts.run_openai_strategic` and then `python -m scripts.report_openai_strategic --mock`. Mock files are separate from live files.
 
 **Paid execution only.** With the [local API setup](../docs/openai-client.md#settings-and-live-access), these commands reproduce the original collection schedule.
 

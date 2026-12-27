@@ -1,6 +1,6 @@
 # Strategic benchmark v1
 
-**5,000 held-out decisions** from **155 OpenSolver trees** form a common test for the OpenAI baseline and future Qwen models. Each decision pairs the information available to a player with a private reference strategy for that player's exact cards. Generation and validation ran locally with **$0 in model API costs**.
+**5,000 held-out decisions** from **155 OpenSolver trees** form a common test for the OpenAI baseline and future Qwen models. Each decision pairs the information available to a player with a separate reference strategy for that player's exact cards. Generation and validation ran locally with **$0 in model API costs**.
 
 [Configuration](#opensolver-configuration) · [Sampling](#how-positions-were-selected) · [Coverage](#what-the-solver-preferred) · [Validation](#validation-results) · [Compute](#compute-and-storage) · [Reproduction](#reproducing-the-report)
 
@@ -75,7 +75,7 @@ The sample deliberately includes rare hands and betting lines. Its percentages d
 
 ## What the solver preferred
 
-For each position, the report adds the probabilities of all sizes of the same action and counts the action with the highest combined probability. In 18 exact ties, the first leading action in solver order gets the count so each position appears once. The private reference retains every size, frequency and expected value (EV).
+For each position, the report adds the probabilities of all sizes of the same action and counts the action with the highest combined probability. In 18 exact ties, the first leading action in solver order gets the count so each position appears once. The separate reference retains every size, frequency and expected value (EV).
 
 | Leading action | Preflop | Flop | Turn | River | Total | Share of all decisions |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -115,7 +115,7 @@ The following counts use the first three community cards for every postflop deci
 
 | Check | Result |
 | --- | --- |
-| Identity and replay | All 5,000 unique IDs matched one player input and one private reference. PokerKit replayed each decision and verified the acting seat, cards, pot, stacks and legal actions. |
+| Identity and replay | All 5,000 unique IDs matched one player input and one separate reference. PokerKit replayed each decision and verified the acting seat, cards, pot, stacks and legal actions. |
 | Card removal | Every retained hand had positive reach and at least one compatible opponent holding with positive weight. |
 | Solver output | All 155 retained trees passed convergence and payoff checks. The two root EVs summed to zero preflop and to the street’s starting pot postflop, within 0.02 chip. |
 | River call EV | All 820 legal river calls passed. The largest absolute difference was **0.0093 chip** against a 0.02-chip tolerance. |
@@ -143,7 +143,7 @@ The accepted trees used **36.9 CPU-hours** in total. CPU time adds work across t
 
 ## Reproducing the report
 
-With the [project environment](../README.md#quick-start) active and the private bundle in `runs/strategic-v1/`, run the following from the repository root. The command validates the frozen inputs, references and saved trees before publishing aggregate results.
+With the [project environment](../README.md#quick-start) active and the generated solver trees in `runs/strategic-v1/` alongside the checked-in inputs and references, run the following from the repository root. The command validates the frozen inputs, references and saved trees before publishing aggregate results.
 
 ```sh
 python -m scripts.publish_strategic_summary
@@ -153,4 +153,4 @@ python -m scripts.publish_strategic_summary
 - [Manifest](../benchmarks/strategic/v1/manifest.json) records the solver version, seed and SHA-256 hashes for the solver binary, flop subset, configuration, ordered IDs, player inputs, references and coverage.
 - [Coverage data](../benchmarks/strategic/v1/coverage.json) includes additional counts by seat, draw, betting situation and pot type.
 
-Only the player-visible turn goes to the model. Keep the hand-to-reference mapping and solver outputs private. Exclude frozen positions and equivalent suit permutations or chip-scaled variants from training and tuning.
+Only the player-visible turn goes to the model. Keep the hand-to-reference mapping and solver outputs out of model inputs. Exclude frozen positions and equivalent suit permutations or chip-scaled variants from training and tuning.
