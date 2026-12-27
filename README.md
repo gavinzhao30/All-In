@@ -187,7 +187,7 @@ Test how the model weighs recent hands against older evidence, distinguishes a s
 
 ### 8. Decision interpretation
 
-Pair an action-only turn with a separate request to review that play. A useful answer checks the arithmetic, compares plausible alternatives, states uncertainty about the opponent’s range and acknowledges mistakes. Score it against the saved decision and facts available at that time. A persuasive explanation alone cannot establish how the model arrived at its choice.
+Pair an action-only turn with a separate request to review that play. Use the saved decision and facts available at that turn to teach the model to check its arithmetic, compare plausible alternatives, state uncertainty about the opponent’s range and acknowledge mistakes.
 
 ## Training data and pilot
 
@@ -242,11 +242,13 @@ Before training, [record the comparison protocol](https://linear.app/gavin-zhao/
 
 | Question | Test | Evidence |
 | --- | --- | --- |
-| Does the model understand poker? | New problems with independently checked answers | Accuracy by topic, arithmetic errors and reasoning under stated assumptions |
+| Does the model understand poker? | New problems with independently checked answers | Accuracy and error counts by topic |
 | Does it return usable actions? | Technical suite and simulated hands | Legality of the first model reply, sizing within legal limits, failed turns and time per decision |
-| Does it use what it learned? | Use a separate set of verified decisions and repeat with independent sampling seeds | Action frequencies with uncertainty, strategic errors and EV loss where values are known |
+| Does it make sound decisions? | Score the first reply to each held-out OpenSolver position | Preferred action accuracy, solver-supported action rate and EV loss by street and stack depth |
+| Can it compete? | Play paired hands against fixed opponents, swapping seats | Net big blinds per 100 hands with uncertainty by opponent |
 | Can it adapt profitably? | Paired matches against unfamiliar opponents, with memory on and off | Change in returns, response speed and false adjustments |
-| Can it explain a decision? | Score the saved action and review together, including a known mistake | Accurate arithmetic, plausible alternatives, honest uncertainty and no use of later information |
+
+OpenAI and Qwen share the technical, strategic and competitive benchmarks. Qwen also takes the knowledge quiz and plays the adaptation experiments. A solver can support several actions in one position. We use its frequencies to score the model’s single choice.
 
 ### OpenAI baseline
 
