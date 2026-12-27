@@ -191,7 +191,7 @@ python -m scripts.report_openai_strategic
 python -c "import json,pathlib as p,sys; read=lambda path: json.loads(p.Path(path).read_text(encoding='utf-8')); sys.exit(read('runs/openai-strategic-v1/live/summary.json') != read('reports/openai_strategic_v1.json'))"
 ```
 
-3. To export the verified aggregate again, use `python -m scripts.report_openai_strategic --publish`. All report commands work offline. Run `python -m unittest tests.test_openai_strategic` for the [fixture tests](../tests/test_openai_strategic.py) on a clean checkout without any private records.
+3. To export the verified aggregate again, use `python -m scripts.report_openai_strategic --publish`. All report commands work offline. Run `python -m unittest tests.test_openai_strategic` for the [fixture tests](../tests/test_openai_strategic.py) on a clean checkout.
 4. For Qwen, supply the same player inputs and save the checkpoint’s own first responses in the [compact reply format](../docs/strategic-scoring.md). Run `python -m scripts.score_strategic runs/qwen.jsonl --name qwen` against the same held-out cases. No OpenAI calls or solver reruns are needed.
 
 ### Verification performed

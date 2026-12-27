@@ -2,22 +2,19 @@
 
 [ALLIN-90](https://linear.app/gavin-zhao/issue/ALLIN-90) · [Configuration](../configs/opensolver.json) · [Reproduction guide](../docs/solver-integration.md)
 
-**The tested cases fit this computer and met their numerical targets.** The 100 BB flop reference took about 5½ minutes. Its separate exact-size check took about 7 minutes 21 seconds. Reuse each solved tree across several hands and betting lines. Before freezing 5,000 decisions, measure throughput on a wider set of boards and stack depths.
+**The tested cases fit this computer and met their numerical targets.** The 100 BB flop reference took about 5½ minutes. Its separate exact-size check took about 7 minutes 21 seconds.
 
-This is an offline solver validation. There were no model calls or OpenAI charges. [ALLIN-91](https://linear.app/gavin-zhao/issue/ALLIN-91) will generate the held-out set. Exclude these development positions and close variants from that set.
+This is an offline solver validation. There were no model calls or OpenAI charges. These development positions and close variants stay outside the held-out set. See the [completed benchmark](strategic_benchmark_v1.md#compute-and-storage) for the frozen sample and measured generation time.
 
-## Planned distribution
+## Development checks by stack depth
 
-The proposed allocation gives equal weight to five starting effective stacks. The effective stack is the smaller of the two starting stacks. Report results separately for each depth to show where the model struggles. An aggregate with these weights measures performance across depths equally. Player traffic may follow a different distribution.
-
-| Effective stack | Positions planned | Preflop estimate (MiB) | Measured peak (MiB) | Tests completed |
-| ---: | ---: | ---: | ---: | --- |
-| 12.5 BB | 1,000 | 287 | 347.2 | Preflop and flop |
-| 25 BB | 1,000 | 457 | — | Memory estimate and PokerKit replay |
-| 50 BB | 1,000 | 881 | — | Memory estimate and PokerKit replay |
-| 100 BB | 1,000 | 1,549 | 1,630.9 | All four streets |
-| 200 BB | 1,000 | 2,122 | — | Memory estimate and PokerKit replay |
-| **Total** | **5,000** | | | |
+| Effective stack | Preflop estimate (MiB) | Measured peak (MiB) | Tests completed |
+| ---: | ---: | ---: | --- |
+| 12.5 BB | 287 | 347.2 | Preflop and flop |
+| 25 BB | 457 | — | Memory estimate and PokerKit replay |
+| 50 BB | 881 | — | Memory estimate and PokerKit replay |
+| 100 BB | 1,549 | 1,630.9 | All four streets |
+| 200 BB | 2,122 | — | Memory estimate and PokerKit replay |
 
 All five preflop estimates fit the 8 GiB tree budget on the Windows 11 machine with 32 GB of RAM and an Intel Core Ultra 9 386H. OpenSolver 0.1.0 used 12 threads. Peak memory is the solver process working set. Estimates cover the tree only. The estimates at 25, 50 and 200 BB do not establish convergence or runtime.
 
@@ -105,10 +102,4 @@ For each amount below, compare linear interpolation between neighboring bets wit
 
 Across 4,627 hand and size comparisons, the mean absolute difference in EV loss was **0.0254 BB**. The largest difference was **0.3243 BB**. The same river hands appear in three rows. These are observations from a few boards, so report interpolated results separately and avoid inferring precision from the sample size alone.
 
-For 6s 6c on the turn, the 250- and 330-chip bets returned 1,113.75 and 1,125.53 chips. Interpolating a 300-chip bet gives 1,121.11 chips. Checking returned 1,142.36, so estimated loss was **0.2125 BB**, or **4.25%** of the 500-chip pot. With 300 explicitly available, direct loss was **0.2025 BB**. These tests cover opening bets. Off-grid raises and other boards still need separate validation before assuming the same accuracy.
-
-## Scaling to 5,000
-
-As a planning example, taking 25 decisions from each of 50 different flop trees would supply 1,250 flop decisions. At the two measured flop times that work would take roughly 24 minutes or 4.6 hours sequentially. Neither scenario predicts the full benchmark runtime. Starting stack, range, board, number of distinct lines and precision all affect the cost.
-
-For ALLIN-91, solve preflop once per effective stack, measure varied boards at each depth and cap how many related positions come from a single tree. Verify coverage of both seats, all five action types and mixed decisions. Keep raw reference data separate from player inputs. Report how many decisions have direct, interpolated or unavailable EVs.
+For 6s 6c on the turn, the 250- and 330-chip bets returned 1,113.75 and 1,125.53 chips. Interpolating a 300-chip bet gives 1,121.11 chips. Checking returned 1,142.36, so estimated loss was **0.2125 BB**, or **4.25%** of the 500-chip pot. With 300 explicitly available, direct loss was **0.2025 BB**. These tests cover opening bets on the three development boards. Follow-up probes measured interpolation error on a river raise line. See the [scoring validation](strategic_scoring_validation_v1.md#interpolation-checks).

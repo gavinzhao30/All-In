@@ -35,7 +35,7 @@ python -m scripts.verify_opensolver --audit
 python -m scripts.solver_capacity
 ```
 
-The [runner](../scripts/benchmark_solver.py) first solves preflop. It reuses this strategy to start three independent postflop trees. It also measures interpolation error with individual off-grid bets. A separate [capacity check](../scripts/solver_capacity.py) estimates preflop memory for the five planned depths, estimates postflop trees with solved ranges at two depths and runs a 12.5 BB example. The benchmark target is **5,000** decisions. These development runs do not generate that dataset.
+The [runner](../scripts/benchmark_solver.py) first solves preflop. It reuses this strategy to start three independent postflop trees. It also measures interpolation error with individual off-grid bets. A separate [capacity check](../scripts/solver_capacity.py) estimates preflop memory at the five frozen benchmark depths, estimates postflop trees with solved ranges at two depths and runs a 12.5 BB example. See the [strategic benchmark guide](../benchmarks/strategic/v1/README.md) for generation and validation of the 5,000 held-out decisions.
 
 Use `python -m scripts.benchmark_solver --reuse` to resume. It matches completed solves by solver checksum, UPI commands, target, thread count and decision inputs. A normal run without the flag recomputes the main examples. The capacity check reuses matching preflop solves.
 

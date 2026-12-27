@@ -4,7 +4,7 @@
 
 **All three scoring checks passed across 5,000 positions each.** Three synthetic strategies produced 15,000 legal decisions with direct EVs. The highest-EV strategy scored zero loss on every decision. The full repository suite passed 112 tests. Model API cost was **$0**.
 
-These results validate the grader. The synthetic strategies have access to the private references. [ALLIN-93](openai_strategic_v1.md) reports independent decisions from GPT-6.2 Sol with medium reasoning.
+These results validate the grader. The synthetic strategies use the solver references directly. [ALLIN-93](openai_strategic_v1.md) reports independent decisions from GPT-6.2 Sol with medium reasoning.
 
 ## Scoring rules
 

@@ -322,7 +322,7 @@ The [model client](src/all_in/clients/decision.py) uses the [versioned prompt](p
 | `runs/` | Frozen strategic benchmark and both completed Sol evaluations. Other local journals and solver outputs are ignored. |
 | `checkpoints/` | Saved model weights and LoRA adapters |
 
-Git ignores the local data, runs, and checkpoints listed above. Set `OPENAI_API_KEY` in the environment only for live use. The client does not load `.env` automatically. Keep real credentials out of shared files.
+Git tracks the frozen strategic benchmark and both completed Sol runs. Local datasets, other run output and model checkpoints are ignored. Set `OPENAI_API_KEY` in the environment only for live use. The client does not load `.env` automatically. Keep real credentials out of shared files.
 
 ### Recording a run
 
