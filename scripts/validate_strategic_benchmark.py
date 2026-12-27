@@ -10,7 +10,8 @@ from scripts.benchmark_solver import ROUNDS, check_result
 from scripts.generate_strategic_benchmark import PLAN, WORK, read
 from scripts.postflop_engine import replay
 from scripts.solve_preflop import write
-from scripts.strategic_positions import digest, excluded_inputs, identity, parts, seeded
+from scripts.strategic_positions import digest, excluded_inputs, identity, parts
+from scripts.validate_action import chips_added
 from scripts.validate_history import validate_turn
 from src.all_in.solvers.opensolver_client import ROOT, checksum, settings
 from src.all_in.solvers.position_adapter import node_id, state_key
@@ -42,6 +43,7 @@ def verify(work):
     labels = Counter()
     details = {cat: Counter() for cat in ("seat", "made", "draws", "texture", "situation", "pot_type")}
     river_checks = 0
+    river_checks_by_depth = Counter()
     max_error = 0.
 
     @lru_cache(maxsize=24)
@@ -49,7 +51,8 @@ def verify(work):
         stack, item = key.split("/")
         return read(work / "depths" / stack / (item + ".json"))
 
-    for i, (item, ref) in enumerate(zip(inputs, refs, strict=True)):
+    paired = sorted(zip(inputs, refs, strict=True), key=lambda pair: pair[1]["tree"])
+    for item, ref in paired:
         turn = item["turn"]
         if set(item) != {"id", "turn"}:
             raise ValueError("Unexpected model input fields.")
@@ -86,6 +89,11 @@ def verify(work):
                 or not ref["reach"] > 0):
             raise ValueError(f"Saved solver decision differs for {item['id']}.")
         validate_strategy(ref["strategy"], cfg["quality"]["frequency_tolerance"])
+        if set(grouped(ref["strategy"])) != set(turn["legal_actions"]["available"]):
+            raise ValueError("Reference is missing a legal action type.")
+        for option in ref["strategy"]:
+            move = {k: option[k] for k in ("action", "amount") if k in option}
+            chips_added(turn, move)
         trees[ref["tree"]] += 1
         probabilities = grouped(ref["strategy"])
         labels[max(probabilities, key=probabilities.get)] += 1
@@ -100,13 +108,14 @@ def verify(work):
         situation = ("facing all-in" if turn["legal_actions"]["call_is_all_in"] else
                      "after " + last[-1]["action"] if last else "first to act")
         details["situation"][situation] += 1
-        if st == "river" and "call" in probabilities and river_checks < 200:
+        if st == "river" and "call" in probabilities and river_checks_by_depth[depth] < 40:
             call, = [a for a in ref["strategy"] if a["action"] == "call"]
             err = abs(call["ev_chips"] - river_call_ev(dict(origin, turn=turn)))
             if err > .02:
                 raise ValueError(f"River call mismatch for {item['id']}.")
             max_error = max(max_error, err)
             river_checks += 1
+            river_checks_by_depth[depth] += 1
     if any(quotas[(d, st, seat)] != plan["per_depth_street"]//2
            for d in cfg["positions_by_stack_bb"] for st in ROUNDS for seat in ("BB", "BTN")):
         raise ValueError("Stack, street or seat quota missed.")
@@ -127,7 +136,8 @@ def verify(work):
         metrics[street] += m.get("cpu_seconds", 0)
     coverage = {"positions": len(ids), "stack_by_street": stacks, "leading_action": labels,
                 "trees": len(trees), "cpu_seconds": metrics, "peak_working_set_mib": peaks,
-                "river_ev_checks": river_checks, "max_river_ev_error_chips": max_error, **details}
+                "river_ev_checks": river_checks, "river_ev_checks_by_stack": river_checks_by_depth,
+                "max_river_ev_error_chips": max_error, **details}
     write(work / "coverage.json", coverage)
     print(json.dumps(coverage, indent=2))
     return coverage
