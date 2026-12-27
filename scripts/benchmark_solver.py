@@ -1,150 +1,172 @@
-"""Offline ALLIN-90 benchmark. Raw results remain in ignored runs/opensolver/."""
+"""Run the offline OpenSolver development benchmark, separate from held-out data."""
 
 import argparse
-from copy import deepcopy
-import hashlib
 import json
-from pathlib import Path
+import math
+from statistics import mean
 import time
 
 from scripts.postflop_engine import ROUNDS
-from src.all_in.solvers.opensolver_client import (
-    ROOT, OpenSolverClient, checksum, executable, preflop_script, settings,
-)
+from scripts.solve_preflop import OUTPUT, checked_exe, run_preflop, signature, write
+from src.all_in.solvers.ev import loss
+from src.all_in.solvers.opensolver_client import OpenSolverClient, settings
 from src.all_in.solvers.position_adapter import postflop_script, sample_turn, state_key
-from src.all_in.solvers.solution import extract, river_call_ev, stability
+from src.all_in.solvers.solution import (
+    canonical_hand, extract, grouped, river_call_ev, vector,
+)
 
 
-OUTPUT = ROOT / "runs/opensolver"
-VARIANTS = ("base", "tight", "extra")
+class Replay:
+    """Read the UPI messages captured in the single preflop solve."""
+
+    def __init__(self, source):
+        self.messages = source["replies"]
+
+    def ask(self, command):
+        return self.messages[command]
 
 
-def write(path, data):
-    temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(data, allow_nan=False, indent=2) + "\n", encoding="utf-8")
-    temp.replace(path)
+def conditional_ranges(source, preflop):
+    """Apply the final call/check to the two player reaches at its parent node."""
+    replay = Replay(source)
+    if not preflop or preflop[-1] not in ("c", "x"):
+        raise ValueError("Expected a completed preflop betting line.")
+    node = "r:0" + "".join(":c" if a == "c" else f":b{a}" for a in preflop[:-1])
+    children = [s for s in replay.ask("show_children " + node) if s.startswith("r:")]
+    if "add_schematic_tree " + node + ":c" not in source["commands"]:
+        raise ValueError("Missing preflop exit.")
+    frequency = vector(replay.ask("show_strategy " + node)[children.index(node + ":c")])
+    acting = "OOP" if len(preflop) % 2 == 0 else "IP"
+    ranges = {role: vector(replay.ask(f"show_range {role} {node}")[0])
+              for role in ("IP", "OOP")}
+    ranges[acting] = [w * f for w, f in zip(ranges[acting], frequency, strict=True)]
+    return ranges
 
 
-def variants(street):
-    return (*VARIANTS, "subset") if street == "preflop" else VARIANTS
+def check_result(results, target, pot):
+    if (not all(math.isfinite(v) for v in results.values())
+            or not 0 <= results["Exploitable for"] <= target + 0.0005
+            or not math.isclose(results["EV OOP"] + results["EV IP"], pot, abs_tol=0.02)):
+        raise ValueError("Invalid convergence or tree EV totals.")
 
 
-def configuration(config, variant):
-    cfg = deepcopy(config)
-    if variant == "extra":
-        cfg["preflop"]["open_bb"] = "2,2.5,allin"
-    if variant in ("subset", "deeper"):
-        cfg["preflop"]["flops"] = 10
-    if variant == "deeper":
-        cfg["preflop"]["depth"] = "turn"
-    return cfg
+def turns_for(cfg, street):
+    return [sample_turn(cfg, street, case) for case in cfg["cases"][street]["decisions"]]
 
 
-def run_tree(exe, config, street, variant):
-    began = time.perf_counter()
-    cfg = configuration(config, variant)
-    turns = [sample_turn(cfg, street, d) for d in cfg["cases"][street]["decisions"]]
-    quality = cfg["quality"]
-    dead = state_key(turns[0])[3]
-    if street == "preflop":
-        commands = preflop_script(exe, cfg)
-        target = quality["preflop_bb_per_100"] * cfg["big_blind"] / 100
-    else:
-        commands = postflop_script(cfg, turns[0], extra=variant == "extra")
-        target = quality["postflop_pot_fraction"] * dead
-    if variant == "tight":
-        target *= quality["tighter_factor"]
-    timeout = cfg["depth_test_timeout_seconds"] if variant == "deeper" else cfg["timeout_seconds"]
-    last = began
+def solve_street(source, cfg, street, turns, probe=None):
+    started = time.perf_counter()
+    pot = state_key(turns[0])[3]
+    preflop = cfg["cases"][street]["previous"][0]
+    ranges = conditional_ranges(source, preflop)
+    commands = postflop_script(cfg, turns[0], ranges, probe=probe)
+    target = cfg["quality"]["postflop_pot_fraction"] * pot
+    exe = checked_exe(cfg)
 
     def progress(line):
-        nonlocal last
-        now = time.perf_counter()
-        if now - last >= 20:
-            print(f"{street} {variant} {now - began:.1f}s {line} chips", flush=True)
-            last = now
+        print(f"{street} {time.perf_counter()-started:.1f}s {line} chips", flush=True)
 
-    with OpenSolverClient(exe, timeout, progress) as client:
+    with OpenSolverClient(exe, cfg["timeout_seconds"], progress) as client:
         client.verify(cfg)
-        final = client.solve(commands, target)
-        if abs(final["EV OOP"] + final["EV IP"] - dead) > 0.02:
-            raise ValueError("Tree EVs do not reconcile with dead money.")
-        nodes = [extract(client, t, quality) for t in turns]
-    return {"street": street, "variant": variant, "target_chips": target, "results": final,
-            "metrics": dict(client.metrics, total_seconds=time.perf_counter() - began),
-            "commands": client.commands, "nodes": nodes}
+        results = client.solve(commands, target, cfg["memory_gib"] * 1024)
+        check_result(results, target, pot)
+        if client.ask("show_hand_order") != source["replies"]["show_hand_order"]:
+            raise ValueError("Solver hand order changed.")
+        nodes = [extract(client, t, cfg["quality"]) for t in turns]
+    return dict(commands=commands, target_chips=target, results=results, nodes=nodes,
+                metrics=dict(client.metrics, total_seconds=time.perf_counter() - started))
 
 
-def summarize(trees, config):
-    rows = []
-    base = trees["base"]
-    for i, rec in enumerate(base["nodes"]):
-        variants_here = [t["nodes"][i] for name, t in trees.items() if name != "base"]
-        result = stability(rec, variants_here, config["quality"]["max_frequency_change"])
-        turn = rec["turn"]
-        hand = rec["hands"][rec["hand"]]
-        moves = {a["action"]: a for a in hand["strategy"]}
-        if "fold" in moves:
-            expected = -turn["player"]["committed_this_street"]
-            if abs(moves["fold"]["ev_chips"] - expected) > 0.01:
-                raise ValueError("Wrong fold EV.")
-        if base["street"] == "river" and "call" in moves:
-            computed = river_call_ev(rec)
-            if abs(moves["call"]["ev_chips"] - computed) > 0.02:
-                raise ValueError(f"River call EV mismatch: {computed}, {moves['call']}")
-            result["independent_call_ev"] = computed
-        rows.append(dict(result, node=rec["node"], hand=rec["hand"], **hand))
-    return {"decisions": rows, "runs": {
-        name: {k: t[k] for k in ("metrics", "target_chips", "results")} for name, t in trees.items()
-    }}
+def obtain(cfg, source, street, reuse, probe=None):
+    """A probe adds a single exact size solely to measure interpolation error."""
+    turns = turns_for(cfg, street)
+    if probe is not None:
+        turns = turns[:1]
+    label = street if probe is None else f"{street}-bet-{probe}"
+    dest = OUTPUT / f"{label}.json"
+    if street == "preflop":
+        result = {k: source[k] for k in ("commands", "metrics", "results", "target_chips")}
+        result["nodes"] = [extract(Replay(source), t, cfg["quality"]) for t in turns]
+    else:
+        ranges = conditional_ranges(source, cfg["cases"][street]["previous"][0])
+        commands = postflop_script(cfg, turns[0], ranges, probe=probe)
+        target = cfg["quality"]["postflop_pot_fraction"] * state_key(turns[0])[3]
+        key = signature(commands, cfg, target)
+        if reuse and dest.exists():
+            saved = json.loads(dest.read_text(encoding="utf-8"))
+            if (saved.get("signature") == key and saved.get("source") == source["signature"]
+                    and saved.get("commands") == commands
+                    and saved.get("probe") == probe and saved.get("target_chips") == target
+                    and [n["turn"] for n in saved["nodes"]] == turns):
+                check_result(saved["results"], target, state_key(turns[0])[3])
+                return saved
+        print(f"Solving {label}", flush=True)
+        result = solve_street(source, cfg, street, turns, probe)
+        result["signature"] = key
+    result.update(street=street, probe=probe, source=source["signature"])
+    write(dest, result)
+    return result
 
 
-def run(streets, output=OUTPUT, reuse=False, depth_test=False):
+def decision(node, cfg):
+    turn = node["turn"]
+    info = node["hands"][node["hand"]]
+    if turn["game"]["big_blind"] != cfg["big_blind"]:
+        raise ValueError("Wrong EV unit.")
+    probs = grouped(info["strategy"])
+    preferred = max(probs, key=probs.get)
+    evs = {a["action"]: a["ev_chips"] for a in info["strategy"]}
+    if "fold" in evs and abs(evs["fold"] + turn["player"]["committed_this_street"]) > 0.01:
+        raise ValueError("Wrong fold EV.")
+    if turn["table"]["street"] == "river" and "call" in evs:
+        if abs(river_call_ev(node) - evs["call"]) > 0.02:
+            raise ValueError("River call EV mismatch.")
+    groups = {canonical_hand(hand, turn["table"]["community_cards"]) for hand in node["hands"]}
+    return dict(node=node["node"], hand=node["hand"], preferred=preferred, probabilities=probs,
+                candidates=len(groups), ev_chips=info["ev_chips"])
+
+
+def probe_result(base, exact, cfg):
+    node, added = base["nodes"][0], exact["nodes"][0]
+    if node["turn"] != added["turn"] or node["hands"].keys() != added["hands"].keys():
+        raise ValueError("Probe position changed.")
+    move = {"action": "bet", "amount": exact["probe"]}
+    bb, pot = cfg["big_blind"], node["turn"]["table"]["pot"]
+    errors, loss_errors = [], []
+    for hand in sorted(node["hands"]):
+        predicted = loss(node["hands"][hand]["strategy"], move, bb, pot)
+        actual = loss(added["hands"][hand]["strategy"], move, bb, pot)
+        if predicted["method"] != "linear" or actual["method"] != "direct":
+            raise ValueError("Missing interpolation bracket or exact measurement.")
+        errors.append(abs(predicted["ev_chips"] - actual["ev_chips"]) / bb)
+        loss_errors.append(abs(predicted["loss_bb"] - actual["loss_bb"]))
+    return dict(size=exact["probe"], hands=len(errors), mean_abs_ev_error_bb=mean(errors),
+                max_abs_ev_error_bb=max(errors), mean_abs_loss_error_bb=mean(loss_errors),
+                max_abs_loss_error_bb=max(loss_errors), metrics=exact["metrics"])
+
+
+def run(reuse=False):
     cfg = settings()
-    path = executable()
-    binary = checksum(path)
-    if binary != cfg["windows_solver_sha256"]:
-        raise ValueError("Unexpected solver binary. Verify the release and configuration.")
-    output.mkdir(parents=True, exist_ok=True)
-    # Invalidate saved trees when settings, helper programs or the adapter change.
-    sources = [Path(__file__), ROOT / "scripts/postflop_engine.py",
-               *sorted((ROOT / "src/all_in/solvers").glob("*.py")),
-               path.parent / "tools/preflop.py", path.parent / "tools/tree_builder.py",
-               *sorted((path.parent / "flops").glob("wsolver_*.txt"))]
-    signature = hashlib.sha256(json.dumps([cfg, [checksum(p) for p in sources]]).encode()).hexdigest()
-    report = {"signature": signature, "version": cfg["version"], "streets": {}}
-    for street in streets:
-        trees = {}
-        for variant in (("deeper",) if depth_test else variants(street)):
-            dest = output / f"{street}-{variant}.json"
-            tree = json.loads(dest.read_text(encoding="utf-8")) if reuse and dest.exists() else {}
-            if (tree.get("signature") != signature
-                    or (tree.get("street"), tree.get("variant")) != (street, variant)):
-                print(f"Solving {street} {variant}", flush=True)
-                tree = dict(run_tree(path, cfg, street, variant), signature=signature)
-                write(dest, tree)
-            trees[variant] = tree
-            print(street, variant, tree["results"], tree["metrics"], flush=True)
-        if depth_test:
-            return trees["deeper"]
-        row = summarize(trees, cfg)
-        report["streets"][street] = row
-        print([(d["hand"], d["preferred"], d["stable"], d["stable_candidates"])
-               for d in row["decisions"]], flush=True)
-    if len(report["streets"]) == len(ROUNDS):
-        if len({d["preferred"] for s in report["streets"].values() for d in s["decisions"]}) < 2:
-            raise ValueError("Need at least two distinct preferred action types.")
-        write(output / "summary.json", report)
-    return report
+    if cfg["ev"]["method"] != "linear":
+        raise ValueError("Only bracketed linear interpolation is implemented.")
+    source = run_preflop(cfg, reuse)
+    summary = {"configuration": cfg, "streets": {}}
+    for street in ROUNDS:
+        base = obtain(cfg, source, street, reuse)
+        check_result(base["results"], base["target_chips"], state_key(base["nodes"][0]["turn"])[3])
+        entry = {k: base[k] for k in ("metrics", "results", "target_chips")}
+        entry["decisions"] = [decision(n, cfg) for n in base["nodes"]]
+        entry["probes"] = [probe_result(base, obtain(cfg, source, street, reuse, size), cfg)
+                           for size in cfg["ev"]["probe_chips"].get(street, [])]
+        summary["streets"][street] = entry
+        print(street, entry["results"], "peak MiB", entry["metrics"]["peak_mib"], flush=True)
+    if len({d["preferred"] for s in summary["streets"].values() for d in s["decisions"]}) < 2:
+        raise ValueError("Expected at least two distinct preferred types.")
+    write(OUTPUT / "summary.json", summary)
+    return summary
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--street", choices=ROUNDS)
-    selection.add_argument("--depth-test", action="store_true",
-                           help="Run the more expensive preflop-to-turn stress test separately.")
-    parser.add_argument("--reuse", action="store_true", help="Reuse identical saved runs.")
-    args = parser.parse_args()
-    streets = [args.street] if args.street else [*reversed(ROUNDS)]
-    run(["preflop"] if args.depth_test else streets, reuse=args.reuse, depth_test=args.depth_test)
+    parser.add_argument("--reuse", action="store_true", help="Reuse matching completed solves.")
+    run(parser.parse_args().reuse)

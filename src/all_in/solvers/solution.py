@@ -58,9 +58,11 @@ def extract(client, turn, quality):
     hands = {}
     board = set(turn["table"]["community_cards"])
     for i, hand in enumerate(order):
-        if ({hand[:2], hand[2:]} & board or weights[i] < quality["min_hand_reach"]
-                or matchups[i] <= 0 or not math.isfinite(ev[i])):
+        if ({hand[:2], hand[2:]} & board or weights[i] <= 0
+                or matchups[i] <= 0):
             continue
+        if not math.isfinite(ev[i]):
+            raise ValueError("Nonfinite hand EV.")
         strategy = [dict(action, frequency=freqs[j][i], ev_chips=option_evs[j][i])
                     for j, action in enumerate(choices)]
         validate_strategy(strategy, quality["frequency_tolerance"])
@@ -108,29 +110,3 @@ def canonical_hand(hand, board):
         converted = [c[0] + m.get(c[1], c[1]) for c in cards]
         candidates.append("".join(sorted(converted, key=key)))
     return min(candidates)
-
-
-def stability(reference, alternatives, limit):
-    """Only compare the same exact hand and node. Ignore splits between sizes."""
-    if any(r["turn"] != reference["turn"] for r in alternatives):
-        raise ValueError("Comparison requires identical position inputs.")
-    board = reference["turn"]["table"]["community_cards"]
-    candidates, accepted = set(), set()
-    sample = None
-    for hand, item in reference["hands"].items():
-        key = canonical_hand(hand, board)
-        candidates.add(key)
-        if any(hand not in r["hands"] for r in alternatives):
-            continue
-        base = grouped(item["strategy"])
-        others = [grouped(r["hands"][hand]["strategy"]) for r in alternatives]
-        deltas = [max(abs(base[k] - alt[k]) for k in base) for alt in others]
-        preferred = max(base, key=base.get)
-        ok = max(deltas) <= limit and all(max(alt, key=alt.get) == preferred for alt in others)
-        if ok:
-            accepted.add(key)
-        if hand == reference["hand"]:
-            sample = {"preferred": preferred, "changes": deltas, "stable": ok}
-    if sample is None:
-        raise ValueError("Sample hand missing from comparison.")
-    return dict(sample, candidates=len(candidates), stable_candidates=len(accepted))

@@ -22,6 +22,10 @@ for raw in sys.stdin:
         print('is_ready ok!')
     elif cmd == 'show_version':
         print('OpenSolver 0.1.0')
+    elif cmd == 'estimate_schematic_tree':
+        print('estimated tree size (v4_small): 12 MB')
+    elif cmd == 'estimate_tree':
+        print('estimated tree size: 22 MB')
     elif cmd == 'calc_results':
         print('EV OOP: 50\\nEV IP: 50\\nExploitable for: 0.4')
     elif cmd == 'bad':
@@ -57,7 +61,7 @@ class ClientTests(unittest.TestCase):
     def test_convergence_rejection(self):
         with self.assertRaisesRegex(SolverError, "Unconverged"):
             with OpenSolverClient("fake") as client:
-                client.solve([], 0.1)
+                client.solve(["build_tree"], 0.1)
 
     def test_crash_error_and_timeout(self):
         for cmd, error in [("bad", SolverError), ("crash", SolverError), ("stall", TimeoutError)]:
@@ -65,6 +69,13 @@ class ClientTests(unittest.TestCase):
                 with OpenSolverClient("fake", 0.5 if cmd == "stall" else 10) as client:
                     client.ask(cmd)
             self.assertIsNotNone(client.proc.poll())
+
+    def test_memory_check_runs_before_allocation(self):
+        for build in ("build_tree", "add_all_flops"):
+            with OpenSolverClient("fake") as client:
+                with self.assertRaisesRegex(SolverError, "exceeds"):
+                    client.solve([build], 0.5, 10)
+                self.assertNotIn(build, client.commands)
 
     def test_memory_estimate_failure_aborts_preflop(self):
         from pathlib import Path

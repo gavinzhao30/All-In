@@ -147,9 +147,32 @@ class OpenSolverClient:
             raise SolverError("Wrong OpenSolver version")
         self.ask(f"set_threads {config['threads']}")
 
-    def solve(self, commands, target):
-        for cmd in commands:
+    def estimate(self, commands):
+        """Estimate the full tree before the final allocation."""
+        if commands[-1] not in ("build_tree", "add_all_flops"):
+            raise SolverError("Missing build command.")
+        for cmd in commands[:-1]:
             self.ask(cmd)
+        if commands[-1] == "add_all_flops":
+            reply = self.ask("estimate_tree")
+            prefix = "estimated tree size:"
+        else:
+            reply = self.ask("estimate_schematic_tree")
+            prefix = "estimated tree size (v4_small):"
+        rows = [int(s.split()[-2]) for s in reply if s.startswith(prefix)]
+        if len(rows) != 1 or rows[0] < 0:
+            raise SolverError(f"Unexpected memory estimate: {reply}")
+        self.metrics["estimate_mib"] = rows[0]
+        return rows[0]
+
+    def prepare(self, commands, limit_mib):
+        required = self.estimate(commands)
+        if required > limit_mib:
+            raise SolverError(f"Tree estimate {required} MiB exceeds {limit_mib} MiB budget.")
+        self.ask(commands[-1])
+
+    def solve(self, commands, target, limit_mib=8192):
+        self.prepare(commands, limit_mib)
         self.ask(f"set_accuracy {target:.9g}")
         self.ask("set_info_freq auto")
         self.ask(f"go {max(1, int(self.timeout * 0.9))} seconds")
@@ -167,15 +190,34 @@ class OpenSolverClient:
 
 
 def preflop_script(path, config):
-    """Use the matching upstream tree generator with an explicit memory budget."""
-    pf = config["preflop"]
+    """Get legal preflop lines/weighted boards, then add our chip-legal lookahead."""
+    from .tree import lines
+
+    pf, bb = config["preflop"], config["big_blind"]
     args = [sys.executable, str(path.parent / "tools/preflop.py"), "script",
-            "--solver", str(path), "--stack", str(config["stack"] / config["big_blind"]),
-            "--chips-per-bb", str(config["big_blind"]), "--flops", str(pf["flops"]),
-            "--depth", pf["depth"], "--open", pf["open_bb"], "--3bet", pf["three_bet"],
+            "--solver", str(path), "--stack", str(config["stack"] / bb),
+            "--chips-per-bb", str(bb), "--flops", str(pf["flops"]),
+            "--depth", "none", "--allin-threshold", "100", "--iso", pf["iso_bb"],
+            "--open", pf["open_bb"], "--3bet", pf["three_bet"],
             "--4bet", pf["four_bet"], "--5bet", pf["five_bet"],
-            "--memory", str(config["preflop_memory_gib"])]
-    run = subprocess.run(args, capture_output=True, text=True, timeout=60)
+            "--memory", str(config["memory_gib"])]
+    run = subprocess.run(args, capture_output=True, text=True, timeout=90)
     if run.returncode or not run.stdout.rstrip().endswith("add_all_flops"):
         raise SolverError(f"Preflop setup failed: {run.stderr[-600:]}")
-    return run.stdout.splitlines()
+    if checksum(path.parent / "flops" / f"wsolver_{pf['flops']}.txt") != config["subset_sha256"]:
+        raise SolverError("Unexpected weighted flop file.")
+    # Upstream percentages can produce sub-minimum bets in limped pots.
+    # Inject legal lines before the engine materializes each schematic tree.
+    out = []
+    for cmd in run.stdout.splitlines():
+        if cmd.startswith("set_pot "):
+            _, oop, ip, _ = cmd.split()
+        if cmd.startswith("add_schematic_tree "):
+            if oop != ip:
+                raise SolverError("Unequal investments at preflop exit.")
+            paid = int(oop)
+            out.extend(lines(config, 2 * paid, config["stack"], "flop", pf["depth"], paid))
+        out.append(cmd)
+    if sum(c.startswith("add_to_subset ") for c in out) != pf["flops"]:
+        raise SolverError("Unexpected flop count.")
+    return out

@@ -87,42 +87,24 @@ def actions(turn, children):
     return result
 
 
-def postflop_script(config, root, *, extra=False):
-    """UPI add_line uses cumulative investments since this subgame's root."""
+def postflop_script(config, root, ranges, *, probe=None):
+    """Start a new street with solver-derived, preflop-conditional reach vectors."""
+    from .tree import lines
+
     street = root["table"]["street"]
     _, oop, ip, pot, stack = state_key(root)
     if oop or ip or node_id(root) != "r:0" or street == "preflop":
         raise ValueError("Expected a fresh postflop street.")
-    ranges = config["postflop_ranges"]
-    commands = [f"set_range {seat} {ranges[seat]}" for seat in ("OOP", "IP")]
+    commands = []
+    for role in ("OOP", "IP"):
+        values = ranges[role]
+        if (len(values) != 1326 or not all(0 <= x <= 1 for x in values) or not any(values)):
+            raise ValueError(f"Invalid {role} range.")
+        commands.append(f"set_range {role} " + " ".join(f"{w:.10g}" for w in values))
     commands.extend(["set_board " + "".join(root["table"]["community_cards"]),
                      f"set_pot 0 0 {pot}", f"set_eff_stack {stack}", "small_strats on"])
-    sizes = list(config["root_bet_percent"][street])
-    if extra:
-        sizes.append(config["extra_bet_percent"])
-    last = 3 - ROUNDS.index(street)
-
-    def add(line):
-        commands.append("add_line " + " ".join(map(str, line)))
-
-    def branch(line, invested, depth):
-        # Include check-through and either player's bet. Root wagers also allow a jam.
-        if depth < last:
-            branch(line + [invested, invested], invested, depth + 1)
-        current = pot + 2 * invested
-        fractions = sizes if depth == 0 else [config["later_bet_percent"]]
-        totals = {min(stack, invested + max(config["big_blind"], round(current * f / 100)))
-                  for f in fractions}
-        if depth == 0:
-            totals.add(stack)
-        for prefix in (line, line + [invested]):
-            for target in sorted(totals):
-                if depth == 0 and target < stack:
-                    add(prefix + [target, stack])
-                if depth == last or target == stack:
-                    add(prefix + [target])
-                else:
-                    branch(prefix + [target, target], target, depth + 1)
-
-    branch([], 0, 0)
+    # Fold forced checkdowns into their expected showdown values.
+    if config["postflop"]["depth"][street] != "river":
+        commands.append("set_collapse_checkdowns on")
+    commands.extend(lines(config, pot, stack, street, config["postflop"]["depth"][street], probe=probe))
     return commands + ["build_tree"]

@@ -3,53 +3,105 @@
   "revision": "e3aa3756006121bf833de440236d211dd69a8851",
   "version": "OpenSolver 0.1.0",
   "windows_solver_sha256": "eb4b3e30a75ac34629f67f0c437523c5041b2ba5da14d2c525ab57e3d9504fcf",
-  "threads": 8,
-  "timeout_seconds": 180,
-  "depth_test_timeout_seconds": 540,
-  "preflop_memory_gib": 4,
+  "subset_sha256": "5330674b0c8bd5b2c1bfbe7329b0f4b860517694cfcfd8bb1ac11621b69bc691",
+  "benchmark_positions": 5000,
+  "threads": 12,
+  "timeout_seconds": 10800,
+  "memory_gib": 8,
   "big_blind": 100,
   "stack": 10000,
   "rake": 0,
   "ante": 0,
   "quality": {
-    "preflop_bb_per_100": 0.5,
-    "postflop_pot_fraction": 0.005,
-    "tighter_factor": 0.4,
-    "frequency_tolerance": 0.0001,
-    "max_frequency_change": 0.05,
-    "min_hand_reach": 0.01
+    "preflop_bb_per_100": 0.2,
+    "postflop_pot_fraction": 0.002,
+    "frequency_tolerance": 0.0001
   },
   "preflop": {
-    "flops": 25,
+    "flops": 100,
     "depth": "flop",
-    "open_bb": "2.5,allin",
-    "three_bet": "4x",
-    "four_bet": "2.3x",
-    "five_bet": "allin"
+    "open_bb": "2,2.5,3,allin",
+    "iso_bb": "3,4,5,allin",
+    "three_bet": "3x,4x,5x,allin",
+    "four_bet": "2.2x,2.5x,3x,allin",
+    "five_bet": "2x,allin"
   },
-  "postflop_ranges": {
-    "OOP": "22+,A2s+,K5s+,Q7s+,J8s+,T8s+,98s,87s,76s,65s,54s,ATo+,KJo+,QJo",
-    "IP": "22+,A2s+,K2s+,Q5s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A8o+,KTo+,QTo+,JTo"
+  "postflop": {
+    "depth": {
+      "flop": "turn",
+      "turn": "river",
+      "river": "river"
+    },
+    "bets_percent": [25, 33, 50, 66, 75, 100, 125, 150, 200],
+    "raise_multiples": [2.5, 3, 4],
+    "include_all_in": true,
+    "max_non_all_in_raises": 1
   },
-  "root_bet_percent": {"flop": [33, 66, 100], "turn": [50, 100], "river": [50, 100, 150]},
-  "extra_bet_percent": 75,
-  "later_bet_percent": 66,
+  "ev": {
+    "method": "linear",
+    "probe_chips": {
+      "flop": [300],
+      "turn": [300],
+      "river": [145, 300, 575]
+    }
+  },
   "cases": {
     "preflop": {
-      "board": [], "previous": [],
-      "decisions": [["As Ah", []], ["7c 2d", [250]], ["Ks Kh", [250, 1000]]]
+      "board": [],
+      "previous": [],
+      "decisions": [
+        ["As Ah", []],
+        ["7c 2d", [250]],
+        ["Ks Kh", [250, 1000]]
+      ]
     },
     "flop": {
-      "board": ["Qs", "8d", "7s"], "previous": [[250, "c"]],
-      "decisions": [["8c 8h", []], ["As Ks", ["x"]], ["Th 9h", [330]]]
+      "board": ["Qs", "8d", "7s"],
+      "previous": [
+        [250, "c"]
+      ],
+      "decisions": [
+        ["7c 7d", []],
+        ["As Ks", ["x"]],
+        ["Th 9h", [250]]
+      ]
     },
     "turn": {
-      "board": ["Kh", "9s", "4s", "6d"], "previous": [[250, "c"], ["x", 250, "c"]],
-      "decisions": [["6s 6c", []], ["As 5s", ["x"]], ["Kd Qd", [500]]]
+      "board": ["Kh", "9s", "4s", "6d"],
+      "previous": [
+        [250, "c"],
+        ["x", "x"]
+      ],
+      "decisions": [
+        ["6s 6c", []],
+        ["As 5s", ["x"]],
+        ["Kd Qd", [250]]
+      ]
     },
     "river": {
-      "board": ["As", "Jd", "8c", "6s", "3h"], "previous": [[250, "c"], ["x", 250, "c"], ["x", 500, "c"]],
-      "decisions": [["Js Jh", []], ["Ac Qc", [1000]], ["Ah Ad", [9000]]]
+      "board": ["As", "Jd", "8c", "6s", "3h"],
+      "previous": [
+        [250, "c"],
+        ["x", "x"],
+        ["x", "x"]
+      ],
+      "decisions": [
+        ["3c 3d", []],
+        ["Ac Qc", [250]],
+        ["Ah Ad", [9750]]
+      ]
     }
+  },
+  "future_streets": {
+    "bets_percent": [50, 100],
+    "raise_multiples": [],
+    "include_all_in": true
+  },
+  "positions_by_stack_bb": {
+    "25": 1000,
+    "50": 1000,
+    "100": 1000,
+    "200": 1000,
+    "12.5": 1000
   }
 }
