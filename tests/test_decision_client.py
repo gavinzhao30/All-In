@@ -198,7 +198,7 @@ class DecisionTests(unittest.TestCase):
     @patch("http.client.HTTPSConnection", side_effect=AssertionError("live mode"))
     def test_all_100_without_network_and_no_duplicate_run(self, connection):
         self.assertEqual(run(log_dir=self.root), {"valid": 100})
-        path = self.root / "offline-v1.jsonl"
+        path = self.root / "offline-sol-v1.jsonl"
         original = path.read_bytes()
         self.assertEqual(run(log_dir=self.root), {"valid": 100})
         self.assertEqual(path.read_bytes(), original)

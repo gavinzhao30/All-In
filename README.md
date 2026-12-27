@@ -4,7 +4,7 @@ All In is a project to train a language model to play **heads-up no-limit Texas 
 
 The main research question is whether training a model on poker decisions and then letting it play simulated matches improves its results against unfamiliar opponents. A second question is how much the model gains from remembering earlier hands.
 
-**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [run all 100 technical positions offline](#try-the-decision-client-offline). In the [OpenAI technical evaluation](reports/openai_technical_v1.md), **100/100** first replies passed every applicable check. The full simulator, trained player and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
+**Available today.** You can [inspect a turn input](docs/turn-input.md), [follow a match across three hands](docs/match-history.md#follow-a-match), [check a model response](docs/action-response.md#check-a-response-locally) and [run all 100 technical positions offline](#try-the-decision-client-offline). The [GPT-6.2 Sol strategic evaluation](reports/openai_strategic_v1.md) covers **5,000 decisions** against OpenSolver. In the earlier [OpenAI technical evaluation](reports/openai_technical_v1.md), **100/100** first replies passed every applicable check. The full simulator, trained player and play-money app are planned. The [Linear project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) tracks progress.
 
 [Quick start](#quick-start) · [Decision client](docs/openai-client.md) · [Gameplay](#how-a-match-will-work) · [Technical suite v1](docs/postflop-benchmark.md) · [Curriculum](#what-the-model-will-learn) · [Training data](#training-data-and-pilot) · [Training stages](#how-the-model-will-learn) · [Evaluation](#how-we-will-measure-progress) · [Repository layout](#repository-layout) · [Roadmap](#roadmap)
 
@@ -63,7 +63,7 @@ From the repository root, use the virtual environment created above. On Windows,
 
 On macOS or Linux, use `.venv/bin/python` in both commands. The [offline runner](scripts/run_offline_decisions.py) loads all 100 verified inputs, sends them to a local stand-in and checks the replies. **No API key or paid requests are involved.** The stand-in checks when possible and otherwise calls. A successful run verifies the software path. It gives no information about the strength of a real model.
 
-The first run writes `runs/offline-v1.jsonl`. Repeat the command to reuse all 100 records with zero new requests. See the [client guide](docs/openai-client.md) for a custom raise example, spending limits and recovery after interruptions.
+The first run writes `runs/offline-sol-v1.jsonl`. Repeat the command to reuse all 100 records with zero new requests. See the [client guide](docs/openai-client.md) for a custom raise example, spending limits and recovery after interruptions.
 
 ## How a match will work
 
@@ -252,7 +252,7 @@ OpenAI and Qwen share the technical, strategic and competitive benchmarks. Qwen 
 
 ### OpenAI baseline
 
-[Milestone 3](https://linear.app/gavin-zhao/project/all-in-0788263481e4/overview#milestone-ec4d6936-2354-4843-b1bd-b5484501b780) uses the same [decision client](docs/openai-client.md) for three separate results. A run always records its model, instructions and settings. Use the same cases and match schedule for the corresponding Qwen comparisons.
+[Milestone 3](https://linear.app/gavin-zhao/project/all-in-0788263481e4/overview#milestone-ec4d6936-2354-4843-b1bd-b5484501b780) uses the same [decision client](docs/openai-client.md) for three separate results. The [current baseline](configs/openai_baseline.json) is **GPT-6.2 Sol** (`gpt-6.2-sol`) with **medium reasoning** for strategy and competitive play. The technical report preserves the original model and settings. Use the same cases and match schedule for the corresponding Qwen comparisons.
 
 | Evaluation | Inputs | Report |
 | --- | --- | --- |
@@ -262,15 +262,28 @@ OpenAI and Qwen share the technical, strategic and competitive benchmarks. Qwen 
 
 #### OpenSolver validation
 
-[ALLIN-90](https://linear.app/gavin-zhao/issue/ALLIN-90) validates a single offline reference strategy for each development position. The [setup guide](docs/solver-integration.md) explains how to reproduce the runs. The [feasibility report](reports/opensolver_feasibility_v2.md) covers convergence, memory, independent payoff checks and interpolation errors. The model evaluation is still pending.
+[ALLIN-90](https://linear.app/gavin-zhao/issue/ALLIN-90) validates a single offline reference strategy for each development position. The [setup guide](docs/solver-integration.md) explains how to reproduce the runs. The [feasibility report](reports/opensolver_feasibility_v2.md) covers convergence, memory, independent payoff checks and interpolation errors.
 
 The [configuration](configs/opensolver.json) uses 100 weighted flops for preflop play. Betting continues for at most one more street after the decision street. A flop decision accounts for turn bets and a checked river. A decision starting on the turn includes river betting. Current-street sizes are expanded. Future bets are half pot, pot or all-in, with all-in raises. The LLM can choose any legal whole-chip size. Its inputs exclude solver data and private ranges.
 
 [ALLIN-91](https://linear.app/gavin-zhao/issue/ALLIN-91) froze **5,000 held-out decisions**, with 1,000 at each starting effective stack of 12.5, 25, 50, 100 and 200 BB. The [benchmark report](reports/strategic_benchmark_v1.md) covers the sample, solver actions and independent river EV checks.
 
-[ALLIN-92](https://linear.app/gavin-zhao/issue/ALLIN-92) added an [offline scorer](docs/strategic-scoring.md) for saved OpenAI and Qwen replies. It measures preferred action accuracy, solver support at a 5% threshold and size-sensitive EV loss. The [validation report](reports/strategic_scoring_validation_v1.md) covers three synthetic strategies, interpolation errors and the effect of rare, high-loss decisions on the mean. [ALLIN-93](https://linear.app/gavin-zhao/issue/ALLIN-93) will run the OpenAI strategic evaluation.
+[ALLIN-92](https://linear.app/gavin-zhao/issue/ALLIN-92) added an [offline scorer](docs/strategic-scoring.md) for saved OpenAI and Qwen replies. It measures preferred action accuracy, solver support at a 5% threshold and size-sensitive EV loss. The [validation report](reports/strategic_scoring_validation_v1.md) covers three synthetic strategies, interpolation errors and the effect of rare, high-loss decisions on the mean.
 
 The [strategic benchmark guide](benchmarks/strategic/v1/README.md) documents local generation, checkpoint reuse and verification. Held-out turns and solver references are stored privately.
+
+#### OpenAI strategic baseline
+
+[ALLIN-93](https://linear.app/gavin-zhao/issue/ALLIN-93) evaluated **GPT-6.2 Sol with medium reasoning**. All 5,000 first replies were legal. The 100-position checkpoint counts once in the total metered cost of **$8.412450**.
+
+| Measure | Result |
+| --- | --- |
+| Preferred action accuracy | 3,804 / 5,000 · **76.08%** |
+| Solver-supported action rate | 4,323 / 5,000 · **86.46%** |
+| Mean EV loss | **1.369 BB** per covered decision · **2.293%** of pot |
+| EV coverage | 4,890 / 5,000 · **97.80%** including 462 interpolations |
+
+The median loss was zero. The largest 131 losses accounted for 79.46% of measured BB loss. These isolated decisions cannot establish win rate. See the [report](reports/openai_strategic_v1.md), [aggregate JSON](reports/openai_strategic_v1.json), [run settings](configs/openai_strategic_v1.json) and [offline replay instructions](reports/openai_strategic_v1.md#reproduce-the-results).
 
 #### OpenAI technical baseline
 
@@ -280,11 +293,11 @@ The [technical evaluation suite](benchmarks/v1/benchmark-manifest.json) contains
 
 Send only the turn JSON to the model. Keep all cases, histories and close variants out of training. Apply the [same technical checks](docs/postflop-benchmark.md#using-a-position) to OpenAI and each Qwen version. Count one result per position. Retry connection failures with the same input and exclude them from results. Score the first model reply even if a later retry fixes a formatting or legality error. Report errors by street, latency, tokens and cost.
 
-**Completed.** GPT-5.4 mini passed **100/100** positions on the first model reply. The [combined report](reports/openai_technical_v1.md) includes the ten pilot decisions from [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11) and 90 new decisions from [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12). Together they used **$0.18442290** in metered tokens. Mean response time was **3.68 seconds**.
+**Historical run.** GPT-5.4 mini passed **100/100** positions on the first model reply. The [combined report](reports/openai_technical_v1.md) includes the ten pilot decisions from [ALLIN-11](https://linear.app/gavin-zhao/issue/ALLIN-11) and 90 new decisions from [ALLIN-12](https://linear.app/gavin-zhao/issue/ALLIN-12). Together they used **$0.18442290** in metered tokens. Mean response time was **3.68 seconds**.
 
 Use the [JSON results](reports/openai_technical_v1.json) to compare model versions or [rehearse the evaluation offline](docs/openai-client.md#full-technical-evaluation).
 
-**Next.** [ALLIN-88](https://linear.app/gavin-zhao/issue/ALLIN-88) will account for technical spending once and allocate the remaining credits to the [strategy set](https://linear.app/gavin-zhao/issue/ALLIN-93) and [paired matches](https://linear.app/gavin-zhao/issue/ALLIN-99). [ALLIN-100](https://linear.app/gavin-zhao/issue/ALLIN-100) will bring the three results together.
+**Next.** [ALLIN-94](https://linear.app/gavin-zhao/issue/ALLIN-94) measures GPT-6.2 Sol in paired matches against two fixed opponents. [ALLIN-100](https://linear.app/gavin-zhao/issue/ALLIN-100) will bring the three results together with each run’s own model and costs.
 
 ### Full matches
 

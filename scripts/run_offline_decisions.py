@@ -8,7 +8,7 @@ from scripts.validate_benchmark import DEFAULT_OUTPUT, FROZEN_V1, read, validate
 from src.all_in.clients import DecisionClient, MockClient, Settings
 
 
-def run(run_id="offline-v1", **paths):
+def run(run_id="offline-sol-v1", **paths):
     entries = validate_complete()
     fake = MockClient()
     # Exercise the reservation check with a fictional limit. Mock usage is zero.
@@ -28,6 +28,6 @@ def run(run_id="offline-v1", **paths):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-id", default="offline-v1")
+    parser.add_argument("--run-id", default="offline-sol-v1")
     if run(parser.parse_args().run_id)["valid"] != 100:
         raise SystemExit(1)

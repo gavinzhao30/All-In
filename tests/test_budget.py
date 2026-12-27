@@ -28,8 +28,8 @@ class BudgetTests(unittest.TestCase):
     def test_cached_and_reasoning_tokens_are_not_charged_twice(self):
         budget = Budget(self.settings)
         cost = budget.cost(Usage(1000, 100, cached_tokens=600, reasoning_tokens=80))
-        self.assertEqual(cost, Decimal("0.000795"))
-        self.assertEqual(budget.cost(Usage(1, 0, 1)), Decimal("0.000000075"))
+        self.assertEqual(cost, Decimal("0.00186"))
+        self.assertEqual(budget.cost(Usage(1, 0, 1)), Decimal("0.0000001"))
 
     def test_bad_config_or_usage_fails_closed(self):
         for bad in ("-1", "NaN", "Infinity", "oops", 0.01):
@@ -53,20 +53,20 @@ class BudgetTests(unittest.TestCase):
 
     def test_actual_usage_debits_even_a_bad_reply_across_restart(self):
         fake = MockClient([Reply("bad", Usage(1000, 200))])
-        with self.client(fake, spending_limit_usd="0.011") as client:
+        with self.client(fake, spending_limit_usd="0.027") as client:
             r = client.decide(self.turn, decision_id="one")
             self.assertEqual(r["status"], "invalid_json")
-            self.assertEqual(Decimal(r["cost_usd"]), Decimal("0.00165"))
+            self.assertEqual(Decimal(r["cost_usd"]), Decimal("0.004"))
             self.assertEqual(client.budget.reserved, 0)
-        with self.client(fake, spending_limit_usd="0.011") as client:
+        with self.client(fake, spending_limit_usd="0.027") as client:
             r = client.decide(self.turn, decision_id="two")
             self.assertEqual(r["status"], "budget_exceeded")
-            self.assertEqual(Decimal(r["cumulative_usd"]), Decimal("0.00165"))
+            self.assertEqual(Decimal(r["cumulative_usd"]), Decimal("0.004"))
             self.assertEqual(fake.calls, 1)
 
     def test_first_failure_persists_and_retry_rechecks_budget(self):
         fake = MockClient([Reply(None, None, "rate_limited")])
-        with self.client(fake, spending_limit_usd="0.015",
+        with self.client(fake, spending_limit_usd="0.030",
                          retry_delay_seconds=0, max_retries=1) as client:
             r = client.decide(self.turn, decision_id="one")
             self.assertEqual((r["status"], r["attempt"]), ("budget_exceeded", 2))
@@ -76,12 +76,12 @@ class BudgetTests(unittest.TestCase):
 
     def test_timeout_keeps_unknown_cost_reserved_across_restart(self):
         fake = MockClient([Reply(None, None, "timeout")])
-        with self.client(fake, spending_limit_usd="0.015", max_retries=2) as client:
+        with self.client(fake, spending_limit_usd="0.030", max_retries=2) as client:
             r = client.decide(self.turn, decision_id="one")
             self.assertTrue(r["billing_uncertain"])
             self.assertIsNone(r["cost_usd"])
             self.assertEqual(client.budget.reserved, Decimal(r["maximum_usd"]))
-        with self.client(fake, spending_limit_usd="0.015", max_retries=2) as client:
+        with self.client(fake, spending_limit_usd="0.030", max_retries=2) as client:
             self.assertEqual(client.decide(self.turn, decision_id="one")["status"], "timeout")
             r = client.decide(self.turn, decision_id="two")
             self.assertEqual(r["status"], "budget_exceeded")

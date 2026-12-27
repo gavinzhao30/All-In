@@ -1,0 +1,2997 @@
+{
+  "complete": true,
+  "pending_ids": [],
+  "excluded_ids": {},
+  "overall": {
+    "selected": 5000,
+    "evaluated": 5000,
+    "legal": 5000,
+    "legal_rate": 1.0,
+    "outcomes": {
+      "preferred": 3804,
+      "unsupported": 677,
+      "supported": 519
+    },
+    "preferred": {
+      "hits": 3804,
+      "of_evaluated": 0.7608,
+      "of_legal": 0.7608
+    },
+    "supported": {
+      "hits": 4323,
+      "of_evaluated": 0.8646,
+      "of_legal": 0.8646
+    },
+    "ev_coverage": {
+      "available": 4890,
+      "unavailable": 110,
+      "of_legal": 0.978,
+      "of_evaluated": 0.978
+    },
+    "direct": {
+      "count": 4428,
+      "loss_bb": {
+        "mean": 1.4780522276082635,
+        "median": 0.0,
+        "p95": 4.31375
+      },
+      "loss_pct_pot": {
+        "mean": 2.2644849172872132,
+        "median": 0.0,
+        "p95": 11.089083153846154
+      }
+    },
+    "linear": {
+      "count": 462,
+      "loss_bb": {
+        "mean": 0.32044752849689956,
+        "median": 0.0667657101470587,
+        "p95": 1.489155868055568
+      },
+      "loss_pct_pot": {
+        "mean": 2.569942600345393,
+        "median": 0.681947605181596,
+        "p95": 10.145622375000016
+      }
+    },
+    "combined": {
+      "count": 4890,
+      "loss_bb": {
+        "mean": 1.3686834400848586,
+        "median": 0.0,
+        "p95": 3.7022808099999995
+      },
+      "loss_pct_pot": {
+        "mean": 2.293344109428906,
+        "median": 0.0,
+        "p95": 11.076367111111109
+      }
+    }
+  },
+  "by_stack_bb": {
+    "12.5": {
+      "selected": 1000,
+      "evaluated": 1000,
+      "legal": 1000,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 773,
+        "unsupported": 120,
+        "supported": 107
+      },
+      "preferred": {
+        "hits": 773,
+        "of_evaluated": 0.773,
+        "of_legal": 0.773
+      },
+      "supported": {
+        "hits": 880,
+        "of_evaluated": 0.88,
+        "of_legal": 0.88
+      },
+      "ev_coverage": {
+        "available": 992,
+        "unavailable": 8,
+        "of_legal": 0.992,
+        "of_evaluated": 0.992
+      },
+      "direct": {
+        "count": 930,
+        "loss_bb": {
+          "mean": 0.2395689946488172,
+          "median": 0.0,
+          "p95": 0.6870049700000004
+        },
+        "loss_pct_pot": {
+          "mean": 1.9617325864198738,
+          "median": 0.0,
+          "p95": 8.238441499999993
+        }
+      },
+      "linear": {
+        "count": 62,
+        "loss_bb": {
+          "mean": 0.10762620144183337,
+          "median": 0.055233433352272245,
+          "p95": 0.44577282724137945
+        },
+        "loss_pct_pot": {
+          "mean": 2.6384298918060116,
+          "median": 1.1514412812500012,
+          "p95": 11.788800930996716
+        }
+      },
+      "combined": {
+        "count": 992,
+        "loss_bb": {
+          "mean": 0.23132257007338072,
+          "median": 0.0,
+          "p95": 0.617078323
+        },
+        "loss_pct_pot": {
+          "mean": 2.0040261680065075,
+          "median": 0.0,
+          "p95": 9.287370689655173
+        }
+      }
+    },
+    "25": {
+      "selected": 1000,
+      "evaluated": 1000,
+      "legal": 1000,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 770,
+        "supported": 112,
+        "unsupported": 118
+      },
+      "preferred": {
+        "hits": 770,
+        "of_evaluated": 0.77,
+        "of_legal": 0.77
+      },
+      "supported": {
+        "hits": 882,
+        "of_evaluated": 0.882,
+        "of_legal": 0.882
+      },
+      "ev_coverage": {
+        "available": 976,
+        "unavailable": 24,
+        "of_legal": 0.976,
+        "of_evaluated": 0.976
+      },
+      "direct": {
+        "count": 895,
+        "loss_bb": {
+          "mean": 0.3440459883594242,
+          "median": 0.0,
+          "p95": 1.5014160000000039
+        },
+        "loss_pct_pot": {
+          "mean": 1.8243744779739755,
+          "median": 0.0,
+          "p95": 6.783347673716013
+        }
+      },
+      "linear": {
+        "count": 81,
+        "loss_bb": {
+          "mean": 0.12178257698416144,
+          "median": 0.038605613750000316,
+          "p95": 0.44951579000000036
+        },
+        "loss_pct_pot": {
+          "mean": 2.371386311995646,
+          "median": 0.7251397129186642,
+          "p95": 10.145622375000016
+        }
+      },
+      "combined": {
+        "count": 976,
+        "loss_bb": {
+          "mean": 0.3255999470465181,
+          "median": 0.0,
+          "p95": 1.44123566
+        },
+        "loss_pct_pot": {
+          "mean": 1.8697719764942164,
+          "median": 0.0,
+          "p95": 7.176396799999985
+        }
+      }
+    },
+    "50": {
+      "selected": 1000,
+      "evaluated": 1000,
+      "legal": 1000,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 757,
+        "supported": 80,
+        "unsupported": 163
+      },
+      "preferred": {
+        "hits": 757,
+        "of_evaluated": 0.757,
+        "of_legal": 0.757
+      },
+      "supported": {
+        "hits": 837,
+        "of_evaluated": 0.837,
+        "of_legal": 0.837
+      },
+      "ev_coverage": {
+        "available": 970,
+        "unavailable": 30,
+        "of_legal": 0.97,
+        "of_evaluated": 0.97
+      },
+      "direct": {
+        "count": 908,
+        "loss_bb": {
+          "mean": 0.9999475789780484,
+          "median": 0.0,
+          "p95": 5.30641846
+        },
+        "loss_pct_pot": {
+          "mean": 2.1350569887681896,
+          "median": 0.0,
+          "p95": 11.089083153846154
+        }
+      },
+      "linear": {
+        "count": 62,
+        "loss_bb": {
+          "mean": 0.17562171913949068,
+          "median": 0.049310486805555914,
+          "p95": 0.45361496009852087
+        },
+        "loss_pct_pot": {
+          "mean": 1.9675334619316056,
+          "median": 0.48070941193894146,
+          "p95": 7.246268571428573
+        }
+      },
+      "combined": {
+        "count": 970,
+        "loss_bb": {
+          "mean": 0.9472587095863055,
+          "median": 0.0,
+          "p95": 4.764033200000004
+        },
+        "loss_pct_pot": {
+          "mean": 2.124349299423996,
+          "median": 0.0,
+          "p95": 11.089083153846154
+        }
+      }
+    },
+    "100": {
+      "selected": 1000,
+      "evaluated": 1000,
+      "legal": 1000,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 764,
+        "unsupported": 129,
+        "supported": 107
+      },
+      "preferred": {
+        "hits": 764,
+        "of_evaluated": 0.764,
+        "of_legal": 0.764
+      },
+      "supported": {
+        "hits": 871,
+        "of_evaluated": 0.871,
+        "of_legal": 0.871
+      },
+      "ev_coverage": {
+        "available": 977,
+        "unavailable": 23,
+        "of_legal": 0.977,
+        "of_evaluated": 0.977
+      },
+      "direct": {
+        "count": 858,
+        "loss_bb": {
+          "mean": 1.9525012772407924,
+          "median": 0.0,
+          "p95": 7.138704219999999
+        },
+        "loss_pct_pot": {
+          "mean": 2.3258174565101584,
+          "median": 0.0,
+          "p95": 12.856643533638138
+        }
+      },
+      "linear": {
+        "count": 119,
+        "loss_bb": {
+          "mean": 0.3582375669489736,
+          "median": 0.12659873740740635,
+          "p95": 1.267718459281441
+        },
+        "loss_pct_pot": {
+          "mean": 2.6918018842784477,
+          "median": 0.6910997493274857,
+          "p95": 9.801831711714765
+        }
+      },
+      "combined": {
+        "count": 977,
+        "loss_bb": {
+          "mean": 1.7583176728142558,
+          "median": 0.0,
+          "p95": 5.107362999999987
+        },
+        "loss_pct_pot": {
+          "mean": 2.3703948842526623,
+          "median": 0.0,
+          "p95": 12.1083
+        }
+      }
+    },
+    "200": {
+      "selected": 1000,
+      "evaluated": 1000,
+      "legal": 1000,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 740,
+        "supported": 113,
+        "unsupported": 147
+      },
+      "preferred": {
+        "hits": 740,
+        "of_evaluated": 0.74,
+        "of_legal": 0.74
+      },
+      "supported": {
+        "hits": 853,
+        "of_evaluated": 0.853,
+        "of_legal": 0.853
+      },
+      "ev_coverage": {
+        "available": 975,
+        "unavailable": 25,
+        "of_legal": 0.975,
+        "of_evaluated": 0.975
+      },
+      "direct": {
+        "count": 837,
+        "loss_bb": {
+          "mean": 4.099039954193116,
+          "median": 0.0,
+          "p95": 16.096572300000005
+        },
+        "loss_pct_pot": {
+          "mean": 3.1490198651175105,
+          "median": 0.0,
+          "p95": 16.670312514285712
+        }
+      },
+      "linear": {
+        "count": 138,
+        "loss_bb": {
+          "mean": 0.5651502020788447,
+          "median": 0.11205634979422939,
+          "p95": 3.049331333333321
+        },
+        "loss_pct_pot": {
+          "mean": 2.821282883529397,
+          "median": 0.6052337265432186,
+          "p95": 11.765977765624996
+        }
+      },
+      "combined": {
+        "count": 975,
+        "loss_bb": {
+          "mean": 3.598858635432327,
+          "median": 0.0,
+          "p95": 11.483784100000003
+        },
+        "loss_pct_pot": {
+          "mean": 3.10263247695427,
+          "median": 0.0,
+          "p95": 16.36860630857143
+        }
+      }
+    }
+  },
+  "by_street": {
+    "preflop": {
+      "selected": 1250,
+      "evaluated": 1250,
+      "legal": 1250,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "unsupported": 152,
+        "preferred": 1017,
+        "supported": 81
+      },
+      "preferred": {
+        "hits": 1017,
+        "of_evaluated": 0.8136,
+        "of_legal": 0.8136
+      },
+      "supported": {
+        "hits": 1098,
+        "of_evaluated": 0.8784,
+        "of_legal": 0.8784
+      },
+      "ev_coverage": {
+        "available": 1247,
+        "unavailable": 3,
+        "of_legal": 0.9976,
+        "of_evaluated": 0.9976
+      },
+      "direct": {
+        "count": 1218,
+        "loss_bb": {
+          "mean": 0.5504741390793103,
+          "median": 0.0,
+          "p95": 3.0766406000000006
+        },
+        "loss_pct_pot": {
+          "mean": 0.8838805689701679,
+          "median": 0.0,
+          "p95": 5.474538133333331
+        }
+      },
+      "linear": {
+        "count": 29,
+        "loss_bb": {
+          "mean": 0.08989596379757633,
+          "median": 0.010737713333332977,
+          "p95": 0.23746419999999943
+        },
+        "loss_pct_pot": {
+          "mean": 0.7576004321776134,
+          "median": 0.3438058285714273,
+          "p95": 2.1312791666666726
+        }
+      },
+      "combined": {
+        "count": 1247,
+        "loss_bb": {
+          "mean": 0.5397630187239212,
+          "median": 0.0,
+          "p95": 3.01212097
+        },
+        "loss_pct_pot": {
+          "mean": 0.8809438216028992,
+          "median": 0.0,
+          "p95": 5.365524100000002
+        }
+      },
+      "accounting": {
+        "replies": 1250,
+        "tokens": {
+          "input_tokens": 606541,
+          "output_tokens": 44185,
+          "cached_tokens": 0,
+          "reasoning_tokens": 31112
+        },
+        "cost_usd": "1.654932",
+        "latency_ms": {
+          "mean": 1549.5724544,
+          "median": 1194.6245,
+          "p95": 3387.942
+        }
+      }
+    },
+    "flop": {
+      "selected": 1250,
+      "evaluated": 1250,
+      "legal": 1250,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 958,
+        "supported": 137,
+        "unsupported": 155
+      },
+      "preferred": {
+        "hits": 958,
+        "of_evaluated": 0.7664,
+        "of_legal": 0.7664
+      },
+      "supported": {
+        "hits": 1095,
+        "of_evaluated": 0.876,
+        "of_legal": 0.876
+      },
+      "ev_coverage": {
+        "available": 1202,
+        "unavailable": 48,
+        "of_legal": 0.9616,
+        "of_evaluated": 0.9616
+      },
+      "direct": {
+        "count": 1074,
+        "loss_bb": {
+          "mean": 2.073190728687728,
+          "median": 0.0,
+          "p95": 2.43341583
+        },
+        "loss_pct_pot": {
+          "mean": 2.354710734275434,
+          "median": 0.0,
+          "p95": 8.698859504761904
+        }
+      },
+      "linear": {
+        "count": 128,
+        "loss_bb": {
+          "mean": 0.3253749562687176,
+          "median": 0.06941572628787838,
+          "p95": 1.7501420625000004
+        },
+        "loss_pct_pot": {
+          "mean": 4.733786981455075,
+          "median": 0.8344783226579555,
+          "p95": 29.34522925925924
+        }
+      },
+      "combined": {
+        "count": 1202,
+        "loss_bb": {
+          "mean": 1.8870672520906953,
+          "median": 0.0,
+          "p95": 2.407587999999996
+        },
+        "loss_pct_pot": {
+          "mean": 2.6080566241581247,
+          "median": 0.0,
+          "p95": 12.132217962962963
+        }
+      },
+      "accounting": {
+        "replies": 1250,
+        "tokens": {
+          "input_tokens": 647305,
+          "output_tokens": 59357,
+          "cached_tokens": 0,
+          "reasoning_tokens": 45111
+        },
+        "cost_usd": "1.88818",
+        "latency_ms": {
+          "mean": 1763.6677264,
+          "median": 1279.144,
+          "p95": 3989.265
+        }
+      }
+    },
+    "turn": {
+      "selected": 1250,
+      "evaluated": 1250,
+      "legal": 1250,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 913,
+        "unsupported": 165,
+        "supported": 172
+      },
+      "preferred": {
+        "hits": 913,
+        "of_evaluated": 0.7304,
+        "of_legal": 0.7304
+      },
+      "supported": {
+        "hits": 1085,
+        "of_evaluated": 0.868,
+        "of_legal": 0.868
+      },
+      "ev_coverage": {
+        "available": 1224,
+        "unavailable": 26,
+        "of_legal": 0.9792,
+        "of_evaluated": 0.9792
+      },
+      "direct": {
+        "count": 1066,
+        "loss_bb": {
+          "mean": 1.5442899776696508,
+          "median": 0.0,
+          "p95": 4.585695799999999
+        },
+        "loss_pct_pot": {
+          "mean": 2.3651744378260315,
+          "median": 0.0,
+          "p95": 10.793219
+        }
+      },
+      "linear": {
+        "count": 158,
+        "loss_bb": {
+          "mean": 0.28565733201868243,
+          "median": 0.06268782134175581,
+          "p95": 1.234108203707251
+        },
+        "loss_pct_pot": {
+          "mean": 1.578910587084924,
+          "median": 0.5971700998888072,
+          "p95": 7.202067047619039
+        }
+      },
+      "combined": {
+        "count": 1224,
+        "loss_bb": {
+          "mean": 1.3818194237375814,
+          "median": 0.0,
+          "p95": 3.7232445999999983
+        },
+        "loss_pct_pot": {
+          "mean": 2.263679594348013,
+          "median": 0.0,
+          "p95": 9.801831711714765
+        }
+      },
+      "accounting": {
+        "replies": 1250,
+        "tokens": {
+          "input_tokens": 683533,
+          "output_tokens": 89749,
+          "cached_tokens": 0,
+          "reasoning_tokens": 75033
+        },
+        "cost_usd": "2.264556",
+        "latency_ms": {
+          "mean": 2114.1586352,
+          "median": 1717.1064999999999,
+          "p95": 4877.088
+        }
+      }
+    },
+    "river": {
+      "selected": 1250,
+      "evaluated": 1250,
+      "legal": 1250,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 916,
+        "supported": 129,
+        "unsupported": 205
+      },
+      "preferred": {
+        "hits": 916,
+        "of_evaluated": 0.7328,
+        "of_legal": 0.7328
+      },
+      "supported": {
+        "hits": 1045,
+        "of_evaluated": 0.836,
+        "of_legal": 0.836
+      },
+      "ev_coverage": {
+        "available": 1217,
+        "unavailable": 33,
+        "of_legal": 0.9736,
+        "of_evaluated": 0.9736
+      },
+      "direct": {
+        "count": 1070,
+        "loss_bb": {
+          "mean": 1.8705773865834794,
+          "median": 0.0,
+          "p95": 7.14026489
+        },
+        "loss_pct_pot": {
+          "mean": 3.645175141502569,
+          "median": 0.0,
+          "p95": 22.665768571428572
+        }
+      },
+      "linear": {
+        "count": 147,
+        "loss_bb": {
+          "mean": 0.3990334854019742,
+          "median": 0.10814087400000062,
+          "p95": 1.5470720529411848
+        },
+        "loss_pct_pot": {
+          "mean": 2.1085065472160083,
+          "median": 0.8396412343749944,
+          "p95": 7.337998024691387
+        }
+      },
+      "combined": {
+        "count": 1217,
+        "loss_bb": {
+          "mean": 1.6928313278540783,
+          "median": 0.0,
+          "p95": 6.006853029999999
+        },
+        "loss_pct_pot": {
+          "mean": 3.4595627476158604,
+          "median": 0.0,
+          "p95": 20.99243166666666
+        }
+      },
+      "accounting": {
+        "replies": 1250,
+        "tokens": {
+          "input_tokens": 717661,
+          "output_tokens": 116946,
+          "cached_tokens": 0,
+          "reasoning_tokens": 102125
+        },
+        "cost_usd": "2.604782",
+        "latency_ms": {
+          "mean": 2456.071944,
+          "median": 2241.717,
+          "p95": 5150.068
+        }
+      }
+    }
+  },
+  "by_reference_action": {
+    "fold": {
+      "selected": 1081,
+      "evaluated": 1081,
+      "legal": 1081,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 1041,
+        "supported": 17,
+        "unsupported": 23
+      },
+      "preferred": {
+        "hits": 1041,
+        "of_evaluated": 0.9629972247918593,
+        "of_legal": 0.9629972247918593
+      },
+      "supported": {
+        "hits": 1058,
+        "of_evaluated": 0.9787234042553191,
+        "of_legal": 0.9787234042553191
+      },
+      "ev_coverage": {
+        "available": 1081,
+        "unavailable": 0,
+        "of_legal": 1.0,
+        "of_evaluated": 1.0
+      },
+      "direct": {
+        "count": 1081,
+        "loss_bb": {
+          "mean": 1.112884872084172,
+          "median": 0.0,
+          "p95": 0.159802465
+        },
+        "loss_pct_pot": {
+          "mean": 0.8824446339458515,
+          "median": 0.0,
+          "p95": 1.2193566689655173
+        }
+      },
+      "linear": {
+        "count": 0,
+        "loss_bb": null,
+        "loss_pct_pot": null
+      },
+      "combined": {
+        "count": 1081,
+        "loss_bb": {
+          "mean": 1.112884872084172,
+          "median": 0.0,
+          "p95": 0.159802465
+        },
+        "loss_pct_pot": {
+          "mean": 0.8824446339458515,
+          "median": 0.0,
+          "p95": 1.2193566689655173
+        }
+      }
+    },
+    "check": {
+      "selected": 399,
+      "evaluated": 399,
+      "legal": 399,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "unsupported": 84,
+        "supported": 96,
+        "preferred": 219
+      },
+      "preferred": {
+        "hits": 219,
+        "of_evaluated": 0.5488721804511278,
+        "of_legal": 0.5488721804511278
+      },
+      "supported": {
+        "hits": 315,
+        "of_evaluated": 0.7894736842105263,
+        "of_legal": 0.7894736842105263
+      },
+      "ev_coverage": {
+        "available": 396,
+        "unavailable": 3,
+        "of_legal": 0.9924812030075187,
+        "of_evaluated": 0.9924812030075187
+      },
+      "direct": {
+        "count": 337,
+        "loss_bb": {
+          "mean": 0.3098388383456764,
+          "median": 0.0,
+          "p95": 1.6830659999999988
+        },
+        "loss_pct_pot": {
+          "mean": 1.0790367195790533,
+          "median": 0.0,
+          "p95": 5.227523999999988
+        }
+      },
+      "linear": {
+        "count": 59,
+        "loss_bb": {
+          "mean": 0.40666690658854615,
+          "median": 0.12659873740740635,
+          "p95": 2.1815534744680827
+        },
+        "loss_pct_pot": {
+          "mean": 2.281090404289565,
+          "median": 1.6473543104575203,
+          "p95": 6.91017975919118
+        }
+      },
+      "combined": {
+        "count": 396,
+        "loss_bb": {
+          "mean": 0.3242652424525686,
+          "median": 0.0,
+          "p95": 1.6830659999999988
+        },
+        "loss_pct_pot": {
+          "mean": 1.2581305766445086,
+          "median": 0.0,
+          "p95": 5.6024780000000005
+        }
+      }
+    },
+    "call": {
+      "selected": 1770,
+      "evaluated": 1770,
+      "legal": 1770,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 1273,
+        "supported": 207,
+        "unsupported": 290
+      },
+      "preferred": {
+        "hits": 1273,
+        "of_evaluated": 0.7192090395480226,
+        "of_legal": 0.7192090395480226
+      },
+      "supported": {
+        "hits": 1480,
+        "of_evaluated": 0.8361581920903954,
+        "of_legal": 0.8361581920903954
+      },
+      "ev_coverage": {
+        "available": 1722,
+        "unavailable": 48,
+        "of_legal": 0.9728813559322034,
+        "of_evaluated": 0.9728813559322034
+      },
+      "direct": {
+        "count": 1686,
+        "loss_bb": {
+          "mean": 2.205625084588581,
+          "median": 0.0,
+          "p95": 7.177851600000004
+        },
+        "loss_pct_pot": {
+          "mean": 2.7524730185192845,
+          "median": 0.0,
+          "p95": 14.993382650602411
+        }
+      },
+      "linear": {
+        "count": 36,
+        "loss_bb": {
+          "mean": 0.5626767350239421,
+          "median": 0.13534376899999997,
+          "p95": 3.049331333333321
+        },
+        "loss_pct_pot": {
+          "mean": 3.855781568283528,
+          "median": 1.7621342944961578,
+          "p95": 15.83863933333332
+        }
+      },
+      "combined": {
+        "count": 1722,
+        "loss_bb": {
+          "mean": 2.1712777323328742,
+          "median": 0.0,
+          "p95": 7.14026489
+        },
+        "loss_pct_pot": {
+          "mean": 2.7755387024864815,
+          "median": 0.0,
+          "p95": 14.993382650602411
+        }
+      }
+    },
+    "bet": {
+      "selected": 847,
+      "evaluated": 847,
+      "legal": 847,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 678,
+        "unsupported": 99,
+        "supported": 70
+      },
+      "preferred": {
+        "hits": 678,
+        "of_evaluated": 0.8004722550177096,
+        "of_legal": 0.8004722550177096
+      },
+      "supported": {
+        "hits": 748,
+        "of_evaluated": 0.8831168831168831,
+        "of_legal": 0.8831168831168831
+      },
+      "ev_coverage": {
+        "available": 826,
+        "unavailable": 21,
+        "of_legal": 0.9752066115702479,
+        "of_evaluated": 0.9752066115702479
+      },
+      "direct": {
+        "count": 593,
+        "loss_bb": {
+          "mean": 0.6540617163204048,
+          "median": 0.003665123000000001,
+          "p95": 3.205942299999997
+        },
+        "loss_pct_pot": {
+          "mean": 1.5286931382222844,
+          "median": 0.029209900000000743,
+          "p95": 6.365323999999995
+        }
+      },
+      "linear": {
+        "count": 233,
+        "loss_bb": {
+          "mean": 0.19261976136658052,
+          "median": 0.05730056296296197,
+          "p95": 0.8514375199999995
+        },
+        "loss_pct_pot": {
+          "mean": 0.9087031543774193,
+          "median": 0.4693705734966484,
+          "p95": 3.0856277037037065
+        }
+      },
+      "combined": {
+        "count": 826,
+        "loss_bb": {
+          "mean": 0.5238970970658756,
+          "median": 0.014887387467078543,
+          "p95": 1.7776756999999999
+        },
+        "loss_pct_pot": {
+          "mean": 1.3538049224403794,
+          "median": 0.1984885040229875,
+          "p95": 5.605419800000004
+        }
+      }
+    },
+    "raise": {
+      "selected": 903,
+      "evaluated": 903,
+      "legal": 903,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "unsupported": 181,
+        "supported": 129,
+        "preferred": 593
+      },
+      "preferred": {
+        "hits": 593,
+        "of_evaluated": 0.6566998892580288,
+        "of_legal": 0.6566998892580288
+      },
+      "supported": {
+        "hits": 722,
+        "of_evaluated": 0.7995570321151716,
+        "of_legal": 0.7995570321151716
+      },
+      "ev_coverage": {
+        "available": 865,
+        "unavailable": 38,
+        "of_legal": 0.9579180509413068,
+        "of_evaluated": 0.9579180509413068
+      },
+      "direct": {
+        "count": 731,
+        "loss_bb": {
+          "mean": 1.5469610645821614,
+          "median": 7.299999997485429e-06,
+          "p95": 9.49027771
+        },
+        "loss_pct_pot": {
+          "mean": 4.326124007886244,
+          "median": 6.166666670045136e-05,
+          "p95": 24.4651882183908
+        }
+      },
+      "linear": {
+        "count": 134,
+        "loss_bb": {
+          "mean": 0.4396764463997626,
+          "median": 0.0581710799999999,
+          "p95": 3.113128325
+        },
+        "loss_pct_pot": {
+          "mean": 5.240247582674191,
+          "median": 0.8238105814814933,
+          "p95": 31.096942857142842
+        }
+      },
+      "combined": {
+        "count": 865,
+        "loss_bb": {
+          "mean": 1.375427956100726,
+          "median": 0.008217170000000067,
+          "p95": 7.557275399999998
+        },
+        "loss_pct_pot": {
+          "mean": 4.467733902708885,
+          "median": 0.11857066666667986,
+          "p95": 25.590954887218043
+        }
+      }
+    }
+  },
+  "mode": "live",
+  "settings": {
+    "model": "gpt-6.2-sol",
+    "prompt_version": "poker_decision_v1",
+    "reasoning_effort": "medium",
+    "max_output_tokens": 2048,
+    "context_tokens": 922000,
+    "timeout_seconds": 60,
+    "max_retries": 0,
+    "retry_delay_seconds": 2,
+    "spending_limit_usd": "uncapped",
+    "input_per_million_usd": "2.00",
+    "cached_per_million_usd": "0.10",
+    "output_per_million_usd": "10.00"
+  },
+  "benchmark": {
+    "version": 1,
+    "plan": {
+      "seed": 9105000,
+      "per_depth_street": 250,
+      "positions_per_postflop_tree": 25,
+      "maximum_board_families_per_depth": 100
+    },
+    "solver": "OpenSolver 0.1.0",
+    "solver_sha256": "eb4b3e30a75ac34629f67f0c437523c5041b2ba5da14d2c525ab57e3d9504fcf",
+    "flop_subset_sha256": "5330674b0c8bd5b2c1bfbe7329b0f4b860517694cfcfd8bb1ac11621b69bc691",
+    "config_sha256": "47833ab58244eca017f09f1b25599a8f51ce790f07c9488674353dd70bb483e5",
+    "inputs_sha256": "95da25b2c99838ac587e320b71893bee14f74465bb521a58611c7c7efbb90f2d",
+    "references_sha256": "598e09259d2c941104707d610b21ad49cf0ce4d5d870ce940b8ec2b622e951fb",
+    "positions": 5000,
+    "order_sha256": "b1ab035298864fae549856bbb9aacbc9ee1bd8099de5741d8eb7b877cbafbd43",
+    "coverage_sha256": "15f7fc71ea6b3bb232f0b58c7366948e101ba6beb6c5f4cc693c4089218e33bb"
+  },
+  "plan_sha256": "4d71b715ba776702a8e4d18ed15aef7716b264148dc86a795cad06b124b37a74",
+  "prompt_sha256": "cbcb032825fadae0d908c9c8e4a926f9a72832e023133500a505d91d9f892d84",
+  "scoring_sha256": "5c38bbcbbe6af0eff885c391eae11502e727f16b48c2e987e4dcf48354d298db",
+  "compact_replay_verified": true,
+  "accounting": {
+    "replies": 5000,
+    "tokens": {
+      "input_tokens": 2655040,
+      "output_tokens": 310237,
+      "cached_tokens": 0,
+      "reasoning_tokens": 253381
+    },
+    "cost_usd": "8.41245",
+    "latency_ms": {
+      "mean": 1970.86769,
+      "median": 1362.205,
+      "p95": 4527.472
+    }
+  },
+  "pilot": {
+    "replies": 100,
+    "tokens": {
+      "input_tokens": 53298,
+      "output_tokens": 6620,
+      "cached_tokens": 0,
+      "reasoning_tokens": 5489
+    },
+    "cost_usd": "0.172796",
+    "latency_ms": {
+      "mean": 2212.95159,
+      "median": 1824.1815,
+      "p95": 4696.777
+    }
+  },
+  "remaining": {
+    "replies": 4900,
+    "tokens": {
+      "input_tokens": 2601742,
+      "output_tokens": 303617,
+      "cached_tokens": 0,
+      "reasoning_tokens": 247892
+    },
+    "cost_usd": "8.239654",
+    "latency_ms": {
+      "mean": 1965.927202244898,
+      "median": 1357.473,
+      "p95": 4504.899
+    }
+  },
+  "pilot_metrics": {
+    "selected": 100,
+    "evaluated": 100,
+    "legal": 100,
+    "legal_rate": 1.0,
+    "outcomes": {
+      "preferred": 74,
+      "unsupported": 12,
+      "supported": 14
+    },
+    "preferred": {
+      "hits": 74,
+      "of_evaluated": 0.74,
+      "of_legal": 0.74
+    },
+    "supported": {
+      "hits": 88,
+      "of_evaluated": 0.88,
+      "of_legal": 0.88
+    },
+    "ev_coverage": {
+      "available": 98,
+      "unavailable": 2,
+      "of_legal": 0.98,
+      "of_evaluated": 0.98
+    },
+    "direct": {
+      "count": 94,
+      "loss_bb": {
+        "mean": 1.6174930163134043,
+        "median": 0.0,
+        "p95": 5.415925299999999
+      },
+      "loss_pct_pot": {
+        "mean": 3.0378310033243086,
+        "median": 0.0,
+        "p95": 12.308921136363635
+      }
+    },
+    "linear": {
+      "count": 4,
+      "loss_bb": {
+        "mean": 0.06009395615017898,
+        "median": 0.055403639117020585,
+        "p95": 0.1287159583333414
+      },
+      "loss_pct_pot": {
+        "mean": 0.9910633292248362,
+        "median": 0.16517448317188474,
+        "p95": 3.6196945500000197
+      }
+    },
+    "combined": {
+      "count": 98,
+      "loss_bb": {
+        "mean": 1.5539257077353135,
+        "median": 0.0,
+        "p95": 5.415925299999999
+      },
+      "loss_pct_pot": {
+        "mean": 2.954289465605963,
+        "median": 0.0,
+        "p95": 12.308921136363635
+      }
+    }
+  },
+  "sensitivity_sha256": "e1bc7d65ba0951bfa10e6a7241100795b5666b8a4178b6058ae66225357c81bc",
+  "flagged": {
+    "selected": 94,
+    "evaluated": 94,
+    "legal": 94,
+    "legal_rate": 1.0,
+    "outcomes": {
+      "preferred": 43,
+      "supported": 44,
+      "unsupported": 7
+    },
+    "preferred": {
+      "hits": 43,
+      "of_evaluated": 0.4574468085106383,
+      "of_legal": 0.4574468085106383
+    },
+    "supported": {
+      "hits": 87,
+      "of_evaluated": 0.925531914893617,
+      "of_legal": 0.925531914893617
+    },
+    "ev_coverage": {
+      "available": 92,
+      "unavailable": 2,
+      "of_legal": 0.9787234042553191,
+      "of_evaluated": 0.9787234042553191
+    },
+    "direct": {
+      "count": 92,
+      "loss_bb": {
+        "mean": 33.56407545978261,
+        "median": 0.0,
+        "p95": 155.25252899999998
+      },
+      "loss_pct_pot": {
+        "mean": 25.396984881089825,
+        "median": 0.0,
+        "p95": 92.3076923076923
+      }
+    },
+    "linear": {
+      "count": 0,
+      "loss_bb": null,
+      "loss_pct_pot": null
+    },
+    "combined": {
+      "count": 92,
+      "loss_bb": {
+        "mean": 33.56407545978261,
+        "median": 0.0,
+        "p95": 155.25252899999998
+      },
+      "loss_pct_pot": {
+        "mean": 25.396984881089825,
+        "median": 0.0,
+        "p95": 92.3076923076923
+      }
+    }
+  },
+  "without_flagged": {
+    "selected": 4906,
+    "evaluated": 4906,
+    "legal": 4906,
+    "legal_rate": 1.0,
+    "outcomes": {
+      "preferred": 3761,
+      "unsupported": 670,
+      "supported": 475
+    },
+    "preferred": {
+      "hits": 3761,
+      "of_evaluated": 0.7666123114553608,
+      "of_legal": 0.7666123114553608
+    },
+    "supported": {
+      "hits": 4236,
+      "of_evaluated": 0.8634325315939666,
+      "of_legal": 0.8634325315939666
+    },
+    "ev_coverage": {
+      "available": 4798,
+      "unavailable": 108,
+      "of_legal": 0.977986139421117,
+      "of_evaluated": 0.977986139421117
+    },
+    "direct": {
+      "count": 4336,
+      "loss_bb": {
+        "mean": 0.7972602217595458,
+        "median": 0.0,
+        "p95": 3.1698501599999998
+      },
+      "loss_pct_pot": {
+        "mean": 1.7736661911179694,
+        "median": 0.0,
+        "p95": 8.662518253654682
+      }
+    },
+    "linear": {
+      "count": 462,
+      "loss_bb": {
+        "mean": 0.32044752849689956,
+        "median": 0.0667657101470587,
+        "p95": 1.489155868055568
+      },
+      "loss_pct_pot": {
+        "mean": 2.569942600345393,
+        "median": 0.681947605181596,
+        "p95": 10.145622375000016
+      }
+    },
+    "combined": {
+      "count": 4798,
+      "loss_bb": {
+        "mean": 0.7513478698864023,
+        "median": 0.0,
+        "p95": 3.040083000000004
+      },
+      "loss_pct_pot": {
+        "mean": 1.8503397428193178,
+        "median": 0.0,
+        "p95": 8.737396500000017
+      }
+    }
+  },
+  "invalid_reasons": {},
+  "by_choice": {
+    "bet": {
+      "selected": 857,
+      "evaluated": 857,
+      "legal": 857,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 677,
+        "unsupported": 84,
+        "supported": 96
+      },
+      "preferred": {
+        "hits": 677,
+        "of_evaluated": 0.7899649941656943,
+        "of_legal": 0.7899649941656943
+      },
+      "supported": {
+        "hits": 773,
+        "of_evaluated": 0.9019836639439907,
+        "of_legal": 0.9019836639439907
+      },
+      "ev_coverage": {
+        "available": 833,
+        "unavailable": 24,
+        "of_legal": 0.9719953325554259,
+        "of_evaluated": 0.9719953325554259
+      },
+      "direct": {
+        "count": 541,
+        "loss_bb": {
+          "mean": 0.2586187024630184,
+          "median": 0.003757477000000051,
+          "p95": 1.4141455288
+        },
+        "loss_pct_pot": {
+          "mean": 1.0185869544388773,
+          "median": 0.03605425000000011,
+          "p95": 4.463313604311111
+        }
+      },
+      "linear": {
+        "count": 292,
+        "loss_bb": {
+          "mean": 0.23586901331211466,
+          "median": 0.06600002264705893,
+          "p95": 1.100699703703708
+        },
+        "loss_pct_pot": {
+          "mean": 1.1860005781610379,
+          "median": 0.5823830392156917,
+          "p95": 4.2180749382716085
+        }
+      },
+      "combined": {
+        "count": 833,
+        "loss_bb": {
+          "mean": 0.25064402151216136,
+          "median": 0.02006840000000011,
+          "p95": 1.1644956632516732
+        },
+        "loss_pct_pot": {
+          "mean": 1.0772721622742565,
+          "median": 0.26689699845679926,
+          "p95": 4.24333488000002
+        }
+      }
+    },
+    "call": {
+      "selected": 1547,
+      "evaluated": 1547,
+      "legal": 1547,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 1274,
+        "supported": 128,
+        "unsupported": 145
+      },
+      "preferred": {
+        "hits": 1274,
+        "of_evaluated": 0.8235294117647058,
+        "of_legal": 0.8235294117647058
+      },
+      "supported": {
+        "hits": 1402,
+        "of_evaluated": 0.9062702003878474,
+        "of_legal": 0.9062702003878474
+      },
+      "ev_coverage": {
+        "available": 1547,
+        "unavailable": 0,
+        "of_legal": 1.0,
+        "of_evaluated": 1.0
+      },
+      "direct": {
+        "count": 1547,
+        "loss_bb": {
+          "mean": 2.2441543991892177,
+          "median": 0.0,
+          "p95": 3.5122955300000003
+        },
+        "loss_pct_pot": {
+          "mean": 2.5779604454394303,
+          "median": 0.0,
+          "p95": 15.989674324700644
+        }
+      },
+      "linear": {
+        "count": 0,
+        "loss_bb": null,
+        "loss_pct_pot": null
+      },
+      "combined": {
+        "count": 1547,
+        "loss_bb": {
+          "mean": 2.2441543991892177,
+          "median": 0.0,
+          "p95": 3.5122955300000003
+        },
+        "loss_pct_pot": {
+          "mean": 2.5779604454394303,
+          "median": 0.0,
+          "p95": 15.989674324700644
+        }
+      }
+    },
+    "check": {
+      "selected": 391,
+      "evaluated": 391,
+      "legal": 391,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "unsupported": 99,
+        "preferred": 220,
+        "supported": 72
+      },
+      "preferred": {
+        "hits": 220,
+        "of_evaluated": 0.5626598465473146,
+        "of_legal": 0.5626598465473146
+      },
+      "supported": {
+        "hits": 292,
+        "of_evaluated": 0.7468030690537084,
+        "of_legal": 0.7468030690537084
+      },
+      "ev_coverage": {
+        "available": 391,
+        "unavailable": 0,
+        "of_legal": 1.0,
+        "of_evaluated": 1.0
+      },
+      "direct": {
+        "count": 391,
+        "loss_bb": {
+          "mean": 0.901257674826087,
+          "median": 0.0,
+          "p95": 5.515117199999995
+        },
+        "loss_pct_pot": {
+          "mean": 1.8429769630755066,
+          "median": 0.0,
+          "p95": 9.232168000000007
+        }
+      },
+      "linear": {
+        "count": 0,
+        "loss_bb": null,
+        "loss_pct_pot": null
+      },
+      "combined": {
+        "count": 391,
+        "loss_bb": {
+          "mean": 0.901257674826087,
+          "median": 0.0,
+          "p95": 5.515117199999995
+        },
+        "loss_pct_pot": {
+          "mean": 1.8429769630755066,
+          "median": 0.0,
+          "p95": 9.232168000000007
+        }
+      }
+    },
+    "fold": {
+      "selected": 1436,
+      "evaluated": 1436,
+      "legal": 1436,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 1040,
+        "unsupported": 243,
+        "supported": 153
+      },
+      "preferred": {
+        "hits": 1040,
+        "of_evaluated": 0.724233983286908,
+        "of_legal": 0.724233983286908
+      },
+      "supported": {
+        "hits": 1193,
+        "of_evaluated": 0.8307799442896936,
+        "of_legal": 0.8307799442896936
+      },
+      "ev_coverage": {
+        "available": 1436,
+        "unavailable": 0,
+        "of_legal": 1.0,
+        "of_evaluated": 1.0
+      },
+      "direct": {
+        "count": 1436,
+        "loss_bb": {
+          "mean": 1.7232164864389052,
+          "median": 0.0,
+          "p95": 8.6345752
+        },
+        "loss_pct_pot": {
+          "mean": 3.0113722824162057,
+          "median": 0.0,
+          "p95": 15.544093945783132
+        }
+      },
+      "linear": {
+        "count": 0,
+        "loss_bb": null,
+        "loss_pct_pot": null
+      },
+      "combined": {
+        "count": 1436,
+        "loss_bb": {
+          "mean": 1.7232164864389052,
+          "median": 0.0,
+          "p95": 8.6345752
+        },
+        "loss_pct_pot": {
+          "mean": 3.0113722824162057,
+          "median": 0.0,
+          "p95": 15.544093945783132
+        }
+      }
+    },
+    "raise": {
+      "selected": 769,
+      "evaluated": 769,
+      "legal": 769,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 593,
+        "supported": 70,
+        "unsupported": 106
+      },
+      "preferred": {
+        "hits": 593,
+        "of_evaluated": 0.7711313394018205,
+        "of_legal": 0.7711313394018205
+      },
+      "supported": {
+        "hits": 663,
+        "of_evaluated": 0.8621586475942783,
+        "of_legal": 0.8621586475942783
+      },
+      "ev_coverage": {
+        "available": 683,
+        "unavailable": 86,
+        "of_legal": 0.8881664499349805,
+        "of_evaluated": 0.8881664499349805
+      },
+      "direct": {
+        "count": 513,
+        "loss_bb": {
+          "mean": 0.20714437599982416,
+          "median": 0.0,
+          "p95": 1.0702148999999919
+        },
+        "loss_pct_pot": {
+          "mean": 0.863634058848643,
+          "median": 0.0,
+          "p95": 5.180261857142857
+        }
+      },
+      "linear": {
+        "count": 170,
+        "loss_bb": {
+          "mean": 0.46572356634370654,
+          "median": 0.06762481749999949,
+          "p95": 3.049331333333321
+        },
+        "loss_pct_pot": {
+          "mean": 4.947066544332639,
+          "median": 0.9893991645781159,
+          "p95": 24.466447915343906
+        }
+      },
+      "combined": {
+        "count": 683,
+        "loss_bb": {
+          "mean": 0.2715052286476426,
+          "median": 0.003359803999999826,
+          "p95": 1.4929784999999902
+        },
+        "loss_pct_pot": {
+          "mean": 1.880008176758276,
+          "median": 0.06579973333333318,
+          "p95": 8.405106311111112
+        }
+      }
+    }
+  },
+  "by_seat": {
+    "BB": {
+      "selected": 2500,
+      "evaluated": 2500,
+      "legal": 2500,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 1891,
+        "supported": 265,
+        "unsupported": 344
+      },
+      "preferred": {
+        "hits": 1891,
+        "of_evaluated": 0.7564,
+        "of_legal": 0.7564
+      },
+      "supported": {
+        "hits": 2156,
+        "of_evaluated": 0.8624,
+        "of_legal": 0.8624
+      },
+      "ev_coverage": {
+        "available": 2449,
+        "unavailable": 51,
+        "of_legal": 0.9796,
+        "of_evaluated": 0.9796
+      },
+      "direct": {
+        "count": 2221,
+        "loss_bb": {
+          "mean": 1.6950006345663002,
+          "median": 0.0,
+          "p95": 4.60674748
+        },
+        "loss_pct_pot": {
+          "mean": 2.355013847502084,
+          "median": 0.0,
+          "p95": 10.004215250000001
+        }
+      },
+      "linear": {
+        "count": 228,
+        "loss_bb": {
+          "mean": 0.3027231032689372,
+          "median": 0.07381641712121251,
+          "p95": 1.2245053739401919
+        },
+        "loss_pct_pot": {
+          "mean": 1.7633476880552064,
+          "median": 0.8085106893256331,
+          "p95": 6.91017975919118
+        }
+      },
+      "combined": {
+        "count": 2449,
+        "loss_bb": {
+          "mean": 1.5653806765688323,
+          "median": 0.0,
+          "p95": 3.92478485
+        },
+        "loss_pct_pot": {
+          "mean": 2.2999301870880835,
+          "median": 0.0,
+          "p95": 9.093641650000002
+        }
+      }
+    },
+    "BTN": {
+      "selected": 2500,
+      "evaluated": 2500,
+      "legal": 2500,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 1913,
+        "unsupported": 333,
+        "supported": 254
+      },
+      "preferred": {
+        "hits": 1913,
+        "of_evaluated": 0.7652,
+        "of_legal": 0.7652
+      },
+      "supported": {
+        "hits": 2167,
+        "of_evaluated": 0.8668,
+        "of_legal": 0.8668
+      },
+      "ev_coverage": {
+        "available": 2441,
+        "unavailable": 59,
+        "of_legal": 0.9764,
+        "of_evaluated": 0.9764
+      },
+      "direct": {
+        "count": 2207,
+        "loss_bb": {
+          "mean": 1.259727618703053,
+          "median": 0.0,
+          "p95": 3.8560106999999992
+        },
+        "loss_pct_pot": {
+          "mean": 2.173381721090009,
+          "median": 0.0,
+          "p95": 11.59324650000002
+        }
+      },
+      "linear": {
+        "count": 234,
+        "loss_bb": {
+          "mean": 0.33771748128311924,
+          "median": 0.06406098485135117,
+          "p95": 1.7501420625000004
+        },
+        "loss_pct_pot": {
+          "mean": 3.355855591807626,
+          "median": 0.6052337265432186,
+          "p95": 14.102864355555559
+        }
+      },
+      "combined": {
+        "count": 2441,
+        "loss_bb": {
+          "mean": 1.1713415588274838,
+          "median": 0.0,
+          "p95": 3.52955963
+        },
+        "loss_pct_pot": {
+          "mean": 2.286736446918736,
+          "median": 0.0,
+          "p95": 11.812866666666677
+        }
+      }
+    }
+  },
+  "by_made": {
+    "flush": {
+      "selected": 163,
+      "evaluated": 163,
+      "legal": 163,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 122,
+        "unsupported": 26,
+        "supported": 15
+      },
+      "preferred": {
+        "hits": 122,
+        "of_evaluated": 0.7484662576687117,
+        "of_legal": 0.7484662576687117
+      },
+      "supported": {
+        "hits": 137,
+        "of_evaluated": 0.8404907975460123,
+        "of_legal": 0.8404907975460123
+      },
+      "ev_coverage": {
+        "available": 158,
+        "unavailable": 5,
+        "of_legal": 0.9693251533742331,
+        "of_evaluated": 0.9693251533742331
+      },
+      "direct": {
+        "count": 130,
+        "loss_bb": {
+          "mean": 4.396232111615385,
+          "median": 0.0,
+          "p95": 6.632374299999999
+        },
+        "loss_pct_pot": {
+          "mean": 5.049496794082692,
+          "median": 0.0,
+          "p95": 35.831303619665036
+        }
+      },
+      "linear": {
+        "count": 28,
+        "loss_bb": {
+          "mean": 0.3195439967943675,
+          "median": 0.1379852450520832,
+          "p95": 1.0306469300000003
+        },
+        "loss_pct_pot": {
+          "mean": 2.9538688834815083,
+          "median": 0.9893991645781159,
+          "p95": 12.843308285714297
+        }
+      },
+      "combined": {
+        "count": 158,
+        "loss_bb": {
+          "mean": 3.6737810532926725,
+          "median": 0.0,
+          "p95": 5.107362999999987
+        },
+        "loss_pct_pot": {
+          "mean": 4.678119696001469,
+          "median": 0.0,
+          "p95": 35.41120336086585
+        }
+      }
+    },
+    "four of a kind": {
+      "selected": 111,
+      "evaluated": 111,
+      "legal": 111,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 96,
+        "supported": 10,
+        "unsupported": 5
+      },
+      "preferred": {
+        "hits": 96,
+        "of_evaluated": 0.8648648648648649,
+        "of_legal": 0.8648648648648649
+      },
+      "supported": {
+        "hits": 106,
+        "of_evaluated": 0.954954954954955,
+        "of_legal": 0.954954954954955
+      },
+      "ev_coverage": {
+        "available": 103,
+        "unavailable": 8,
+        "of_legal": 0.9279279279279279,
+        "of_evaluated": 0.9279279279279279
+      },
+      "direct": {
+        "count": 76,
+        "loss_bb": {
+          "mean": 0.025535981973684053,
+          "median": 0.0,
+          "p95": 0.18683600000000297
+        },
+        "loss_pct_pot": {
+          "mean": 0.09756870209014196,
+          "median": 0.0,
+          "p95": 0.9154133333333296
+        }
+      },
+      "linear": {
+        "count": 27,
+        "loss_bb": {
+          "mean": 0.450061189017312,
+          "median": 0.20769039999999223,
+          "p95": 1.2245053739401919
+        },
+        "loss_pct_pot": {
+          "mean": 1.4950683041666482,
+          "median": 0.7797364000000016,
+          "p95": 4.73649373433583
+        }
+      },
+      "combined": {
+        "count": 103,
+        "loss_bb": {
+          "mean": 0.1368192886744409,
+          "median": 0.0,
+          "p95": 0.7711969754491019
+        },
+        "loss_pct_pot": {
+          "mean": 0.4639035492364106,
+          "median": 0.0,
+          "p95": 1.9003038222222028
+        }
+      }
+    },
+    "full house": {
+      "selected": 212,
+      "evaluated": 212,
+      "legal": 212,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 183,
+        "supported": 8,
+        "unsupported": 21
+      },
+      "preferred": {
+        "hits": 183,
+        "of_evaluated": 0.8632075471698113,
+        "of_legal": 0.8632075471698113
+      },
+      "supported": {
+        "hits": 191,
+        "of_evaluated": 0.9009433962264151,
+        "of_legal": 0.9009433962264151
+      },
+      "ev_coverage": {
+        "available": 197,
+        "unavailable": 15,
+        "of_legal": 0.9292452830188679,
+        "of_evaluated": 0.9292452830188679
+      },
+      "direct": {
+        "count": 155,
+        "loss_bb": {
+          "mean": 0.4919292354838707,
+          "median": 0.0,
+          "p95": 4.213867200000005
+        },
+        "loss_pct_pot": {
+          "mean": 1.408435970681778,
+          "median": 0.0,
+          "p95": 9.785741999999981
+        }
+      },
+      "linear": {
+        "count": 42,
+        "loss_bb": {
+          "mean": 0.7967576395659489,
+          "median": 0.1314653604166688,
+          "p95": 3.3707036283950673
+        },
+        "loss_pct_pot": {
+          "mean": 2.4798360478781882,
+          "median": 0.8655015122548927,
+          "p95": 11.325128960000002
+        }
+      },
+      "combined": {
+        "count": 197,
+        "loss_bb": {
+          "mean": 0.5569180322932478,
+          "median": 0.0,
+          "p95": 4.213867200000005
+        },
+        "loss_pct_pot": {
+          "mean": 1.6368562917084237,
+          "median": 0.0,
+          "p95": 11.325128960000002
+        }
+      }
+    },
+    "high card": {
+      "selected": 646,
+      "evaluated": 646,
+      "legal": 646,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 489,
+        "supported": 71,
+        "unsupported": 86
+      },
+      "preferred": {
+        "hits": 489,
+        "of_evaluated": 0.7569659442724458,
+        "of_legal": 0.7569659442724458
+      },
+      "supported": {
+        "hits": 560,
+        "of_evaluated": 0.8668730650154799,
+        "of_legal": 0.8668730650154799
+      },
+      "ev_coverage": {
+        "available": 645,
+        "unavailable": 1,
+        "of_legal": 0.9984520123839009,
+        "of_evaluated": 0.9984520123839009
+      },
+      "direct": {
+        "count": 619,
+        "loss_bb": {
+          "mean": 0.7799332590335939,
+          "median": 0.0,
+          "p95": 2.94295349
+        },
+        "loss_pct_pot": {
+          "mean": 1.5481402862224785,
+          "median": 0.0,
+          "p95": 7.572506224747475
+        }
+      },
+      "linear": {
+        "count": 26,
+        "loss_bb": {
+          "mean": 0.15484903901600153,
+          "median": 0.03113975287581697,
+          "p95": 0.749448348611113
+        },
+        "loss_pct_pot": {
+          "mean": 0.6553476575834,
+          "median": 0.3982158648786749,
+          "p95": 1.833957076978941
+        }
+      },
+      "combined": {
+        "count": 645,
+        "loss_bb": {
+          "mean": 0.7547360656685436,
+          "median": 0.0,
+          "p95": 2.76036278
+        },
+        "loss_pct_pot": {
+          "mean": 1.5121517461533063,
+          "median": 0.0,
+          "p95": 6.688530659090909
+        }
+      }
+    },
+    "high cards": {
+      "selected": 455,
+      "evaluated": 455,
+      "legal": 455,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "unsupported": 52,
+        "supported": 30,
+        "preferred": 373
+      },
+      "preferred": {
+        "hits": 373,
+        "of_evaluated": 0.8197802197802198,
+        "of_legal": 0.8197802197802198
+      },
+      "supported": {
+        "hits": 403,
+        "of_evaluated": 0.8857142857142857,
+        "of_legal": 0.8857142857142857
+      },
+      "ev_coverage": {
+        "available": 455,
+        "unavailable": 0,
+        "of_legal": 1.0,
+        "of_evaluated": 1.0
+      },
+      "direct": {
+        "count": 443,
+        "loss_bb": {
+          "mean": 0.26331984431241534,
+          "median": 0.0,
+          "p95": 1.0336077899999998
+        },
+        "loss_pct_pot": {
+          "mean": 0.7054572056898459,
+          "median": 0.0,
+          "p95": 5.07453368
+        }
+      },
+      "linear": {
+        "count": 12,
+        "loss_bb": {
+          "mean": 0.018608607394444428,
+          "median": 0.007980712000000096,
+          "p95": 0.07308634666666648
+        },
+        "loss_pct_pot": {
+          "mean": 0.43502549585317457,
+          "median": 0.22802034285714562,
+          "p95": 2.1312791666666726
+        }
+      },
+      "combined": {
+        "count": 455,
+        "loss_bb": {
+          "mean": 0.2568659215805128,
+          "median": 0.0,
+          "p95": 1.0336077899999998
+        },
+        "loss_pct_pot": {
+          "mean": 0.6983249408150326,
+          "median": 0.0,
+          "p95": 5.07453368
+        }
+      }
+    },
+    "lower cards": {
+      "selected": 460,
+      "evaluated": 460,
+      "legal": 460,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 390,
+        "supported": 24,
+        "unsupported": 46
+      },
+      "preferred": {
+        "hits": 390,
+        "of_evaluated": 0.8478260869565217,
+        "of_legal": 0.8478260869565217
+      },
+      "supported": {
+        "hits": 414,
+        "of_evaluated": 0.9,
+        "of_legal": 0.9
+      },
+      "ev_coverage": {
+        "available": 460,
+        "unavailable": 0,
+        "of_legal": 1.0,
+        "of_evaluated": 1.0
+      },
+      "direct": {
+        "count": 458,
+        "loss_bb": {
+          "mean": 0.17271373200087337,
+          "median": 0.0,
+          "p95": 0.5020899899999998
+        },
+        "loss_pct_pot": {
+          "mean": 0.4236226950321259,
+          "median": 0.0,
+          "p95": 3.3534605714285712
+        }
+      },
+      "linear": {
+        "count": 2,
+        "loss_bb": {
+          "mean": 0.02024998674999999,
+          "median": 0.02024998674999999,
+          "p95": 0.03090576149999997
+        },
+        "loss_pct_pot": {
+          "mean": 1.349999116666666,
+          "median": 1.349999116666666,
+          "p95": 2.060384099999998
+        }
+      },
+      "combined": {
+        "count": 460,
+        "loss_bb": {
+          "mean": 0.17205084615195654,
+          "median": 0.0,
+          "p95": 0.4693945999999983
+        },
+        "loss_pct_pot": {
+          "mean": 0.42765041860445,
+          "median": 0.0,
+          "p95": 3.046129866666665
+        }
+      }
+    },
+    "one pair": {
+      "selected": 844,
+      "evaluated": 844,
+      "legal": 844,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 618,
+        "supported": 117,
+        "unsupported": 109
+      },
+      "preferred": {
+        "hits": 618,
+        "of_evaluated": 0.7322274881516587,
+        "of_legal": 0.7322274881516587
+      },
+      "supported": {
+        "hits": 735,
+        "of_evaluated": 0.8708530805687204,
+        "of_legal": 0.8708530805687204
+      },
+      "ev_coverage": {
+        "available": 838,
+        "unavailable": 6,
+        "of_legal": 0.9928909952606635,
+        "of_evaluated": 0.9928909952606635
+      },
+      "direct": {
+        "count": 805,
+        "loss_bb": {
+          "mean": 0.9995226661233122,
+          "median": 0.0,
+          "p95": 3.198464432
+        },
+        "loss_pct_pot": {
+          "mean": 1.8201084358269999,
+          "median": 0.0,
+          "p95": 10.099264333333334
+        }
+      },
+      "linear": {
+        "count": 33,
+        "loss_bb": {
+          "mean": 0.11246907383249428,
+          "median": 0.04709263573529416,
+          "p95": 0.4472853717647047
+        },
+        "loss_pct_pot": {
+          "mean": 0.9808592616119336,
+          "median": 0.5899063219999998,
+          "p95": 2.970596499999999
+        }
+      },
+      "combined": {
+        "count": 838,
+        "loss_bb": {
+          "mean": 0.9645909614149626,
+          "median": 0.0,
+          "p95": 3.1698501599999998
+        },
+        "loss_pct_pot": {
+          "mean": 1.7870592440023014,
+          "median": 0.0,
+          "p95": 10.09903504
+        }
+      }
+    },
+    "pocket pair": {
+      "selected": 335,
+      "evaluated": 335,
+      "legal": 335,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 254,
+        "supported": 27,
+        "unsupported": 54
+      },
+      "preferred": {
+        "hits": 254,
+        "of_evaluated": 0.7582089552238805,
+        "of_legal": 0.7582089552238805
+      },
+      "supported": {
+        "hits": 281,
+        "of_evaluated": 0.8388059701492537,
+        "of_legal": 0.8388059701492537
+      },
+      "ev_coverage": {
+        "available": 332,
+        "unavailable": 3,
+        "of_legal": 0.991044776119403,
+        "of_evaluated": 0.991044776119403
+      },
+      "direct": {
+        "count": 317,
+        "loss_bb": {
+          "mean": 1.497551801614511,
+          "median": 0.0,
+          "p95": 9.9780688
+        },
+        "loss_pct_pot": {
+          "mean": 1.798201250979019,
+          "median": 0.0,
+          "p95": 13.7416397
+        }
+      },
+      "linear": {
+        "count": 15,
+        "loss_bb": {
+          "mean": 0.15621197919309204,
+          "median": 0.015798340000000053,
+          "p95": 1.8268655461165053
+        },
+        "loss_pct_pot": {
+          "mean": 0.9366738899719576,
+          "median": 0.39248693333332996,
+          "p95": 7.136193539517599
+        }
+      },
+      "combined": {
+        "count": 332,
+        "loss_bb": {
+          "mean": 1.4369490987942661,
+          "median": 0.0,
+          "p95": 9.9022021
+        },
+        "loss_pct_pot": {
+          "mean": 1.7592768220178567,
+          "median": 0.0,
+          "p95": 12.809576400000001
+        }
+      }
+    },
+    "straight": {
+      "selected": 313,
+      "evaluated": 313,
+      "legal": 313,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 235,
+        "supported": 31,
+        "unsupported": 47
+      },
+      "preferred": {
+        "hits": 235,
+        "of_evaluated": 0.7507987220447284,
+        "of_legal": 0.7507987220447284
+      },
+      "supported": {
+        "hits": 266,
+        "of_evaluated": 0.8498402555910544,
+        "of_legal": 0.8498402555910544
+      },
+      "ev_coverage": {
+        "available": 290,
+        "unavailable": 23,
+        "of_legal": 0.9265175718849841,
+        "of_evaluated": 0.9265175718849841
+      },
+      "direct": {
+        "count": 235,
+        "loss_bb": {
+          "mean": 0.8087068352293191,
+          "median": 0.0,
+          "p95": 2.3799057
+        },
+        "loss_pct_pot": {
+          "mean": 3.382329088818515,
+          "median": 0.0,
+          "p95": 16.682806666666675
+        }
+      },
+      "linear": {
+        "count": 55,
+        "loss_bb": {
+          "mean": 0.32997527659873815,
+          "median": 0.06510100999999963,
+          "p95": 2.1815534744680827
+        },
+        "loss_pct_pot": {
+          "mean": 5.606830626273092,
+          "median": 1.324002135053767,
+          "p95": 56.25813791666663
+        }
+      },
+      "combined": {
+        "count": 290,
+        "loss_bb": {
+          "mean": 0.7179129189373123,
+          "median": 0.0007840050000021393,
+          "p95": 2.2521789000000014
+        },
+        "loss_pct_pot": {
+          "mean": 3.804217311439211,
+          "median": 0.016521577399655978,
+          "p95": 16.682806666666675
+        }
+      }
+    },
+    "straight flush": {
+      "selected": 13,
+      "evaluated": 13,
+      "legal": 13,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 11,
+        "supported": 1,
+        "unsupported": 1
+      },
+      "preferred": {
+        "hits": 11,
+        "of_evaluated": 0.8461538461538461,
+        "of_legal": 0.8461538461538461
+      },
+      "supported": {
+        "hits": 12,
+        "of_evaluated": 0.9230769230769231,
+        "of_legal": 0.9230769230769231
+      },
+      "ev_coverage": {
+        "available": 12,
+        "unavailable": 1,
+        "of_legal": 0.9230769230769231,
+        "of_evaluated": 0.9230769230769231
+      },
+      "direct": {
+        "count": 9,
+        "loss_bb": {
+          "mean": 0.03682517777778003,
+          "median": 0.007724600000001374,
+          "p95": 0.19085900000001857
+        },
+        "loss_pct_pot": {
+          "mean": 0.25773511487025724,
+          "median": 0.009753282828284563,
+          "p95": 1.506958333333311
+        }
+      },
+      "linear": {
+        "count": 3,
+        "loss_bb": {
+          "mean": 0.7989131307327583,
+          "median": 0.018096538749999808,
+          "p95": 2.375795899999998
+        },
+        "loss_pct_pot": {
+          "mean": 5.409227983565953,
+          "median": 0.36193077499999615,
+          "p95": 15.83863933333332
+        }
+      },
+      "combined": {
+        "count": 12,
+        "loss_bb": {
+          "mean": 0.2273471660165246,
+          "median": 0.010159900000001016,
+          "p95": 2.375795899999998
+        },
+        "loss_pct_pot": {
+          "mean": 1.5456083320441811,
+          "median": 0.06146329668428394,
+          "p95": 15.83863933333332
+        }
+      }
+    },
+    "three of a kind": {
+      "selected": 674,
+      "evaluated": 674,
+      "legal": 674,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 524,
+        "unsupported": 92,
+        "supported": 58
+      },
+      "preferred": {
+        "hits": 524,
+        "of_evaluated": 0.7774480712166172,
+        "of_legal": 0.7774480712166172
+      },
+      "supported": {
+        "hits": 582,
+        "of_evaluated": 0.8635014836795252,
+        "of_legal": 0.8635014836795252
+      },
+      "ev_coverage": {
+        "available": 644,
+        "unavailable": 30,
+        "of_legal": 0.9554896142433235,
+        "of_evaluated": 0.9554896142433235
+      },
+      "direct": {
+        "count": 534,
+        "loss_bb": {
+          "mean": 2.473196019570824,
+          "median": 0.0,
+          "p95": 5.717213199999999
+        },
+        "loss_pct_pot": {
+          "mean": 3.6203508608456647,
+          "median": 0.0,
+          "p95": 25.590954887218043
+        }
+      },
+      "linear": {
+        "count": 110,
+        "loss_bb": {
+          "mean": 0.32828402696499465,
+          "median": 0.08630634752358446,
+          "p95": 1.489155868055568
+        },
+        "loss_pct_pot": {
+          "mean": 2.7618249671521293,
+          "median": 0.6626137108246548,
+          "p95": 9.801831711714765
+        }
+      },
+      "combined": {
+        "count": 644,
+        "loss_bb": {
+          "mean": 2.1068290643120644,
+          "median": 0.0,
+          "p95": 4.401784388888887
+        },
+        "loss_pct_pot": {
+          "mean": 3.473708239252048,
+          "median": 0.0,
+          "p95": 22.96983758700696
+        }
+      }
+    },
+    "two pair": {
+      "selected": 774,
+      "evaluated": 774,
+      "legal": 774,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 509,
+        "supported": 127,
+        "unsupported": 138
+      },
+      "preferred": {
+        "hits": 509,
+        "of_evaluated": 0.6576227390180879,
+        "of_legal": 0.6576227390180879
+      },
+      "supported": {
+        "hits": 636,
+        "of_evaluated": 0.8217054263565892,
+        "of_legal": 0.8217054263565892
+      },
+      "ev_coverage": {
+        "available": 756,
+        "unavailable": 18,
+        "of_legal": 0.9767441860465116,
+        "of_evaluated": 0.9767441860465116
+      },
+      "direct": {
+        "count": 647,
+        "loss_bb": {
+          "mean": 3.749890542364791,
+          "median": 0.0,
+          "p95": 12.98630157
+        },
+        "loss_pct_pot": {
+          "mean": 4.504628842483186,
+          "median": 0.0,
+          "p95": 30.66353623703704
+        }
+      },
+      "linear": {
+        "count": 109,
+        "loss_bb": {
+          "mean": 0.2429623240164373,
+          "median": 0.0666323849999992,
+          "p95": 1.5470720529411848
+        },
+        "loss_pct_pot": {
+          "mean": 2.3881034160801913,
+          "median": 0.8344324183006506,
+          "p95": 11.788800930996716
+        }
+      },
+      "combined": {
+        "count": 756,
+        "loss_bb": {
+          "mean": 3.2442620029468405,
+          "median": 0.0009452078571430889,
+          "p95": 10.3636365
+        },
+        "loss_pct_pot": {
+          "mean": 4.1994684304753465,
+          "median": 0.004742293434341174,
+          "p95": 27.2797852
+        }
+      }
+    }
+  },
+  "by_call_is_all_in": {
+    "False": {
+      "selected": 3635,
+      "evaluated": 3635,
+      "legal": 3635,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 2591,
+        "unsupported": 600,
+        "supported": 444
+      },
+      "preferred": {
+        "hits": 2591,
+        "of_evaluated": 0.7127922971114168,
+        "of_legal": 0.7127922971114168
+      },
+      "supported": {
+        "hits": 3035,
+        "of_evaluated": 0.8349381017881705,
+        "of_legal": 0.8349381017881705
+      },
+      "ev_coverage": {
+        "available": 3525,
+        "unavailable": 110,
+        "of_legal": 0.9697386519944979,
+        "of_evaluated": 0.9697386519944979
+      },
+      "direct": {
+        "count": 3063,
+        "loss_bb": {
+          "mean": 0.7554043548549758,
+          "median": 0.0,
+          "p95": 3.198464432
+        },
+        "loss_pct_pot": {
+          "mean": 2.1038537069242556,
+          "median": 0.0,
+          "p95": 10.895769679999999
+        }
+      },
+      "linear": {
+        "count": 462,
+        "loss_bb": {
+          "mean": 0.32044752849689956,
+          "median": 0.0667657101470587,
+          "p95": 1.489155868055568
+        },
+        "loss_pct_pot": {
+          "mean": 2.569942600345393,
+          "median": 0.681947605181596,
+          "p95": 10.145622375000016
+        }
+      },
+      "combined": {
+        "count": 3525,
+        "loss_bb": {
+          "mean": 0.6983972474003853,
+          "median": 0.0,
+          "p95": 2.97835419
+        },
+        "loss_pct_pot": {
+          "mean": 2.1649411023173237,
+          "median": 0.0,
+          "p95": 10.310010056033843
+        }
+      }
+    },
+    "True": {
+      "selected": 1365,
+      "evaluated": 1365,
+      "legal": 1365,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 1213,
+        "unsupported": 77,
+        "supported": 75
+      },
+      "preferred": {
+        "hits": 1213,
+        "of_evaluated": 0.8886446886446886,
+        "of_legal": 0.8886446886446886
+      },
+      "supported": {
+        "hits": 1288,
+        "of_evaluated": 0.9435897435897436,
+        "of_legal": 0.9435897435897436
+      },
+      "ev_coverage": {
+        "available": 1365,
+        "unavailable": 0,
+        "of_legal": 1.0,
+        "of_evaluated": 1.0
+      },
+      "direct": {
+        "count": 1365,
+        "loss_bb": {
+          "mean": 3.0996422893249815,
+          "median": 0.0,
+          "p95": 10.0909137
+        },
+        "loss_pct_pot": {
+          "mean": 2.624934292629146,
+          "median": 0.0,
+          "p95": 11.191127678571428
+        }
+      },
+      "linear": {
+        "count": 0,
+        "loss_bb": null,
+        "loss_pct_pot": null
+      },
+      "combined": {
+        "count": 1365,
+        "loss_bb": {
+          "mean": 3.0996422893249815,
+          "median": 0.0,
+          "p95": 10.0909137
+        },
+        "loss_pct_pot": {
+          "mean": 2.624934292629146,
+          "median": 0.0,
+          "p95": 11.191127678571428
+        }
+      }
+    }
+  },
+  "by_outcome": {
+    "preferred": {
+      "selected": 3804,
+      "evaluated": 3804,
+      "legal": 3804,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "preferred": 3804
+      },
+      "preferred": {
+        "hits": 3804,
+        "of_evaluated": 1.0,
+        "of_legal": 1.0
+      },
+      "supported": {
+        "hits": 3804,
+        "of_evaluated": 1.0,
+        "of_legal": 1.0
+      },
+      "ev_coverage": {
+        "available": 3745,
+        "unavailable": 59,
+        "of_legal": 0.9844900105152471,
+        "of_evaluated": 0.9844900105152471
+      },
+      "direct": {
+        "count": 3378,
+        "loss_bb": {
+          "mean": 0.9239230843243191,
+          "median": 0.0,
+          "p95": 0.176806717
+        },
+        "loss_pct_pot": {
+          "mean": 0.8726945547884206,
+          "median": 0.0,
+          "p95": 1.1021607288888888
+        }
+      },
+      "linear": {
+        "count": 367,
+        "loss_bb": {
+          "mean": 0.28282574445771513,
+          "median": 0.05730056296296197,
+          "p95": 1.2245053739401919
+        },
+        "loss_pct_pot": {
+          "mean": 2.4902479865075757,
+          "median": 0.5846907733333319,
+          "p95": 9.801831711714765
+        }
+      },
+      "combined": {
+        "count": 3745,
+        "loss_bb": {
+          "mean": 0.8610972568927987,
+          "median": 0.0,
+          "p95": 0.362797300000002
+        },
+        "loss_pct_pot": {
+          "mean": 1.0312104718621002,
+          "median": 0.0,
+          "p95": 2.1300728857142857
+        }
+      }
+    },
+    "supported": {
+      "selected": 519,
+      "evaluated": 519,
+      "legal": 519,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "supported": 519
+      },
+      "preferred": {
+        "hits": 0,
+        "of_evaluated": 0.0,
+        "of_legal": 0.0
+      },
+      "supported": {
+        "hits": 519,
+        "of_evaluated": 1.0,
+        "of_legal": 1.0
+      },
+      "ev_coverage": {
+        "available": 507,
+        "unavailable": 12,
+        "of_legal": 0.976878612716763,
+        "of_evaluated": 0.976878612716763
+      },
+      "direct": {
+        "count": 452,
+        "loss_bb": {
+          "mean": 1.8791448132465765,
+          "median": 0.008382419999999797,
+          "p95": 3.8332421999999995
+        },
+        "loss_pct_pot": {
+          "mean": 2.204577278768063,
+          "median": 0.11701806317734009,
+          "p95": 7.176396799999985
+        }
+      },
+      "linear": {
+        "count": 55,
+        "loss_bb": {
+          "mean": 0.22748407590093786,
+          "median": 0.09292239999999766,
+          "p95": 0.9978614525612648
+        },
+        "loss_pct_pot": {
+          "mean": 2.2860611708490772,
+          "median": 0.9644863281250053,
+          "p95": 12.625331874999986
+        }
+      },
+      "combined": {
+        "count": 507,
+        "loss_bb": {
+          "mean": 1.6999705715226905,
+          "median": 0.016390379999999708,
+          "p95": 3.198464432
+        },
+        "loss_pct_pot": {
+          "mean": 2.213416754240362,
+          "median": 0.1988868499999974,
+          "p95": 7.41847666666666
+        }
+      }
+    },
+    "unsupported": {
+      "selected": 677,
+      "evaluated": 677,
+      "legal": 677,
+      "legal_rate": 1.0,
+      "outcomes": {
+        "unsupported": 677
+      },
+      "preferred": {
+        "hits": 0,
+        "of_evaluated": 0.0,
+        "of_legal": 0.0
+      },
+      "supported": {
+        "hits": 0,
+        "of_evaluated": 0.0,
+        "of_legal": 0.0
+      },
+      "ev_coverage": {
+        "available": 638,
+        "unavailable": 39,
+        "of_legal": 0.9423929098966026,
+        "of_evaluated": 0.9423929098966026
+      },
+      "direct": {
+        "count": 598,
+        "loss_bb": {
+          "mean": 4.305066269923726,
+          "median": 1.1352009249999955,
+          "p95": 20.440898400000005
+        },
+        "loss_pct_pot": {
+          "mean": 10.171752638243026,
+          "median": 4.269366796830969,
+          "p95": 42.29975274725274
+        }
+      },
+      "linear": {
+        "count": 40,
+        "loss_bb": {
+          "mean": 0.793452144375864,
+          "median": 0.3122861999999998,
+          "p95": 3.049331333333321
+        },
+        "loss_pct_pot": {
+          "mean": 3.691477647864803,
+          "median": 2.8727400970588315,
+          "p95": 7.202067047619039
+        }
+      },
+      "combined": {
+        "count": 638,
+        "loss_bb": {
+          "mean": 4.0849023749050515,
+          "median": 1.0080650106000024,
+          "p95": 19.7435364
+        },
+        "loss_pct_pot": {
+          "mean": 9.765465804990473,
+          "median": 4.169126375000005,
+          "p95": 39.153780133333335
+        }
+      }
+    }
+  },
+  "action_matrix": {
+    "fold": {
+      "fold": 1039,
+      "call": 40,
+      "raise": 2
+    },
+    "check": {
+      "bet": 180,
+      "check": 219
+    },
+    "call": {
+      "call": 1272,
+      "raise": 174,
+      "fold": 324
+    },
+    "bet": {
+      "bet": 677,
+      "check": 170
+    },
+    "raise": {
+      "fold": 73,
+      "call": 235,
+      "raise": 593,
+      "check": 2
+    }
+  },
+  "all_in": {
+    "selected": 1543,
+    "evaluated": 1543,
+    "legal": 1543,
+    "legal_rate": 1.0,
+    "outcomes": {
+      "preferred": 1416,
+      "supported": 54,
+      "unsupported": 73
+    },
+    "preferred": {
+      "hits": 1416,
+      "of_evaluated": 0.9176928062216462,
+      "of_legal": 0.9176928062216462
+    },
+    "supported": {
+      "hits": 1470,
+      "of_evaluated": 0.9526895657809462,
+      "of_legal": 0.9526895657809462
+    },
+    "ev_coverage": {
+      "available": 1543,
+      "unavailable": 0,
+      "of_legal": 1.0,
+      "of_evaluated": 1.0
+    },
+    "direct": {
+      "count": 1543,
+      "loss_bb": {
+        "mean": 1.9005777642188657,
+        "median": 0.0,
+        "p95": 1.7477149999999892
+      },
+      "loss_pct_pot": {
+        "mean": 1.5957432935814089,
+        "median": 0.0,
+        "p95": 3.162023163333333
+      }
+    },
+    "linear": {
+      "count": 0,
+      "loss_bb": null,
+      "loss_pct_pot": null
+    },
+    "combined": {
+      "count": 1543,
+      "loss_bb": {
+        "mean": 1.9005777642188657,
+        "median": 0.0,
+        "p95": 1.7477149999999892
+      },
+      "loss_pct_pot": {
+        "mean": 1.5957432935814089,
+        "median": 0.0,
+        "p95": 3.162023163333333
+      }
+    }
+  },
+  "unsupported_matrix": {
+    "fold": {
+      "call": 21,
+      "raise": 2
+    },
+    "check": {
+      "bet": 84
+    },
+    "call": {
+      "fold": 186,
+      "raise": 104
+    },
+    "bet": {
+      "check": 99
+    },
+    "raise": {
+      "fold": 57,
+      "call": 124
+    }
+  },
+  "loss_tail": {
+    "zero": 3040,
+    "above_10_bb": 131,
+    "share_of_loss_above_10_bb": 0.7946022662346637
+  },
+  "unavailable_reasons": {
+    "bet_below_grid": 24,
+    "raise_below_grid": 86
+  },
+  "scores_sha256": "1883333e5b1d90a0cd29fa90985bb4cf064c9170224d280ca68cc5f4b0abf6a9"
+}

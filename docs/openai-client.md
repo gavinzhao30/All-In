@@ -47,11 +47,15 @@ The validator rejects extra fields and missing history before dispatch. Case IDs
 
 ## Settings and live access
 
-[Baseline settings](../configs/openai_baseline.json) pin the documented [GPT-5.4 mini snapshot](https://developers.openai.com/api/docs/models/gpt-5.4-mini) for reproducible, high-volume comparisons. The initial configuration uses low reasoning effort, a 2,048-token output allowance including reasoning, a 400,000-token context window, a 60-second socket timeout and zero retries. The log saves the complete prompt and settings, including prices. Changing either requires a different run ID.
+[Baseline settings](../configs/openai_baseline.json) select [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) (`gpt-6.2-sol`) with **medium** reasoning effort. This is an alias. A future live call can produce different results. The client uses a 2,048-token output allowance including reasoning, a local 922,000-token context limit, a 60-second socket timeout and zero retries. The log saves the complete prompt and settings, including prices. Changing either requires a different run ID.
 
 The [live transport](../src/all_in/clients/openai_client.py) sends an HTTPS request to the [OpenAI Responses API](https://developers.openai.com/api/docs/quickstart) using standard service, disabled truncation and `store=false`. It reads `OPENAI_API_KEY` from the calling process when explicitly constructed. The [environment example](../.env.example) contains only a placeholder. Never put a key in prompts, IDs, configuration, logs or Git. No additional API package is required.
 
-**Live spending defaults to $0.** The technical evaluation explicitly uses [separate settings](../configs/openai_pilot.json) with `spending_limit_usd` set to `"uncapped"`. Both runners record costs. They have disjoint schedules of ten pilot cases and 90 remaining cases.
+**Live spending defaults to $0.** The historical technical evaluation preserves its original model in [separate settings](../configs/openai_pilot.json) with `spending_limit_usd` set to `"uncapped"`. Both runners record costs. They have disjoint schedules of ten pilot cases and 90 remaining cases.
+
+## Strategic evaluation
+
+The [strategic run](../reports/openai_strategic_v1.md) uses [Sol with medium reasoning](../configs/openai_strategic_v1.json) and the same player instructions as the technical test. Only the collector's `--live` flag enables API calls. That configuration has no spending cap. The [offline report command](../reports/openai_strategic_v1.md#reproduce-the-results) checks all saved requests and usage records. The [model-independent scorer](strategic-scoring.md) also accepts Qwen decisions.
 
 ## Full technical evaluation
 
@@ -102,7 +106,7 @@ Each position has one score. Connection failures never enter the results. The fi
 
 - Before sending, the client counts the UTF-8 bytes in the prompt and turn plus 256 tokens for framing. It reserves the full output allowance too. This conservative estimate can reject a long history that would fit after tokenization. It never drops a hand.
 - The [budget](../src/all_in/clients/budget.py) prices that estimate at uncached rates. The request is blocked if estimated cost plus known charges and outstanding reservations exceeds the run limit. Each retry needs a new reservation.
-- With usage available, the client calculates cost using ordinary input, cached input and total output. [Reasoning tokens](https://developers.openai.com/api/docs/guides/reasoning) already count in output. The configured standard USD rates per million tokens are 0.75 for input, 0.075 for cached input and 4.50 for output. Check the [model pricing](https://developers.openai.com/api/docs/models/gpt-5.4-mini) before live use. Account charges can differ from these local estimates.
+- With usage available, the client calculates cost using ordinary input, cached input and total output. [Reasoning tokens](https://developers.openai.com/api/docs/guides/reasoning) already count in output. The configured standard USD rates per million tokens are 2.00 for input, 0.10 for cached input and 10.00 for output for Sol. Check the [model pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol) before live use. Account charges can differ from these local estimates.
 - With unknown usage, including a timeout, the log records a null cost and keeps the full reservation. Review those requests against provider usage before allocating more credit. The local limit covers a single run and cannot track unrelated account activity.
 
 ## Logs and recovery

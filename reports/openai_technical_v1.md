@@ -1,5 +1,7 @@
 # OpenAI technical evaluation · Heads-up no-limit Hold’em
 
+**Historical technical run.** The current baseline is [GPT-6.2 Sol with medium reasoning](openai_strategic_v1.md). The results and prices below belong to the original technical run.
+
 **GPT-5.4 mini returned a usable first decision in 100 of 100 positions.** All 48 bets and raises were legal. Median response time was **3.18 seconds**, and metered usage totaled **$0.18442290**. The test checks whether the application can apply each decision. A legal move can still lose money, so this score says nothing about expected value or win rate.
 
 [Results by street](#results-by-street) · [Pilot and main run](#pilot-and-main-run) · [All 100 decisions](#all-100-decisions) · [Reproduction](#reproduction) · [JSON results](openai_technical_v1.json)
