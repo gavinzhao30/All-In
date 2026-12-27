@@ -1,0 +1,6 @@
+{
+  "seed": 9105000,
+  "per_depth_street": 250,
+  "positions_per_postflop_tree": 25,
+  "maximum_board_families_per_depth": 100
+}

@@ -32,7 +32,7 @@ def checked_exe(cfg):
     return exe
 
 
-def run_preflop(cfg, reuse=False, output=OUTPUT):
+def run_preflop(cfg, reuse=False, output=OUTPUT, *, benchmark=False):
     start = time.perf_counter()
     exe = checked_exe(cfg)
     commands = preflop_script(exe, cfg)
@@ -45,6 +45,7 @@ def run_preflop(cfg, reuse=False, output=OUTPUT):
         data = json.loads(dest.read_text(encoding="utf-8"))
         if (data["signature"] == key and data["commands"] == commands
                 and all("show_node " + node in data["replies"] for node in sample_nodes)
+                and (not benchmark or data.get("benchmark"))
                 and data["target_chips"] == target
                 and 0 <= data["results"]["Exploitable for"] <= target + 0.0005):
             return data
@@ -79,18 +80,27 @@ def run_preflop(cfg, reuse=False, output=OUTPUT):
                 while node != "r:0":
                     nodes.add(node)
                     node = node.rsplit(":", 1)[0]
+        if benchmark:
+            for cmd in commands:
+                if cmd.startswith("add_preflop_line "):
+                    amounts = list(map(int, cmd.split()[1:]))
+                    if amounts[-2:] == [cfg["stack"]] * 2:
+                        path = amounts[:-1]
+                        nodes.add("r:0" + "".join(":c" if a == cfg["big_blind"]
+                                                   else f":b{a}" for a in path))
         for node in sorted(nodes):
             read("show_strategy " + node)
             read("show_children " + node)
             for role in ("OOP", "IP"):
                 read(f"show_range {role} {node}")
-        for node in sample_nodes:
+        for node in sorted(nodes if benchmark else sample_nodes):
             role = read("show_node " + node)[1].split("_")[0]
             read(f"calc_ev {role} {node}")
             for child in read("show_children " + node):
                 if child.startswith("r:"):
                     read(f"calc_ev {role} {child}")
     data = dict(signature=key, commands=commands, results=result, target_chips=target,
+                benchmark=benchmark,
                 replies=replies, metrics=dict(client.metrics, total_seconds=time.perf_counter()-start))
     write(dest, data)
     return data

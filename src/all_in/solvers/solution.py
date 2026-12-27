@@ -39,7 +39,7 @@ def hand_index(order, cards):
     raise ValueError("Missing hole cards.")
 
 
-def extract(client, turn, quality):
+def extract(client, turn, quality, *, require_sample=True):
     node = node_id(turn)
     role = check_node(turn, client.ask("show_node " + node),
                       int(client.ask("show_effective_stack")[0]))
@@ -67,7 +67,7 @@ def extract(client, turn, quality):
                     for j, action in enumerate(choices)]
         validate_strategy(strategy, quality["frequency_tolerance"])
         hands[hand] = {"strategy": strategy, "ev_chips": ev[i], "reach": weights[i]}
-    if order[index] not in hands:
+    if require_sample and order[index] not in hands:
         raise ValueError(f"Unreachable test hand {order[index]} at {node}")
     return {"turn": turn, "node": node, "actor": role, "hand": order[index],
             "hands": hands, "opponent_weights": {h: w for h, w in zip(order, facing) if w > 0}}

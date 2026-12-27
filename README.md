@@ -268,6 +268,8 @@ The [configuration](configs/opensolver.json) uses 100 weighted flops for preflop
 
 [ALLIN-91](https://linear.app/gavin-zhao/issue/ALLIN-91) will freeze **5,000 held-out decisions**, with 1,000 planned for each starting effective stack of 12.5, 25, 50, 100 and 200 BB. Keep development examples separate. [ALLIN-92](https://linear.app/gavin-zhao/issue/ALLIN-92) will score action types and EV loss. Report direct and interpolated values separately, with coverage by stack depth and street. [ALLIN-93](https://linear.app/gavin-zhao/issue/ALLIN-93) will run the OpenAI strategic evaluation.
 
+The [strategic benchmark guide](benchmarks/strategic/v1/README.md) documents local generation, checkpoint reuse and verification. Held-out turns and solver references are stored privately.
+
 #### OpenAI technical baseline
 
 The [technical evaluation suite](benchmarks/v1/benchmark-manifest.json) contains **100 frozen inputs**, 25 each for [preflop](docs/preflop-benchmark.md#position-index), [flop](docs/postflop-benchmark.md#flop), [turn](docs/postflop-benchmark.md#turn) and [river](docs/postflop-benchmark.md#river). [ALLIN-9](https://linear.app/gavin-zhao/issue/ALLIN-9/build-25-preflop-technical-evaluation-positions) and [ALLIN-10](https://linear.app/gavin-zhao/issue/ALLIN-10/build-75-postflop-technical-evaluation-positions) cover the inputs. [Verify or reproduce them locally](docs/postflop-benchmark.md#verify-and-reproduce) without model calls.
