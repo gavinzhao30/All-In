@@ -60,31 +60,31 @@ class RunnerTests(unittest.TestCase):
         return list(load_hands(self.folder / "hands.jsonl"))
 
     def test_full_history_rotation_and_scoring(self):
-        server = Server(*([self.fold] * 99), self.first,
+        server = Server(*([self.fold] * 49), self.first,
                         reply("b300b517f", winnings=300, token="rotated", bot_hole_cards=["9s","7c"]),
                         reply("", 1), reply("f", 1, winnings=-50))
         self.model = MockClient([Reply('{"action":"raise","amount":517}', Usage(300, 5, 12)),
                                  Reply('{"action":"fold"}', Usage(30, 4))])
-        result = self.play(server, 101)
-        self.assertEqual(result["completed"], 101)
+        result = self.play(server, 51)
+        self.assertEqual(result["completed"], 51)
         self.assertEqual(result["decisions"], 2)
         self.assertEqual(result["tokens"]["cached_tokens"], 12)
         self.assertEqual(server.calls[-3:], [("private-token", "b517"), ("rotated", None),
                                              ("rotated", "f")])
         entries = list(load_hands(self.folder / "offline.jsonl"))
         turns = [json.loads(r["input"]) for r in entries if r["event"] == "start"]
-        self.assertEqual([len(t["match_history"]) for t in turns], [99, 0])
+        self.assertEqual([len(t["match_history"]) for t in turns], [49, 0])
         self.assertEqual(entries[2]["raw_reply"], '{"action":"raise","amount":517}')
         self.assertEqual(len(entries[2]["input_sha256"]), 64)
         for file in self.folder.glob("*.json*"):
             self.assertNotRegex(file.read_text(), "private-token|rotated|9s")
         report = score(self.rows())
-        self.assertEqual(report["overall"]["net_chips"], 5200)
+        self.assertEqual(report["overall"]["net_chips"], 2700)
         self.assertEqual(report["by_seat"]["BTN"]["net_chips"], -50)
-        self.assertEqual(report["by_seat"]["BB"]["hands"], 100)
-        self.play(Server(), 101)
+        self.assertEqual(report["by_seat"]["BB"]["hands"], 50)
+        self.play(Server(), 51)
         self.assertEqual(self.model.calls, 2)
-        self.assertEqual(len(self.rows()), 101)
+        self.assertEqual(len(self.rows()), 51)
 
     def test_transient_retry_and_multistreet_restart(self):
         self.model = MockClient([Reply(None, None, "rate_limited"), Reply(None, None, "timeout"),

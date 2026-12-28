@@ -9,6 +9,7 @@ from pathlib import Path
 from jsonschema import ValidationError
 
 from ..clients import DecisionClient
+from ..clients.budget import dollars
 from ..clients.logging import identifier
 from .adapter import HANDS_PER_SESSION, STACK, Session, _RULES
 from .client import NotSent, SlumbotError
@@ -56,6 +57,8 @@ def _exchange(server, journal, index, session, token, decision_id, increment):
         if not isinstance(token, str) or not token.strip():
             raise ValueError("Missing session token.")
     except (ValueError, ValidationError, TypeError):
+        # Keep a private copy for diagnosing wire changes without repeating a wager.
+        journal.save_unverified(request_id, message)
         raise Paused("inconsistent_slumbot_response") from None
     journal.confirm(request_id, message, view, token)
     return view, token
@@ -109,6 +112,9 @@ def run(folder, server, transport, settings, *, stop_after, pilot_sessions=1, pr
         previous = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
         if previous and plan != previous["plan"]:
             raise ValueError("Attempted to change the saved run plan.")
+        # Carry charges from excluded hands across restarts without adding them to the score.
+        outside = previous.get("excluded_cost_and_reservation_usd", "0")
+        client.budget.reserved += dollars(outside)
         started = previous.get("started", now())
         elapsed = previous.get("elapsed_seconds", 0)
         clock = time.monotonic()
@@ -117,6 +123,7 @@ def run(folder, server, transport, settings, *, stop_after, pilot_sessions=1, pr
         def checkpoint(count, reason):
             stats = _progress(client, count, elapsed + time.monotonic() - clock)
             record = {"plan": plan, "started": started, "updated": now(),
+                      "excluded_cost_and_reservation_usd": outside,
                       "stop_reason": reason, **stats}
             write_json(manifest, record)
             if progress:

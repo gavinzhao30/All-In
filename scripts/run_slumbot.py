@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from dataclasses import replace
 from pathlib import Path
 
@@ -54,7 +55,8 @@ def main():
             parser.error("Complete the live pilot before continuing.")
         stop = TARGET
     result = run(args.folder, SlumbotClient() if args.live else ExampleServer(),
-                 OpenAIClient() if args.live else MockClient(), settings,
+                 OpenAIClient(proxy_url=os.getenv("ALLIN_HTTPS_PROXY")) if args.live else MockClient(),
+                 settings,
                  stop_after=stop, pilot_sessions=args.pilot_sessions,
                  progress=lambda stats: print(json.dumps(stats), flush=True))
     print(result["stop_reason"])

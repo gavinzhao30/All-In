@@ -133,19 +133,19 @@ class SlumbotTests(unittest.TestCase):
 
     def test_full_session_no_decision_folds_and_privacy(self):
         session = Session()
-        for n in range(1, 100):
+        for n in range(1, 50):
             hand = session.receive(n, message("f", winnings=50, bot_hole_cards=["Kh", "Ks"]))
             self.assertEqual(hand["player"]["ending_stack"], 20050)
             self.assertEqual(hand["result"]["final_pot"], 100)
-        turn = session.receive(100, message("b300", token="secret", bot_hole_cards=["Kh", "Ks"],
+        turn = session.receive(50, message("b300", token="secret", bot_hole_cards=["Kh", "Ks"],
                                            baseline_winnings=123, session_total=1200))
-        self.assertEqual([h["hand_number"] for h in turn["match_history"]], list(range(1, 100)))
+        self.assertEqual([h["hand_number"] for h in turn["match_history"]], list(range(1, 50)))
         for private in ("secret", "Kh", "Ks", "winnings", "session_total"):
             self.assertNotIn(private, json.dumps(turn))
         session.encode({"action": "fold"})
-        session.receive(100, message("b300f", winnings=-100))
+        session.receive(50, message("b300f", winnings=-100))
         with self.assertRaises(ValueError):
-            session.receive(101, message("f", winnings=50))
+            session.receive(51, message("f", winnings=50))
         self.assertEqual(Session().receive(1, message("c"))["match_history"], [])
 
     def test_reject_changed_or_unconfirmed_moves(self):

@@ -53,6 +53,7 @@ class Journal:
             );
             CREATE INDEX IF NOT EXISTS hands ON requests(hand);
             CREATE TABLE IF NOT EXISTS server (id INTEGER PRIMARY KEY, token TEXT);
+            CREATE TABLE IF NOT EXISTS counters (id INTEGER PRIMARY KEY, hands INTEGER, total INTEGER);
         """)
 
     def begin(self, hand, decision_id, increment):
@@ -66,21 +67,28 @@ class Journal:
         with self.db:
             self.db.execute("DELETE FROM requests WHERE id=? AND response IS NULL", (request_id,))
 
+    def save_unverified(self, request_id, message):
+        with self.db:
+            self.db.execute("CREATE TABLE IF NOT EXISTS unverified (id INTEGER PRIMARY KEY, data TEXT)")
+            self.db.execute("INSERT INTO unverified VALUES(?,?)", (request_id, json.dumps(message)))
+
     def confirm(self, request_id, message, view, token):
         settlement = json.dumps(view) if "result" in view else None
         clean = public_response(message, view)
         if settlement and "session_num_hands" in clean:
-            last = self.db.execute(
-                "SELECT response FROM requests WHERE settlement IS NOT NULL ORDER BY id DESC LIMIT 1"
-            ).fetchone()
-            previous = json.loads(last[0]) if last else {}
-            if "session_num_hands" in previous:
-                if clean["session_num_hands"] != previous["session_num_hands"] + 1:
+            previous = self.db.execute("SELECT hands,total FROM counters WHERE id=1").fetchone()
+            if previous:
+                if clean["session_num_hands"] != previous["hands"] + 1:
                     raise Paused("server_hand_count_mismatch")
-                if ("session_total" in clean and "session_total" in previous
-                        and clean["session_total"] - previous["session_total"] != clean["winnings"]):
+                if ("session_total" in clean and previous["total"] is not None
+                        and clean["session_total"] - previous["total"] != clean["winnings"]):
                     raise Paused("server_total_mismatch")
         with self.db:
+            if settlement:
+                self.db.execute("DELETE FROM counters")
+                if "session_num_hands" in clean:
+                    self.db.execute("INSERT INTO counters VALUES(1,?,?)",
+                                    (clean["session_num_hands"], clean.get("session_total")))
             self.db.execute("INSERT OR REPLACE INTO server VALUES(1,?)", (token,))
             self.db.execute("UPDATE requests SET response=?, settlement=?, confirmed=? WHERE id=?",
                             (json.dumps(clean), settlement, now(), request_id))

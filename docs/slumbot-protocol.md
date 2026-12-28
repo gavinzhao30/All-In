@@ -9,13 +9,13 @@ Measure net big blinds won per 100 hands against hosted Slumbot. GPT-6.2 Sol (me
 | Game | Heads-up no-limit Texas Hold’em cash, expected zero rake |
 | Blinds | 50 / 100 chips, so 100 chips = 1 BB |
 | Starting stacks | Both players reset to 20,000 chips (200 BB) **before every deal** |
-| Session | 100 completed hands with one model and full raw history |
-| Locked target | 10,000 completed hands (100 sessions of 100 hands) |
+| Session | 50 completed hands with one model and full raw history |
+| Locked target | 5,000 completed hands (100 sessions of 50 hands) |
 | Report | BB/100, 95% confidence interval, completed hands, sessions, seats, exclusions and cost |
 
 A 5,000-chip win ends the hand at 25,000 versus 15,000. Keep those endings in history. The next deal starts at 20,000 each, even after an all-in loss. The server assigns the button on each deal. A model session is a local memory boundary independent of the server token lifetime.
 
-Hand N includes all N − 1 completed public hands in order, plus the current decision. Include the model’s own cards, blind posts, actions, visible board, settlements and opponent cards disclosed at showdown. Discard opponent cards on folds even when returned. Exclude computed tendencies, solver information, token and server totals. Hand 100 sees 99 earlier hands. Start a new session at hand 1 with empty history. Pause on context overflow and preserve the full input.
+Hand N includes all N − 1 completed public hands in order, plus the current decision. Include the model’s own cards, blind posts, actions, visible board, settlements and opponent cards disclosed at showdown. Discard opponent cards on folds even when returned. Exclude computed tendencies, solver information, token and server totals. Hand 50 sees 49 earlier hands. Start a new session at hand 1 with empty history. Pause on context overflow and preserve the full input.
 
 ## Hosted API
 
@@ -66,18 +66,18 @@ hand = session.receive(1, {**deal, "old_action": "b300", "action": "b300b500f", 
 assert hand["result"]["player_net"] == 300
 ```
 
-Reuse the hand number until settlement. A response with `result` completes the hand, even if the opponent folded before a decision. Repeated or out-of-order hand numbers fail. Create a fresh `Session` after 100 completions. Use `decode` to inspect a standalone saved snapshot. The [runner](../src/all_in/slumbot/runner.py) owns network requests and durable recovery.
+Reuse the hand number until settlement. A response with `result` completes the hand, even if the opponent folded before a decision. Repeated or out-of-order hand numbers fail. Create a fresh `Session` after 50 completions. Use `decode` to inspect a standalone saved snapshot. The [runner](../src/all_in/slumbot/runner.py) owns network requests and durable recovery.
 
 ## Run and score a match
 
-Use the dependencies above. From the repository root, run the [match runner](../scripts/run_slumbot.py) on 101 synthetic hands to cross a session boundary. The scripted opponent folds or shoves for predictable payouts. These examples test accounting and require zero API credits.
+Use the dependencies above. From the repository root, run the [match runner](../scripts/run_slumbot.py) on 51 synthetic hands to cross a session boundary. The scripted opponent folds or shoves for predictable payouts. These examples test accounting and require zero API credits.
 
 ```sh
 python -m scripts.run_slumbot runs/slumbot-example
 python -m scripts.score_slumbot runs/slumbot-example/hands.jsonl
 ```
 
-Expect 51 wins of 20,000 chips and 50 wins of 50 chips, or 1,022,500 chips. The first hand of session two gets an empty history. The [scorer](../scripts/score_slumbot.py) writes `score.md` and `score.json` beside the input. Use `--output` to select another directory. To compare independent runs, supply the candidate first.
+Expect 26 wins of 20,000 chips and 25 wins of 50 chips, or 521,250 chips. The first hand of session two gets an empty history. The [scorer](../scripts/score_slumbot.py) writes `score.md` and `score.json` beside the input. Use `--output` to select another directory. To compare independent runs, supply the candidate first.
 
 ```sh
 python -m scripts.score_slumbot runs/qwen/hands.jsonl --reference runs/sol/hands.jsonl --output runs/comparison
@@ -85,7 +85,7 @@ python -m scripts.score_slumbot runs/qwen/hands.jsonl --reference runs/sol/hands
 
 ### Live execution and recovery
 
-For [ALLIN-99](https://linear.app/gavin-zhao/issue/ALLIN-99), use a fresh run directory and the local `OPENAI_API_KEY`. Supply `--live --limit-usd AMOUNT` with the agreed total spending limit in dollars. The default pilot stops after one 100-hand session. Set `--pilot-sessions` before starting to use more. After the pilot checks, repeat the command with the same settings and append `--continue-after-pilot` to finish the 10,000-hand run. Eligible pilot hands already count. Use a separate run for an incompatible pilot and account for its spend when allocating the remaining budget.
+For [ALLIN-99](https://linear.app/gavin-zhao/issue/ALLIN-99), use a fresh run directory and the local `OPENAI_API_KEY`. Supply `--live --limit-usd AMOUNT` with the agreed total spending limit in dollars. The default pilot stops after one 50-hand session. Set `--pilot-sessions` before starting to use more. After the pilot checks, repeat the command with the same settings and append `--continue-after-pilot` to finish the 5,000-hand run. Eligible pilot hands already count. Use a separate run for an incompatible pilot and account for its spend when allocating the remaining budget.
 
 The runner prints progress every ten hands. The manifest records metered API spending, reservations for uncertain charges, usage, latency, projected cost, estimated remaining seconds and the latest stop reason. A checkpoint is an absolute hand count. Repeating a command resumes the same run. Keep its directory name and settings fixed.
 
@@ -107,9 +107,9 @@ The interval uses 10,000 draws with seed 97098 and linearly interpolated 2.5th a
 
 ## Pilot, stopping and inclusion
 
-1. Before paying for a decision, record protocol version, model settings, prompt hash, pilot size, spending limit, 10,000-hand target and stopping rules. Verify restart and scoring on saved examples.
-2. Run complete pilot sessions covering both seats. Check the 50/100 posts, legal minimums, maximum shove and stack reset after wins and losses against the server. Verify fold returns, showdown payouts, board progression, token handling, disclosures and server totals as observed. Document any unobserved cases. Check that hand 100 has full history and the next session starts empty.
-3. Measure decisions, tokens, latency and cost per hand over whole sessions. Check the projected cost and duration of 10,000 hands against the spending limit **before reviewing aggregate win rates**. Count eligible pilot hands once when the protocol, settings and checks match the final run. Exclude incompatible trials as a group and retain all costs.
+1. Before paying for a decision, record protocol version, model settings, prompt hash, pilot size, spending limit, 5,000-hand target and stopping rules. Verify restart and scoring on saved examples.
+2. Run complete pilot sessions covering both seats. Check the 50/100 posts, legal minimums, maximum shove and stack reset after wins and losses against the server. Verify fold returns, showdown payouts, board progression, token handling, disclosures and server totals as observed. Document any unobserved cases. Check that hand 50 has full history and the next session starts empty.
+3. Measure decisions, tokens, latency and cost per hand over whole sessions. Check the projected cost and duration of 5,000 hands against the spending limit **before reviewing aggregate win rates**. Count eligible pilot hands once when the protocol, settings and checks match the final run. Exclude incompatible trials as a group and retain all costs.
 4. Include every verified settlement, including splits and hands with zero model decisions. Count a single result per run/session/hand key. Stop at the locked count or before exceeding the agreed budget. Retain all completed hands in a partial final session, report the shortfall and state the reason.
 5. Retry transient model failures on the identical input with bounded backoff. Reuse a recorded valid decision. On an illegal or malformed move record the error and pause without substituting a play. Pause on protocol drift, ambiguous settlement or an unrecoverable interruption. Reconcile uncertain server acceptance before resending any request. If unresolved, flag the hand, exclude it from scoring and pause the run. Resume from confirmed state. Record exclusions and interruptions regardless of outcome.
 

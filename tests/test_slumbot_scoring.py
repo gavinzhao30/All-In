@@ -14,7 +14,7 @@ if find_spec("pokerkit"):
 
 
 def record(index, outcome, run="sol"):
-    session, offset = divmod(index - 1, 100)
+    session, offset = divmod(index - 1, 50)
     message = {"board": [], "hole_cards": ["As", "Ac"], "winnings": outcome}
     if outcome == 0:
         message.update(client_pos=0, action="ck/kk/kk/kk",
@@ -34,21 +34,21 @@ def record(index, outcome, run="sol"):
 class ScoringTests(unittest.TestCase):
     def test_manual_totals_and_unequal_sessions(self):
         self.assertEqual(win_rate(150, 2500), 6)
-        # One full session with 49 wins, 49 losses and two splits, then one win.
-        rows = [record(i, 50 if i % 2 else -50) for i in range(1, 99)]
-        rows.extend([record(99, 0), record(100, 0), record(101, 50)])
+        # One full session with 24 wins, 24 losses and two splits, then one win.
+        rows = [record(i, 50 if i % 2 else -50) for i in range(1, 49)]
+        rows.extend([record(49, 0), record(50, 0), record(51, 50)])
         result = score(rows)
         self.assertEqual(result["overall"]["net_chips"], 50)
         self.assertEqual(result["overall"]["net_bb"], 0.5)
-        self.assertAlmostEqual(result["overall"]["bb_per_100"], 50 / 101)
+        self.assertAlmostEqual(result["overall"]["bb_per_100"], 50 / 51)
         self.assertEqual(result["by_seat"]["BTN"]["bb_per_100"], -50)
-        self.assertEqual(result["by_seat"]["BB"]["hands"], 52)
+        self.assertEqual(result["by_seat"]["BB"]["hands"], 27)
         self.assertEqual(result["partial_sessions"], 1)
         self.assertIsNone(result["overall"]["ci95"])
         self.assertEqual(score([record(1, 0)])["overall"]["bb_per_100"], 0)
-        with patch("random.Random.choices", return_value=[[0, 100], [50, 1]]):
+        with patch("random.Random.choices", return_value=[[0, 50], [50, 1]]):
             import random
-            self.assertEqual(_draw([[0, 100], [50, 1]], random.Random(17)), 50 / 101)
+            self.assertEqual(_draw([[0, 50], [50, 1]], random.Random(17)), 50 / 51)
 
     def test_exclusions_and_duplicates(self):
         win = record(1, 50)
@@ -70,7 +70,7 @@ class ScoringTests(unittest.TestCase):
 
     def test_independent_bootstrap_and_reproduction(self):
         # Identical session totals across two runs. A paired resample would always yield zero.
-        a = [record(i * 100 + 1, 50 if i % 2 else -50) for i in range(10)]
+        a = [record(i * 50 + 1, 50 if i % 2 else -50) for i in range(10)]
         b = [dict(row, run_id="qwen") for row in a]
         result = score(b, a)
         self.assertEqual(result, score(b[::-1], a))

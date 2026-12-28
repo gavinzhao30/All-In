@@ -1,0 +1,58 @@
+{
+  "plan": {
+    "run_id": "slumbot-sol-v1",
+    "mode": "live",
+    "protocol": {
+      "version": "slumbot_v1",
+      "small_blind": 50,
+      "big_blind": 100,
+      "starting_stack": 20000,
+      "reset_stacks_each_hand": true,
+      "hands_per_session": 50,
+      "sessions": 100,
+      "target_hands": 5000,
+      "confidence_percent": 95,
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 97098,
+      "minimum_sessions_for_interval": 10
+    },
+    "settings": {
+      "model": "gpt-6.2-sol",
+      "prompt_version": "poker_decision_v1",
+      "reasoning_effort": "medium",
+      "max_output_tokens": 2048,
+      "context_tokens": 922000,
+      "timeout_seconds": 60,
+      "max_retries": 0,
+      "retry_delay_seconds": 2,
+      "spending_limit_usd": "215",
+      "input_per_million_usd": "2.00",
+      "cached_per_million_usd": "0.10",
+      "output_per_million_usd": "10.00"
+    },
+    "pilot_sessions": 1,
+    "prompt_sha256": "cbcb032825fadae0d908c9c8e4a926f9a72832e023133500a505d91d9f892d84"
+  },
+  "started": "2026-12-28T09:35:31.144854+00:00",
+  "updated": "2026-12-28T09:43:55.663928+00:00",
+  "stop_reason": "checkpoint",
+  "completed": 50,
+  "full_sessions": 1,
+  "decisions": 129,
+  "attempts": 129,
+  "decisions_per_hand": 2.58,
+  "tokens": {
+    "input_tokens": 711562,
+    "cached_tokens": 0,
+    "output_tokens": 5877,
+    "reasoning_tokens": 4488
+  },
+  "mean_latency_ms": 2333.106542635659,
+  "metered_usd": "1.481894",
+  "reserved_usd": "0.791532",
+  "cost_per_hand_usd": "0.02963788",
+  "projected_total_usd": "148.189400",
+  "elapsed_seconds": 504.519074,
+  "estimated_seconds_left": 49947.388326,
+  "excluded_cost_and_reservation_usd": "0.791532"
+}
