@@ -1,0 +1,146 @@
+"""Durable request boundaries and sanitized match exports."""
+
+import json
+import os
+import sqlite3
+from datetime import datetime, timezone
+
+from .adapter import BIG_BLIND, HANDS_PER_SESSION, STACK, Session
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def write_json(path, value):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def hand_key(index):
+    session, hand = divmod(index - 1, HANDS_PER_SESSION)
+    return session + 1, hand + 1
+
+
+def public_response(message, view):
+    # Export only fields validated by Session.receive. Folded cards can be in the wire response.
+    clean = {k: message[k] for k in ("client_pos", "hole_cards", "board", "action", "old_action",
+                                    "winnings") if k in message}
+    for k in ("session_num_hands", "session_total"):
+        if type(message.get(k)) is int:
+            clean[k] = message[k]
+    if "revealed_hole_cards" in view["opponent"]:
+        clean["bot_hole_cards"] = view["opponent"]["revealed_hole_cards"]
+    return clean
+
+
+class Journal:
+    """The private database is authoritative. JSONL files can be rebuilt after a crash."""
+
+    def __init__(self, folder, run_id):
+        self.folder = folder
+        self.run_id = run_id
+        path = folder / "private.sqlite3"
+        self.db = sqlite3.connect(path)
+        if os.name != "nt":
+            path.chmod(0o600)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript("""
+            CREATE TABLE IF NOT EXISTS requests (
+                id INTEGER PRIMARY KEY, hand INTEGER, decision_id TEXT, increment TEXT,
+                started TEXT, response TEXT, settlement TEXT, confirmed TEXT
+            );
+            CREATE INDEX IF NOT EXISTS hands ON requests(hand);
+            CREATE TABLE IF NOT EXISTS server (id INTEGER PRIMARY KEY, token TEXT);
+        """)
+
+    def begin(self, hand, decision_id, increment):
+        with self.db:
+            cursor = self.db.execute(
+                "INSERT INTO requests(hand,decision_id,increment,started) VALUES(?,?,?,?)",
+                (hand, decision_id, increment, now()))
+        return cursor.lastrowid
+
+    def unsent(self, request_id):
+        with self.db:
+            self.db.execute("DELETE FROM requests WHERE id=? AND response IS NULL", (request_id,))
+
+    def confirm(self, request_id, message, view, token):
+        settlement = json.dumps(view) if "result" in view else None
+        clean = public_response(message, view)
+        if settlement and "session_num_hands" in clean:
+            last = self.db.execute(
+                "SELECT response FROM requests WHERE settlement IS NOT NULL ORDER BY id DESC LIMIT 1"
+            ).fetchone()
+            previous = json.loads(last[0]) if last else {}
+            if "session_num_hands" in previous:
+                if clean["session_num_hands"] != previous["session_num_hands"] + 1:
+                    raise Paused("server_hand_count_mismatch")
+                if ("session_total" in clean and "session_total" in previous
+                        and clean["session_total"] - previous["session_total"] != clean["winnings"]):
+                    raise Paused("server_total_mismatch")
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO server VALUES(1,?)", (token,))
+            self.db.execute("UPDATE requests SET response=?, settlement=?, confirmed=? WHERE id=?",
+                            (json.dumps(clean), settlement, now(), request_id))
+
+    def restore(self, decisions):
+        last = self.db.execute("SELECT * FROM requests ORDER BY id DESC LIMIT 1").fetchone()
+        token = self.db.execute("SELECT token FROM server").fetchone()
+        index = 1 if last is None else last["hand"] + int(last["settlement"] is not None)
+        session = Session()
+        view = None
+        _, number = hand_key(index)
+        rows = self.db.execute("SELECT * FROM requests WHERE hand>=? ORDER BY id",
+                               (index - number + 1,))
+        for row in rows:
+            if row["response"] is None:
+                raise Paused("unconfirmed_slumbot_request")
+            if row["decision_id"]:
+                result = decisions.log.latest[row["decision_id"]]
+                if session.encode(result["action"]) != row["increment"]:
+                    raise ValueError("Saved action differs from the submitted increment.")
+            _, n = hand_key(row["hand"])
+            view = session.receive(n, json.loads(row["response"]))
+            if "result" in view:
+                view = None
+        return index, session, view, token[0] if token else None
+
+    def export(self, reason):
+        hands = self.folder / "hands.jsonl"
+        messages = self.folder / "messages.jsonl"
+        hand_tmp = hands.with_suffix(".tmp")
+        msg_tmp = messages.with_suffix(".tmp")
+        with hand_tmp.open("w", encoding="utf-8") as out, msg_tmp.open("w", encoding="utf-8") as log:
+            pending = None
+            for row in self.db.execute("SELECT * FROM requests ORDER BY id"):
+                session, number = hand_key(row["hand"])
+                ids = {"run_id": self.run_id, "session_id": session, "hand_number": number,
+                       "hand_id": row["hand"]}
+                reply = json.loads(row["response"]) if row["response"] else None
+                event = {**ids, "request_id": row["id"], "decision_id": row["decision_id"],
+                         "increment": row["increment"], "response": reply,
+                         "started": row["started"], "confirmed": row["confirmed"]}
+                log.write(json.dumps(event) + "\n")
+                if pending is None:
+                    pending = {**ids, "big_blind": BIG_BLIND, "small_blind": BIG_BLIND // 2,
+                               "starting_stack": STACK, "seat": None}
+                if reply:
+                    pending["seat"] = "BTN" if reply["client_pos"] else "BB"
+                if row["settlement"]:
+                    hand = json.loads(row["settlement"])
+                    net = hand["result"]["player_net"]
+                    pending.update(status="settled", included=True, visible=hand, net_chips=net,
+                                   net_bb=net / BIG_BLIND, exclusion_reason=None)
+                    out.write(json.dumps(pending) + "\n")
+                    pending = None
+            if pending:
+                pending.update(status="unresolved", included=False, exclusion_reason=reason)
+                out.write(json.dumps(pending) + "\n")
+        msg_tmp.replace(messages)
+        hand_tmp.replace(hands)
+
+
+class Paused(Exception):
+    """Stop at the last durable boundary and report a public reason code."""

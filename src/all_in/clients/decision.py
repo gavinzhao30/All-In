@@ -127,7 +127,8 @@ class DecisionClient:
         self.log.close()
 
     def decide(self, turn: dict, *, decision_id: str, case_id: str | None = None,
-               match_id: str | None = None, technical_retries: int = 0) -> dict:
+               match_id: str | None = None, technical_retries: int = 0,
+               transient_only: bool = False) -> dict:
         """Retry technical failures with a bounded delay and reuse completed decisions."""
         if self.log.file.closed:
             raise ValueError("This run is closed.")
@@ -143,6 +144,7 @@ class DecisionClient:
             "hand_number": turn["game"]["hand_number"],
             "input_sha256": hashlib.sha256(body).hexdigest(),
         }
+        retryable = TRANSIENT_ERRORS if transient_only else RETRYABLE
         previous = self.log.latest.get(decision_id)
         first = 1
         retry_until = technical_retries
@@ -151,7 +153,7 @@ class DecisionClient:
                 raise ValueError("Decision ID reused with different input or identifiers.")
             # An explicit technical retry policy can recover a recorded error.
             # A start with no result could already have incurred a charge.
-            if (previous["event"] != "result" or previous["status"] not in RETRYABLE
+            if (previous["event"] != "result" or previous["status"] not in retryable
                     or not technical_retries):
                 return {**deepcopy(previous), "reused": True}
             first = previous["attempt"] + 1
@@ -186,7 +188,7 @@ class DecisionClient:
                              "action": None, "input": payload["input"]})
             entry = self._request(turn, payload, base)
             self.log.append(entry)
-            retry = (entry["status"] in RETRYABLE and attempt <= retry_until
+            retry = (entry["status"] in retryable and attempt <= retry_until
                      or entry["status"] == "rate_limited" and attempt <= self.settings.max_retries)
             if not retry:
                 return deepcopy(entry)

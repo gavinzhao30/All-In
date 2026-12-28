@@ -258,7 +258,7 @@ OpenAI and Qwen share the technical, strategic and competitive benchmarks. Qwen 
 | --- | --- | --- |
 | [Technical correctness](https://linear.app/gavin-zhao/issue/ALLIN-8) | Frozen technical suite | Share of positions with a valid, legal first model reply |
 | [Strategic decision quality](https://linear.app/gavin-zhao/issue/ALLIN-89) | Separate heads-up positions with offline OpenSolver references | Preferred action accuracy and solver-supported action rate group legal sizes by type. EV loss accounts for sizing in BB and as a share of the pot. |
-| [Competitive performance](https://linear.app/gavin-zhao/issue/ALLIN-94) | [Slumbot](docs/slumbot-protocol.md), 25 hands per session, fresh 200 BB stacks per hand | Net BB/100 with a 95% confidence interval across sessions |
+| [Competitive performance](https://linear.app/gavin-zhao/issue/ALLIN-94) | [Slumbot](docs/slumbot-protocol.md), 100 hands per session, fresh 200 BB stacks per hand | Net BB/100 with a 95% confidence interval across sessions |
 
 #### OpenSolver validation
 
@@ -299,9 +299,9 @@ Use the [JSON results](reports/openai_technical_v1.json) to compare model versio
 
 ### Competitive evaluation against Slumbot
 
-The [Slumbot protocol](docs/slumbot-protocol.md) targets **5,000 completed hands** in 200 sessions. Each player starts every hand with 20,000 chips at 50/100 blinds. Hand 25 includes the full visible record of the preceding 24 hands. The next session starts with empty history. The [offline adapter](src/all_in/slumbot/adapter.py) uses PokerKit to reconstruct the table and verify wagers. Slumbot controls the deals, seats and opponent actions.
+The [Slumbot protocol](docs/slumbot-protocol.md) targets **10,000 completed hands in 100 sessions of 100 hands**. Each player starts every hand with 20,000 chips at 50/100 blinds. Hand 100 includes the full visible record of the preceding 99 hands. The next session starts with empty history. The [offline adapter](src/all_in/slumbot/adapter.py) uses PokerKit to reconstruct the table and verify wagers. Slumbot controls the deals, seats and opponent actions.
 
-The [live pilot](https://linear.app/gavin-zhao/issue/ALLIN-99) will verify game settings and measure cost and speed before choosing between 5,000 and 10,000 hands. Lock the target before reviewing win rates. [ALLIN-100](https://linear.app/gavin-zhao/issue/ALLIN-100) will bring the three results together with each run’s own model and costs.
+The [live pilot](https://linear.app/gavin-zhao/issue/ALLIN-99) will verify game settings and measure cost and speed to check the budget for 10,000 hands. The [match runner](scripts/run_slumbot.py) saves each decision and settlement. The [offline scorer](scripts/score_slumbot.py) produces Markdown and JSON with BB/100 by seat and a session bootstrap interval. [Run the offline example](docs/slumbot-protocol.md#run-and-score-a-match). [ALLIN-100](https://linear.app/gavin-zhao/issue/ALLIN-100) will bring the three results together with each run’s own model and costs.
 
 ### Qwen adaptation experiments
 

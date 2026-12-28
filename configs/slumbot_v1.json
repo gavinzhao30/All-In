@@ -4,8 +4,11 @@
   "big_blind": 100,
   "starting_stack": 20000,
   "reset_stacks_each_hand": true,
-  "hands_per_session": 25,
-  "default_target_hands": 5000,
-  "optional_target_hands": 10000,
-  "confidence_percent": 95
+  "hands_per_session": 100,
+  "sessions": 100,
+  "target_hands": 10000,
+  "confidence_percent": 95,
+  "bootstrap_samples": 10000,
+  "bootstrap_seed": 97098,
+  "minimum_sessions_for_interval": 10
 }

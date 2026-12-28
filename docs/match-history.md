@@ -58,4 +58,4 @@ The examples should report zero and two completed hands. The [schema](../schemas
 
 The [response checker](action-response.md#check-a-response-locally) runs the same validation before checking a proposed action.
 
-For [Slumbot sessions](slumbot-protocol.md), the runner supplies `reset_stack=20000` to the shared decision client and validators. This requires both seats to start every hand at 20,000 chips and accepts the seat assigned by the server. Prior hands retain their actual ending stacks, including a zero after a bust. The session starts over after 25 completed hands.
+For [Slumbot sessions](slumbot-protocol.md), the runner supplies `reset_stack=20000` to the shared decision client and validators. This requires both seats to start every hand at 20,000 chips and accepts the seat assigned by the server. Prior hands retain their actual ending stacks, including a zero after a bust. The session starts over after 100 completed hands.
