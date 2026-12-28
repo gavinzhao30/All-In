@@ -245,20 +245,20 @@ Before training, [record the comparison protocol](https://linear.app/gavin-zhao/
 | Does the model understand poker? | New problems with independently checked answers | Accuracy and error counts by topic |
 | Does it return usable actions? | Technical suite and simulated hands | Legality of the first model reply, sizing within legal limits, failed turns and time per decision |
 | Does it make sound decisions? | Score the first reply to each held-out OpenSolver position | Preferred action accuracy, solver-supported action rate and EV loss by street and stack depth |
-| Can it compete? | Play paired hands against fixed opponents, swapping seats | Net big blinds per 100 hands with uncertainty by opponent |
+| Can it compete? | Play hosted Slumbot sessions with full visible history | Net big blinds per 100 hands and a 95% confidence interval |
 | Can it adapt profitably? | Paired matches against unfamiliar opponents, with memory on and off | Change in returns, response speed and false adjustments |
 
 OpenAI and Qwen share the technical, strategic and competitive benchmarks. Qwen also takes the knowledge quiz and plays the adaptation experiments. A solver can support several actions in one position. We use its frequencies to score the model’s single choice.
 
 ### OpenAI baseline
 
-[Milestone 3](https://linear.app/gavin-zhao/project/all-in-0788263481e4/overview#milestone-ec4d6936-2354-4843-b1bd-b5484501b780) uses the same [decision client](docs/openai-client.md) for three separate results. The [current baseline](configs/openai_baseline.json) is **GPT-6.2 Sol** (`gpt-6.2-sol`) with **medium reasoning** for technical correctness, strategic decisions and competitive matches. Use the same cases and match schedule for the corresponding Qwen comparisons.
+[Milestone 3](https://linear.app/gavin-zhao/project/all-in-0788263481e4/overview#milestone-ec4d6936-2354-4843-b1bd-b5484501b780) uses the same [decision client](docs/openai-client.md) for three separate results. The [current baseline](configs/openai_baseline.json) is **GPT-6.2 Sol** (`gpt-6.2-sol`) with **medium reasoning** for technical correctness, strategic decisions and competitive matches. Qwen uses the same technical and strategic cases. Slumbot deals independent hands to each model under the same match rules.
 
 | Evaluation | Inputs | Report |
 | --- | --- | --- |
 | [Technical correctness](https://linear.app/gavin-zhao/issue/ALLIN-8) | Frozen technical suite | Share of positions with a valid, legal first model reply |
 | [Strategic decision quality](https://linear.app/gavin-zhao/issue/ALLIN-89) | Separate heads-up positions with offline OpenSolver references | Preferred action accuracy and solver-supported action rate group legal sizes by type. EV loss accounts for sizing in BB and as a share of the pot. |
-| [Competitive performance](https://linear.app/gavin-zhao/issue/ALLIN-94) | Paired PokerKit sessions against two fixed opponents with seats exchanged | Net big blinds per 100 hands by opponent, with uncertainty |
+| [Competitive performance](https://linear.app/gavin-zhao/issue/ALLIN-94) | [Slumbot](docs/slumbot-protocol.md), 25 hands per session, fresh 200 BB stacks per hand | Net BB/100 with a 95% confidence interval across sessions |
 
 #### OpenSolver validation
 
@@ -297,9 +297,13 @@ Send only the turn JSON to the model. Keep all cases, histories and close varian
 
 Use the [JSON results](reports/openai_technical_v1.json) to compare model versions or [replay the saved decisions offline](reports/openai_technical_v1.md#reproduction).
 
-**Next.** [ALLIN-94](https://linear.app/gavin-zhao/issue/ALLIN-94) measures GPT-6.2 Sol in paired matches against two fixed opponents. [ALLIN-100](https://linear.app/gavin-zhao/issue/ALLIN-100) will bring the three results together with each run’s own model and costs.
+### Competitive evaluation against Slumbot
 
-### Full matches
+The [Slumbot protocol](docs/slumbot-protocol.md) targets **5,000 completed hands** in 200 sessions. Each player starts every hand with 20,000 chips at 50/100 blinds. Hand 25 includes the full visible record of the preceding 24 hands. The next session starts with empty history. The [offline adapter](src/all_in/slumbot/adapter.py) uses PokerKit to reconstruct the table and verify wagers. Slumbot controls the deals, seats and opponent actions.
+
+The [live pilot](https://linear.app/gavin-zhao/issue/ALLIN-99) will verify game settings and measure cost and speed before choosing between 5,000 and 10,000 hands. Lock the target before reviewing win rates. [ALLIN-100](https://linear.app/gavin-zhao/issue/ALLIN-100) will bring the three results together with each run’s own model and costs.
+
+### Qwen adaptation experiments
 
 Replay paired deals with seats swapped across several stack depths. Use unseen versions of tight and loose, aggressive and passive opponents, including frequent callers, extreme aggressors, very selective players, balanced players and opponents that adapt.
 
@@ -343,7 +347,7 @@ The [All In project](https://linear.app/gavin-zhao/project/all-in-0788263481e4) 
 | --- | --- | --- |
 | 1. Project setup | A shared repository and reproducible Python setup | [ALLIN-1](https://linear.app/gavin-zhao/issue/ALLIN-1/set-up-the-project-repo) |
 | 2. Model interface | One format for turn inputs, actions, sizing and history | [ALLIN-4](https://linear.app/gavin-zhao/issue/ALLIN-4/define-one-format-for-poker-decisions) |
-| 3. OpenAI baseline | Technical correctness, strategic action agreement, EV loss and paired match returns | [ALLIN-8](https://linear.app/gavin-zhao/issue/ALLIN-8), [ALLIN-86](https://linear.app/gavin-zhao/issue/ALLIN-86), [ALLIN-89](https://linear.app/gavin-zhao/issue/ALLIN-89), [ALLIN-94](https://linear.app/gavin-zhao/issue/ALLIN-94) |
+| 3. OpenAI baseline | Technical correctness, strategic action agreement, EV loss and Slumbot BB/100 | [ALLIN-8](https://linear.app/gavin-zhao/issue/ALLIN-8), [ALLIN-86](https://linear.app/gavin-zhao/issue/ALLIN-86), [ALLIN-89](https://linear.app/gavin-zhao/issue/ALLIN-89), [ALLIN-94](https://linear.app/gavin-zhao/issue/ALLIN-94) |
 | 4. PokerKit simulator | A complete hand, replayable matches and a model-controlled seat | [ALLIN-13](https://linear.app/gavin-zhao/issue/ALLIN-13/run-a-single-heads-up-cash-game-hand), [ALLIN-16](https://linear.app/gavin-zhao/issue/ALLIN-16/run-and-replay-a-full-match), [ALLIN-19](https://linear.app/gavin-zhao/issue/ALLIN-19/connect-an-llm-player) |
 | 5. Curriculum and training data | Rules and math, game theory, strategy, opponent lessons and an audited dataset | [ALLIN-43](https://linear.app/gavin-zhao/issue/ALLIN-43/teach-the-rules-and-mathematics-behind-a-decision), [ALLIN-49](https://linear.app/gavin-zhao/issue/ALLIN-49/teach-equilibrium-and-strategic-reasoning), [ALLIN-53](https://linear.app/gavin-zhao/issue/ALLIN-53/teach-strategy-across-streets-and-stack-depths), [ALLIN-60](https://linear.app/gavin-zhao/issue/ALLIN-60/teach-opponent-modeling-and-exploitative-play), [ALLIN-22](https://linear.app/gavin-zhao/issue/ALLIN-22/prepare-the-first-supervised-dataset) |
 | 6. Independent evaluation | Unseen match opponents and separate tests of knowledge, play and adaptation | [ALLIN-26](https://linear.app/gavin-zhao/issue/ALLIN-26/build-the-held-out-match-benchmark), [ALLIN-67](https://linear.app/gavin-zhao/issue/ALLIN-67/score-knowledge-execution-and-adaptation-independently) |

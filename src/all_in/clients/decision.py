@@ -65,7 +65,7 @@ class Settings:
             raise ValueError("Expected a nonnegative retry delay.")
 
 
-def validate_reply(turn, reply):
+def validate_reply(turn, reply, *, reset_stack=None):
     """Check a live or saved model reply without sending another request."""
     if reply.status != "completed":
         return reply.status, None, None
@@ -76,7 +76,7 @@ def validate_reply(turn, reply):
     except (ValueError, RecursionError):
         return "invalid_json", None, None
     try:
-        added = chips_added(turn, action)
+        added = chips_added(turn, action, reset_stack=reset_stack)
     except ValidationError:
         return "invalid_schema", None, None
     except ValueError:
@@ -101,7 +101,9 @@ class DecisionClient:
     """Use as a context manager. A decision ID must be unique within its run."""
 
     def __init__(self, transport, *, run_id: str, settings: Settings | None = None,
-                 log_dir: Path = ROOT / "runs", suite_digest: str | None = None):
+                 log_dir: Path = ROOT / "runs", suite_digest: str | None = None,
+                 reset_stack: int | None = None):
+        self.reset_stack = reset_stack
         self.settings = settings or Settings.load()
         self.budget = Budget(self.settings)
         self.transport = transport
@@ -114,6 +116,8 @@ class DecisionClient:
             "mode": transport.mode, "settings": asdict(self.settings),
             "instructions": self.prompt, "suite_digest": suite_digest,
         }
+        if reset_stack is not None:
+            metadata["reset_stack"] = reset_stack
         self.log = RunLog(log_dir, self.run_id, metadata, self.budget)
 
     def __enter__(self):
@@ -129,7 +133,7 @@ class DecisionClient:
             raise ValueError("This run is closed.")
         if type(technical_retries) is not int or not 0 <= technical_retries <= 5:
             raise ValueError("Expected zero to five technical retries.")
-        validate_turn(turn)
+        validate_turn(turn, reset_stack=self.reset_stack)
         payload = _payload(self.settings, self.prompt, turn)
         body = payload["input"].encode("utf-8")
         ids = {
@@ -196,7 +200,7 @@ class DecisionClient:
         except OSError:
             reply = Reply(None, None, "network_error")
         latency = round((time.monotonic() - started) * 1000, 3)
-        status, action, added = validate_reply(turn, reply)
+        status, action, added = validate_reply(turn, reply, reset_stack=self.reset_stack)
         cost = self.budget.cost(reply.usage) if reply.usage else None
         return {
             **base, "event": "result", "status": status, "raw_reply": reply.text,

@@ -57,3 +57,5 @@ python -m unittest tests.test_match_history -v
 The examples should report zero and two completed hands. The [schema](../schemas/turn-input.schema.json) checks allowed fields and card visibility. The checker also traces action order, street transitions, chip movements, payouts, button rotation and stack continuity. It assumes heads-up play with fixed blinds and no rake or rebuys. Determining the winning hand and computing legal sizing bounds remain the rules engine's job.
 
 The [response checker](action-response.md#check-a-response-locally) runs the same validation before checking a proposed action.
+
+For [Slumbot sessions](slumbot-protocol.md), the runner supplies `reset_stack=20000` to the shared decision client and validators. This requires both seats to start every hand at 20,000 chips and accepts the seat assigned by the server. Prior hands retain their actual ending stacks, including a zero after a bust. The session starts over after 25 completed hands.

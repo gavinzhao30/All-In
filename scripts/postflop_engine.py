@@ -40,6 +40,8 @@ def play(bb, order, stacks, cards, board, lines, shown=()):
     for index, tokens in enumerate(lines):
         deal(state, index, board)
         for token in tokens:
+            if state.actor_index is None:
+                raise ValueError("Action after betting closed.")
             actor = order[state.actor_index]
             amount = None
             if token in ("x", "c"):
@@ -48,6 +50,8 @@ def play(bb, order, stacks, cards, board, lines, shown=()):
                     raise ValueError("Invalid check or call in template.")
                 state.check_or_call()
             elif token == "f":
+                if not state.checking_or_calling_amount:
+                    raise ValueError("Cannot fold when checking is free.")
                 action = "fold"
                 state.fold()
             else:
@@ -85,12 +89,18 @@ def snapshot(spot, history):
     state, actions = play(bb, order, stacks, cards, board, lines)
     if state.actor_index != order.index(PLAYER) or state.street_index != ROUNDS.index(spot.street):
         raise ValueError(f"{spot.id}: wrong decision point")
+    return decision_view(state, order, stacks, bb, cards, board, actions, history)
+
+
+def decision_view(state, order, stacks, bb, cards, board, actions, history):
+    """Build the shared player view at a verified PokerKit decision point."""
     turn = {
         "game": {
             "variant": "heads_up_no_limit_holdem", "format": "cash",
             "hand_number": len(history) + 1, "small_blind": bb // 2, "big_blind": bb,
         },
-        "table": {"street": spot.street, "community_cards": board, "pot": state.total_pot_amount},
+        "table": {"street": ROUNDS[state.street_index], "community_cards": board,
+                  "pot": state.total_pot_amount},
         "action_history": actions, "legal_actions": legal_actions(state), "match_history": history,
     }
     for index, seat in enumerate(order):

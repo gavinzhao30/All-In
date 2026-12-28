@@ -161,7 +161,7 @@ def _check_hand(hand: dict, game: dict) -> None:
     _check_payout(hand, paid, None)
 
 
-def validate_turn(turn: dict) -> None:
+def validate_turn(turn: dict, *, reset_stack: int | None = None) -> None:
     """Check structure, complete chronology, public cards and chip continuity."""
     TURN.validate(turn)
     game = turn["game"]
@@ -173,7 +173,13 @@ def validate_turn(turn: dict) -> None:
     for number, hand in enumerate([*history, turn], start=1):
         if hand is not turn and hand["hand_number"] != number:
             raise ValueError(f"Expected completed hand {number} in chronological order.")
-        if previous:
+        if reset_stack is not None:
+            # Hosted matches assign seats and buy both players in again each deal.
+            if type(reset_stack) is not int or any(
+                hand[seat]["starting_stack"] != reset_stack for seat in SEATS
+            ):
+                raise ValueError(f"Hand {number}: expected fresh stacks of {reset_stack}.")
+        elif previous:
             if hand["player"]["position"] == previous["player"]["position"]:
                 raise ValueError(f"Hand {number}: the button must alternate.")
             for seat in SEATS:

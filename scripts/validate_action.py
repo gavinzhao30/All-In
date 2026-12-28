@@ -14,9 +14,9 @@ else:  # Direct invocation from the repository root.
 RESPONSE = validator("action-response.schema.json")
 
 
-def chips_added(turn: dict, response: dict) -> int:
+def chips_added(turn: dict, response: dict, *, reset_stack: int | None = None) -> int:
     """Validate both objects and return the additional chips for this decision."""
-    validate_turn(turn)
+    validate_turn(turn, reset_stack=reset_stack)
     RESPONSE.validate(response)
     legal = turn["legal_actions"]
     action = response["action"]

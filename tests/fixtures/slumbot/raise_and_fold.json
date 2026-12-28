@@ -1,0 +1,7 @@
+[
+  {"old_action":"","action":"","client_pos":1,"hole_cards":["Ts","7d"],"board":[]},
+  {"old_action":"","action":"b250b750","client_pos":1,"hole_cards":["Ts","7d"],"board":[]},
+  {"action":"b250b750f","client_pos":1,"hole_cards":["Ts","7d"],"board":[],
+   "bot_hole_cards":["4d","4c"],"winnings":-250,"won_pot":-1000,"session_num_hands":18,
+   "baseline_winnings":-650,"session_total":9050,"session_baseline_total":4450}
+]
