@@ -1,8 +1,8 @@
 # Slumbot pre-run budget
 
-The [completed evaluation](openai_competitive_v1.md) includes these 50 hands as session one of the [combined dataset](../runs/openai-competitive-v1/). Figures below document the original budget decision.
+The [completed evaluation](openai_competitive_v1.md) includes these 50 hands as session one of the [combined dataset](../runs/openai-competitive-v1/). Figures below document the original budget decision. The local formula omitted the cache-write premium. See the [final cost reconciliation](openai_competitive_v1.md#api-costs) for the observed credit decrease and revised estimate.
 
-**The first 50 live hands cost $1.481894.** The revised benchmark has 100 sessions of 50 hands (5,000 total). Each deal starts at 200 BB. The model sees every earlier public hand in its session. Session two starts with empty history.
+**The runner estimated $1.481894 for the first 50 live hands.** The revised benchmark has 100 sessions of 50 hands (5,000 total). Each deal starts at 200 BB. The model sees every earlier public hand in its session. Session two starts with empty history.
 
 | Pilot measurement | Observed |
 | --- | ---: |

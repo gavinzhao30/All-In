@@ -301,7 +301,9 @@ Use the [JSON results](reports/openai_technical_v1.json) to compare model versio
 
 GPT-6.2 Sol finished **5,000 hands against Slumbot at −13.51 BB/100**. The 95% confidence interval spans −44.42 to +16.03 BB/100. Sol lost 675.73 BB in the sample, and the interval includes both winning and losing long-run rates. See the [competitive report](reports/openai_competitive_v1.md), [JSON results](reports/openai_competitive_v1.json) and [combined dataset](runs/openai-competitive-v1/).
 
-The [protocol](docs/slumbot-protocol.md) uses 100 sessions of 50 hands. Each deal starts with 20,000 chips per player at 50/100 blinds. Hand 50 includes all 49 earlier visible hands. The next session starts with empty history. The [runner](scripts/run_slumbot.py) recorded $168.843847 in metered usage, including the first 50 hands once. Including $0.672114 from earlier excluded play brings total metered competitive spend to **$169.515961**. The [offline audit](scripts/audit_slumbot_match.py) replays the saved decisions and settlements. [Run the offline example](docs/slumbot-protocol.md#run-and-score-a-match).
+The [protocol](docs/slumbot-protocol.md) uses 100 sessions of 50 hands. Each deal starts with 20,000 chips per player at 50/100 blinds. Hand 50 includes all 49 earlier visible hands. The next session starts with empty history. Sol gained 1,309.50 BB at showdown and lost 1,985.23 BB in hands that ended with a fold. [Hand and betting breakdowns](reports/openai_competitive_v1.md#where-the-chips-went) · [Offline replay](reports/openai_competitive_v1.md#reproduction)
+
+Account credits fell by **$208.58** during the evaluation period. The runner’s **$169.52** estimate included earlier excluded play and omitted the premium for cache writes. Estimated write costs explain most of the difference. Exact attribution requires itemized billing data. [Cost reconciliation](reports/openai_competitive_v1.md#api-costs)
 
 ### Qwen adaptation experiments
 

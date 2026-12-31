@@ -14,7 +14,7 @@
 | EV coverage | **4,890 / 5,000 · 97.80%** | 4,428 direct values and 462 interpolations. The other 110 decisions still count toward both action metrics. |
 | Legal first replies | **5,000 / 5,000** | No invalid replies, exclusions or missing positions. The evaluated and legal denominators coincide. |
 
-These are decisions in isolation. A model can choose an action that the solver rarely takes yet lose very little EV. Conversely, a bet can earn full action credit while losing EV because of its size. The [paired match evaluation](https://linear.app/gavin-zhao/issue/ALLIN-94) will measure realized profit against fixed opponents. This test cannot predict a win rate in BB per 100 hands.
+These are decisions in isolation. A model can choose an action that the solver rarely takes yet lose very little EV. Conversely, a bet can earn full action credit while losing EV because of its size. The [competitive evaluation](openai_competitive_v1.md) measures realized profit in BB per 100 hands over 5,000 hands against hosted Slumbot.
 
 ## Results by street and depth
 
