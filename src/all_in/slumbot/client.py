@@ -36,6 +36,9 @@ class SlumbotClient:
                         raise NotSent("connection_failed") from None
                     time.sleep(2 ** attempt)
                     continue
+                # Give the server time to finish a deal before declaring a wager uncertain.
+                if connection.sock is not None:
+                    connection.sock.settimeout(120)
                 connection.request("POST", path, json.dumps(body), {"Content-Type": "application/json"})
                 response = connection.getresponse()
                 if response.status != 200:

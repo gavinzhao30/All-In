@@ -70,6 +70,8 @@ Reuse the hand number until settlement. A response with `result` completes the h
 
 ## Run and score a match
 
+The [completed Sol evaluation](../reports/openai_competitive_v1.md) contains one chronological [5,000-hand ledger](../runs/openai-competitive-v1/hands.jsonl). Use the [replay instructions](../reports/openai_competitive_v1.md#reproduction) to verify it offline.
+
 Use the dependencies above. From the repository root, run the [match runner](../scripts/run_slumbot.py) on 51 synthetic hands to cross a session boundary. The scripted opponent folds or shoves for predictable payouts. These examples test accounting and require zero API credits.
 
 ```sh
@@ -98,6 +100,8 @@ The runner prints progress every ten hands. The manifest records metered API spe
 | `private.sqlite3` | Local recovery database containing the server token. Keep this file and its sidecars private. |
 
 Each request is recorded before transmission. A confirmed response, settlement and latest token commit together. On restart the runner rebuilds the current session and reuses saved valid decisions. It rebuilds both public exports at each stop. A failed connection before transmission can be retried. An unconfirmed request blocks further play until the server outcome can be established. The public API has no documented reconciliation endpoint. An interrupted model request with unknown billing also pauses for review.
+
+For a reviewed, unrecoverable Slumbot request, supply `--retire-unconfirmed REQUEST_ID` once. The runner checks the paused state and last request ID, flags the incomplete deal in the message journal, clears the server token and obtains a fresh deal. It preserves the history of settled hands, charges and original request IDs. The new deal gets distinct decision IDs. For a saved HTTP 403, use `--access-restored` only after verifying model access. The runner also checks model access before bounded retries of a new denial.
 
 ### Statistical checks
 

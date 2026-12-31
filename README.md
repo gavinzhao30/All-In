@@ -299,9 +299,9 @@ Use the [JSON results](reports/openai_technical_v1.json) to compare model versio
 
 ### Competitive evaluation against Slumbot
 
-The [Slumbot protocol](docs/slumbot-protocol.md) targets **5,000 completed hands in 100 sessions of 50 hands**. Each player starts every hand with 20,000 chips at 50/100 blinds. Hand 50 includes the full visible record of the preceding 49 hands. The next session starts with empty history. The [offline adapter](src/all_in/slumbot/adapter.py) uses PokerKit to reconstruct the table and verify wagers. Slumbot controls the deals, seats and opponent actions.
+GPT-6.2 Sol finished **5,000 hands against Slumbot at −13.51 BB/100**. The 95% confidence interval spans −44.42 to +16.03 BB/100. Sol lost 675.73 BB in the sample, and the interval includes both winning and losing long-run rates. See the [competitive report](reports/openai_competitive_v1.md), [JSON results](reports/openai_competitive_v1.json) and [combined dataset](runs/openai-competitive-v1/).
 
-The [50-hand live pilot](reports/slumbot_budget_v1.md) cost **$1.481894** for 129 decisions. At that rate, 5,000 hands would cost about **$148.19** before allowances. The [match runner](scripts/run_slumbot.py) saves each decision and settlement. The [offline scorer](scripts/score_slumbot.py) produces Markdown and JSON with BB/100 by seat and a session bootstrap interval. [Run the offline example](docs/slumbot-protocol.md#run-and-score-a-match). [ALLIN-100](https://linear.app/gavin-zhao/issue/ALLIN-100) will bring the three results together with each run’s own model and costs.
+The [protocol](docs/slumbot-protocol.md) uses 100 sessions of 50 hands. Each deal starts with 20,000 chips per player at 50/100 blinds. Hand 50 includes all 49 earlier visible hands. The next session starts with empty history. The [runner](scripts/run_slumbot.py) recorded $168.843847 in metered usage, including the first 50 hands once. Including $0.672114 from earlier excluded play brings total metered competitive spend to **$169.515961**. The [offline audit](scripts/audit_slumbot_match.py) replays the saved decisions and settlements. [Run the offline example](docs/slumbot-protocol.md#run-and-score-a-match).
 
 ### Qwen adaptation experiments
 

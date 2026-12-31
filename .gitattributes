@@ -2,3 +2,5 @@
 /runs/technical-*-v1-live.jsonl text eol=lf
 /runs/strategic-v1/*.jsonl text eol=lf
 /runs/openai-strategic-v1/live/*.jsonl text eol=lf
+/runs/openai-competitive-v1/**/*.jsonl text eol=lf
+/runs/openai-competitive-v1/*.gz binary

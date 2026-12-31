@@ -54,6 +54,9 @@ class Journal:
             CREATE INDEX IF NOT EXISTS hands ON requests(hand);
             CREATE TABLE IF NOT EXISTS server (id INTEGER PRIMARY KEY, token TEXT);
             CREATE TABLE IF NOT EXISTS counters (id INTEGER PRIMARY KEY, hands INTEGER, total INTEGER);
+            CREATE TABLE IF NOT EXISTS interruptions (
+                first_id INTEGER PRIMARY KEY, last_id INTEGER UNIQUE, hand INTEGER, recorded TEXT
+            );
         """)
 
     def begin(self, hand, decision_id, increment):
@@ -93,6 +96,24 @@ class Journal:
             self.db.execute("UPDATE requests SET response=?, settlement=?, confirmed=? WHERE id=?",
                             (json.dumps(clean), settlement, now(), request_id))
 
+    def retire_unconfirmed(self, request_id):
+        """Preserve a reviewed, unresolved deal and disconnect its token before a fresh deal."""
+        with self.db:
+            last = self.db.execute("SELECT * FROM requests ORDER BY id DESC LIMIT 1").fetchone()
+            if not last or last["id"] != request_id or last["response"] is not None:
+                raise ValueError("Only the last unconfirmed request can be retired.")
+            start = self.db.execute(
+                "SELECT max(id) FROM requests WHERE hand=? AND increment IS NULL", (last["hand"],)
+            ).fetchone()[0]
+            self.db.execute("INSERT INTO interruptions VALUES(?,?,?,?)",
+                            (start, request_id, last["hand"], now()))
+            self.db.execute("DELETE FROM server")
+            self.db.execute("DELETE FROM counters")
+
+    def deal_suffix(self, hand):
+        row = self.db.execute("SELECT count(*) FROM interruptions WHERE hand=?", (hand,)).fetchone()
+        return f"-deal{row[0] + 1}" if row[0] else ""
+
     def restore(self, decisions):
         last = self.db.execute("SELECT * FROM requests ORDER BY id DESC LIMIT 1").fetchone()
         token = self.db.execute("SELECT token FROM server").fetchone()
@@ -100,7 +121,9 @@ class Journal:
         session = Session()
         view = None
         _, number = hand_key(index)
-        rows = self.db.execute("SELECT * FROM requests WHERE hand>=? ORDER BY id",
+        rows = self.db.execute("""SELECT * FROM requests WHERE hand>=? AND NOT EXISTS
+                               (SELECT 1 FROM interruptions WHERE requests.id BETWEEN first_id AND last_id)
+                               ORDER BY id""",
                                (index - number + 1,))
         for row in rows:
             if row["response"] is None:
@@ -122,7 +145,9 @@ class Journal:
         msg_tmp = messages.with_suffix(".tmp")
         with hand_tmp.open("w", encoding="utf-8") as out, msg_tmp.open("w", encoding="utf-8") as log:
             pending = None
-            for row in self.db.execute("SELECT * FROM requests ORDER BY id"):
+            for row in self.db.execute("""SELECT requests.*, interruptions.last_id
+                                        FROM requests LEFT JOIN interruptions
+                                        ON requests.id BETWEEN first_id AND last_id ORDER BY id"""):
                 session, number = hand_key(row["hand"])
                 ids = {"run_id": self.run_id, "session_id": session, "hand_number": number,
                        "hand_id": row["hand"]}
@@ -130,7 +155,11 @@ class Journal:
                 event = {**ids, "request_id": row["id"], "decision_id": row["decision_id"],
                          "increment": row["increment"], "response": reply,
                          "started": row["started"], "confirmed": row["confirmed"]}
+                if row["last_id"] is not None:
+                    event["excluded_attempt"] = row["last_id"]
                 log.write(json.dumps(event) + "\n")
+                if row["last_id"] is not None:
+                    continue
                 if pending is None:
                     pending = {**ids, "big_blind": BIG_BLIND, "small_blind": BIG_BLIND // 2,
                                "starting_stack": STACK, "seat": None}

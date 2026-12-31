@@ -1,4 +1,6 @@
-# Slumbot budget and 50-hand pilot
+# Slumbot pre-run budget
+
+The [completed evaluation](openai_competitive_v1.md) includes these 50 hands as session one of the [combined dataset](../runs/openai-competitive-v1/). Figures below document the original budget decision.
 
 **The first 50 live hands cost $1.481894.** The revised benchmark has 100 sessions of 50 hands (5,000 total). Each deal starts at 200 BB. The model sees every earlier public hand in its session. Session two starts with empty history.
 
@@ -21,11 +23,11 @@ The pilot counts once. At the observed rate, 99 further sessions cost **$146.707
 
 The session length changed while the original process was active. The stop took effect after 62 completed hands with a model request in flight on hand 63. Hands 51–62 used the old history and cost **$0.672114** over 27 additional decisions. The interrupted request has unknown billing and a **$0.119418** local reservation. Total known metered usage was **$2.154008**. After allowing for both the extra play and reservation, the projected allocation is **$156.390402**, leaving **$58.609598** under the $215 ceiling. This covers the revised target. Forecasting and eligibility used costs and hand order before any win-rate review.
 
-## Reproduce the pilot
+## Verify the budget checkpoint
 
-Run `python -m scripts.audit_slumbot_pilot runs/slumbot-pilot-v1` from the repository root using the [protocol dependencies](../docs/slumbot-protocol.md). The audit replays [server messages](../runs/slumbot-pilot-v1/messages.jsonl), matches model inputs and exact submitted actions, checks usage and totals and verifies all 50 [settlements](../runs/slumbot-pilot-v1/hands.jsonl) against Slumbot’s running totals. The 50-hand boundary was tested offline. A live second session belongs to the main run.
+Follow the [full replay instructions](openai_competitive_v1.md#reproduction). Session one covers hand IDs 1–50. Its decision IDs start with `s1-`. The 129 successful decisions for that session total $1.481894. The continuation began with a fresh server session and empty model history at hand 51.
 
-The [pilot manifest](../runs/slumbot-pilot-v1/manifest.json) reconstructs the first session from the confirmed hand-50 timestamp and original journal. The [excluded archive](../runs/slumbot-pilot-v1/excluded/) preserves the initial plan, excess attempts and interrupted request. Its hand numbers refer to the original session. Keep these rows out of the scoring input. The local continuation directory is `runs/slumbot-50/slumbot-sol-v1`. Resume with a fresh server session and apply the excluded spend and reservation to the remaining budget. The original interrupted directory is for audit only.
+The [excluded archive](../runs/openai-competitive-v1/excluded/) preserves the initial plan, excess attempts and interrupted request. Its hand numbers refer to the original session. Keep these rows out of the scoring input.
 
 ## Original preflight · December 28, 2026
 

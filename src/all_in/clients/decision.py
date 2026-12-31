@@ -128,7 +128,7 @@ class DecisionClient:
 
     def decide(self, turn: dict, *, decision_id: str, case_id: str | None = None,
                match_id: str | None = None, technical_retries: int = 0,
-               transient_only: bool = False) -> dict:
+               transient_only: bool = False, access_restored: bool = False) -> dict:
         """Retry technical failures with a bounded delay and reuse completed decisions."""
         if self.log.file.closed:
             raise ValueError("This run is closed.")
@@ -153,11 +153,12 @@ class DecisionClient:
                 raise ValueError("Decision ID reused with different input or identifiers.")
             # An explicit technical retry policy can recover a recorded error.
             # A start with no result could already have incurred a charge.
-            if (previous["event"] != "result" or previous["status"] not in retryable
+            restored = access_restored and previous["status"] == "http_403"
+            if (previous["event"] != "result" or (previous["status"] not in retryable and not restored)
                     or not technical_retries):
                 return {**deepcopy(previous), "reused": True}
             first = previous["attempt"] + 1
-            if previous["status"] in TRANSIENT_ERRORS:
+            if previous["status"] in TRANSIENT_ERRORS or restored:
                 # A resumed run gets a fresh chance after a prolonged outage.
                 retry_until += first - 1
             elif previous["attempt"] > technical_retries:

@@ -42,6 +42,10 @@ def main():
     parser.add_argument("--limit-usd")
     parser.add_argument("--pilot-sessions", type=int, default=1)
     parser.add_argument("--continue-after-pilot", action="store_true")
+    parser.add_argument("--retire-unconfirmed", type=int, metavar="REQUEST_ID",
+                        help="Exclude a reviewed, unrecoverable request and open a fresh deal.")
+    parser.add_argument("--access-restored", action="store_true",
+                        help="Retry a saved 403 once after verifying model access.")
     args = parser.parse_args()
     limit = args.limit_usd or "0"
     if args.live and dollars(limit) <= 0:
@@ -56,7 +60,8 @@ def main():
         stop = TARGET
     result = run(args.folder, SlumbotClient() if args.live else ExampleServer(),
                  OpenAIClient(proxy_url=os.getenv("ALLIN_HTTPS_PROXY")) if args.live else MockClient(),
-                 settings,
+                 settings, access_restored=args.access_restored,
+                 retire_unconfirmed=args.retire_unconfirmed,
                  stop_after=stop, pilot_sessions=args.pilot_sessions,
                  progress=lambda stats: print(json.dumps(stats), flush=True))
     print(result["stop_reason"])

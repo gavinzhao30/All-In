@@ -69,13 +69,30 @@ class OpenAIClient:
                 raise ValueError("Expected a system HTTP proxy address without credentials.")
             self._proxy = (proxy.hostname, proxy.port or 80)
 
-    def send(self, payload: dict, timeout: int) -> Reply:
+    def _connection(self, timeout):
         if self._proxy:
             # CONNECT first. The API key goes inside TLS to the fixed OpenAI host.
             connection = http.client.HTTPSConnection(*self._proxy, timeout=timeout)
             connection.set_tunnel("api.openai.com", 443)
         else:
             connection = http.client.HTTPSConnection("api.openai.com", timeout=timeout)
+        return connection
+
+    def has_access(self, model):
+        """Check the configured account and model before retrying a denied request."""
+        connection = self._connection(15)
+        try:
+            connection.request("GET", "/v1/models/" + model,
+                               headers={"Authorization": f"Bearer {self._key}"})
+            response = connection.getresponse()
+            return response.status == 200 and json.loads(response.read()).get("id") == model
+        except (OSError, http.client.HTTPException, ValueError, AttributeError):
+            return False
+        finally:
+            connection.close()
+
+    def send(self, payload: dict, timeout: int) -> Reply:
+        connection = self._connection(timeout)
         try:
             connection.request(
                 "POST", "/v1/responses", body=json.dumps(payload).encode("utf-8"),

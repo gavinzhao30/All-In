@@ -64,15 +64,25 @@ def _exchange(server, journal, index, session, token, decision_id, increment):
     return view, token
 
 
-def _play(server, journal, client, stop_after, checkpoint):
+def _play(server, journal, client, stop_after, checkpoint, access_restored):
     index, session, view, token = journal.restore(client)
     while index <= stop_after:
         sid, number = hand_key(index)
         decision_id = increment = None
         if view is not None:
             decision_id = f"s{sid}-h{number}-a{len(view['action_history'])}"
-            result = client.decide(view, decision_id=decision_id, match_id=f"s{sid}",
-                                   technical_retries=3, transient_only=True)
+            decision_id += journal.deal_suffix(index)
+            for retry in range(3):
+                result = client.decide(view, decision_id=decision_id, match_id=f"s{sid}",
+                                       technical_retries=5, transient_only=True,
+                                       access_restored=access_restored or retry > 0)
+                access_restored = False
+                if result["status"] != "http_403" or retry == 2:
+                    break
+                time.sleep(5 * (retry + 1))
+                check = getattr(client.transport, "has_access", None)
+                if not check or not check(client.settings.model):
+                    break
             if result["status"] != "valid":
                 raise Paused(result["status"])
             increment = session.encode(result["action"])
@@ -87,7 +97,8 @@ def _play(server, journal, client, stop_after, checkpoint):
     return "complete" if index > TARGET else "checkpoint"
 
 
-def run(folder, server, transport, settings, *, stop_after, pilot_sessions=1, progress=None):
+def run(folder, server, transport, settings, *, stop_after, pilot_sessions=1, progress=None,
+        access_restored=False, retire_unconfirmed=None):
     """Stop after an absolute hand count. Reopen the same folder to continue."""
     if not 1 <= stop_after <= TARGET or not 1 <= pilot_sessions <= _RULES["sessions"]:
         raise ValueError("Invalid stop or pilot size.")
@@ -132,8 +143,12 @@ def run(folder, server, transport, settings, *, stop_after, pilot_sessions=1, pr
 
         reason = "interrupted"
         try:
+            if retire_unconfirmed is not None:
+                if previous.get("stop_reason") != "unconfirmed_slumbot_request":
+                    raise ValueError("Expected a paused, unconfirmed Slumbot request.")
+                journal.retire_unconfirmed(retire_unconfirmed)
             checkpoint(previous.get("completed", 0), "running")
-            reason = _play(server, journal, client, stop_after, checkpoint)
+            reason = _play(server, journal, client, stop_after, checkpoint, access_restored)
         except Paused as exc:
             reason = str(exc)
         finally:

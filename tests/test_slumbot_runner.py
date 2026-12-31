@@ -103,6 +103,20 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(self.model.calls, 4)
         self.assertEqual(self.rows()[0]["net_chips"], -100)
 
+    def test_confirm_access_before_retrying_denial(self):
+        self.model = MockClient([Reply(None, None, "http_403"),
+                                 Reply('{"action":"fold"}', Usage(30, 2))])
+        checks = []
+        def verify(model):
+            checks.append(model)
+            return True
+        self.model.has_access = verify
+        server = Server(self.first, reply("b300f", winnings=-100))
+        with patch("time.sleep"):
+            self.assertEqual(self.play(server)["completed"], 1)
+        self.assertEqual(checks, [self.settings.model])
+        self.assertEqual(server.calls, [(None, None), ("private-token", "f")])
+
     def test_uncertain_wager_and_repeated_response_pause(self):
         for name, response in [("lost", TimeoutError()), ("repeated", self.first)]:
             with self.subTest(name=name):
@@ -112,6 +126,21 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(self.play(server)["stop_reason"], "unconfirmed_slumbot_request")
                 self.assertEqual(len(server.calls), 2)
                 self.assertEqual(score(self.rows())["unresolved"], 1)
+
+    def test_retire_uncertain_action_and_deal_fresh(self):
+        self.model = MockClient([Reply('{"action":"call"}', Usage(10, 3)),
+                                 Reply('{"action":"fold"}', Usage(10, 3))])
+        original = Server(self.fold, self.first, TimeoutError())
+        self.assertEqual(self.play(original, 2)["stop_reason"], "unconfirmed_slumbot_request")
+        new = Server(dict(self.first, token="new"), reply("b300f", winnings=-100))
+        result = run(self.folder, new, self.model, self.settings, stop_after=2, retire_unconfirmed=3)
+        self.assertEqual(new.calls, [(None, None), ("new", "f")])
+        self.assertEqual(result["completed"], 2)
+        self.assertEqual(self.rows()[1]["net_chips"], -100)
+        self.assertEqual(self.play(Server(), 2)["completed"], 2)
+        events = list(load_hands(self.folder / "messages.jsonl"))
+        self.assertEqual([r["request_id"] for r in events if "excluded_attempt" in r], [2, 3])
+        self.assertEqual(events[-1]["decision_id"], "s1-h2-a3-deal2")
 
     def test_duplicate_terminal_and_inconsistent_server_totals(self):
         first = dict(self.fold, session_num_hands=1, session_total=50)
